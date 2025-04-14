@@ -15,6 +15,14 @@ namespace Sistema
         public frmPrincipal()
         {
             InitializeComponent();
+            Configuraciones configuraciones = new Configuraciones();
+            configuraciones.formConf(this);
+            configuraciones.botonConf(btnIngreso, 100);
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

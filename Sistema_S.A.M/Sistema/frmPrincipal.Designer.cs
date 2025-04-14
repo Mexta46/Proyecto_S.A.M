@@ -32,16 +32,17 @@
             btnIngreso = new Button();
             pictureBox1 = new PictureBox();
             lblTituloPrincipal = new Label();
+            btnClose = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // btnIngreso
             // 
             btnIngreso.BackColor = Color.FromArgb(0, 153, 41);
-            btnIngreso.Location = new Point(249, 245);
+            btnIngreso.Location = new Point(285, 327);
             btnIngreso.Margin = new Padding(0);
             btnIngreso.Name = "btnIngreso";
-            btnIngreso.Size = new Size(344, 22);
+            btnIngreso.Size = new Size(393, 29);
             btnIngreso.TabIndex = 5;
             btnIngreso.Text = "Ingresar";
             btnIngreso.TextAlign = ContentAlignment.BottomCenter;
@@ -50,10 +51,9 @@
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(208, 199);
-            pictureBox1.Margin = new Padding(3, 2, 3, 2);
+            pictureBox1.Location = new Point(238, 265);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(64, 148);
+            pictureBox1.Size = new Size(73, 197);
             pictureBox1.TabIndex = 4;
             pictureBox1.TabStop = false;
             // 
@@ -62,22 +62,35 @@
             lblTituloPrincipal.AutoSize = true;
             lblTituloPrincipal.Font = new Font("Rockwell", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTituloPrincipal.ForeColor = Color.FromArgb(51, 51, 51);
-            lblTituloPrincipal.Location = new Point(208, 103);
+            lblTituloPrincipal.Location = new Point(238, 137);
             lblTituloPrincipal.Name = "lblTituloPrincipal";
-            lblTituloPrincipal.Size = new Size(351, 81);
+            lblTituloPrincipal.Size = new Size(440, 105);
             lblTituloPrincipal.TabIndex = 3;
             lblTituloPrincipal.Text = "Un solo paso para estar dentro\r\nde un gran mundo de\r\nposibilidades";
             lblTituloPrincipal.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // btnClose
+            // 
+            btnClose.BackColor = Color.FromArgb(0, 153, 41);
+            btnClose.Location = new Point(785, 17);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(94, 29);
+            btnClose.TabIndex = 6;
+            btnClose.Text = "X";
+            btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
+            // 
             // frmPrincipal
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(139, 195, 74);
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(914, 600);
+            Controls.Add(btnClose);
             Controls.Add(btnIngreso);
             Controls.Add(pictureBox1);
             Controls.Add(lblTituloPrincipal);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "frmPrincipal";
             Text = "frmPrincipal";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -90,5 +103,6 @@
         private Button btnIngreso;
         private PictureBox pictureBox1;
         private Label lblTituloPrincipal;
+        private Button btnClose;
     }
 }
