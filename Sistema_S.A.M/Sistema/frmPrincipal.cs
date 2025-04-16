@@ -46,9 +46,12 @@ namespace Sistema
             btnClose.Top = 0;
             btnMinimizar.Left = panel1.Width - 60;
             btnMinimizar.Top = 0;
-            lblTituloPrincipal.Font = new Font("Sylfaen", this.Width / 90, FontStyle.Regular);
+            lblTituloPrincipal.Font = new Font("Comic Sans MS", this.Width / 130, FontStyle.Regular);
             lblTituloPrincipal.Left = (this.Width / 2) - (lblTituloPrincipal.Width / 2);
-            lblTituloPrincipal.Top = (this.Height / 2) - (lblTituloPrincipal.Height/2);
+            lblTituloPrincipal.Top = (this.Height / 2) - (lblTituloPrincipal.Height / 2);
+            lblNombreEmpresa.Font = new Font("MV Boli", this.Width / 50, FontStyle.Regular);
+            lblNombreEmpresa.Left = (this.Width / 2) - (lblNombreEmpresa.Width / 2);
+            lblNombreEmpresa.Top = (this.Height / 2) - (lblNombreEmpresa.Height / 2) - lblTituloPrincipal.Height;
             ptbImagen.Left = (this.Width / 2) - (ptbImagen.Width / 2) - (btnIngreso.Width / 2);
             ptbImagen.Top = (this.Height / 2) + (ptbImagen.Height / 4);
             btnIngreso.Font = new Font("Segoe UI", btnIngreso.Width / 30, FontStyle.Bold);
@@ -59,6 +62,13 @@ namespace Sistema
         private void btnMinimizar_Click(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
+        }
+
+        private void btnIngreso_Click(object sender, EventArgs e)
+        {
+            frmLogin login = new frmLogin();
+            this.Hide();
+            login.Show();
         }
     }
 }

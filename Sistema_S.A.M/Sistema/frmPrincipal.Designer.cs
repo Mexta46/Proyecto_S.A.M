@@ -42,7 +42,7 @@
             // 
             // btnIngreso
             // 
-            btnIngreso.BackColor = Color.FromArgb(0, 153, 41);
+            btnIngreso.BackColor = Color.FromArgb(245, 163, 51);
             btnIngreso.ForeColor = SystemColors.HighlightText;
             btnIngreso.Location = new Point(243, 289);
             btnIngreso.Margin = new Padding(0);
@@ -52,6 +52,7 @@
             btnIngreso.Text = "Ingresar";
             btnIngreso.TextAlign = ContentAlignment.BottomCenter;
             btnIngreso.UseVisualStyleBackColor = false;
+            btnIngreso.Click += btnIngreso_Click;
             // 
             // ptbImagen
             // 
@@ -67,7 +68,7 @@
             // 
             lblTituloPrincipal.AutoSize = true;
             lblTituloPrincipal.Font = new Font("Rockwell", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTituloPrincipal.ForeColor = Color.FromArgb(51, 51, 51);
+            lblTituloPrincipal.ForeColor = Color.White;
             lblTituloPrincipal.Location = new Point(202, 147);
             lblTituloPrincipal.Name = "lblTituloPrincipal";
             lblTituloPrincipal.Size = new Size(351, 81);
@@ -77,7 +78,7 @@
             // 
             // btnClose
             // 
-            btnClose.BackColor = Color.FromArgb(0, 153, 41);
+            btnClose.BackColor = Color.FromArgb(245, 163, 51);
             btnClose.ForeColor = SystemColors.HighlightText;
             btnClose.Location = new Point(762, 2);
             btnClose.Margin = new Padding(3, 2, 3, 2);
@@ -99,7 +100,7 @@
             // 
             // btnMinimizar
             // 
-            btnMinimizar.BackColor = Color.FromArgb(0, 153, 41);
+            btnMinimizar.BackColor = Color.FromArgb(245, 163, 51);
             btnMinimizar.ForeColor = SystemColors.HighlightText;
             btnMinimizar.Location = new Point(719, 2);
             btnMinimizar.Name = "btnMinimizar";
@@ -112,9 +113,11 @@
             // lblNombreEmpresa
             // 
             lblNombreEmpresa.AutoSize = true;
+            lblNombreEmpresa.Font = new Font("MV Boli", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblNombreEmpresa.ForeColor = Color.White;
             lblNombreEmpresa.Location = new Point(202, 72);
             lblNombreEmpresa.Name = "lblNombreEmpresa";
-            lblNombreEmpresa.Size = new Size(85, 15);
+            lblNombreEmpresa.Size = new Size(94, 17);
             lblNombreEmpresa.TabIndex = 8;
             lblNombreEmpresa.Text = "Papeleria Trivis";
             // 
@@ -122,7 +125,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(139, 195, 74);
+            BackColor = Color.FromArgb(0, 153, 41);
             ClientSize = new Size(800, 450);
             Controls.Add(lblNombreEmpresa);
             Controls.Add(panel1);
