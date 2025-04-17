@@ -19,8 +19,8 @@ namespace Sistema
             InitializeComponent();
             configuraciones.formConf(this);
             configuraciones.botonCircular(btnIngreso, 50, this.Width / 2);
-            configuraciones.botonCuadrado(btnClose, 30, 30);
-            configuraciones.botonCuadrado(btnMinimizar, 30, 30);
+            configuraciones.botonCuadrado(btnClose, 45, 45);
+            configuraciones.botonCuadrado(btnMinimizar, 45, 45);
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -42,9 +42,11 @@ namespace Sistema
         private void central()
         {
             panel1.Width = this.Width;
-            btnClose.Left = panel1.Width - 30;
+            panel1.Top = 0;
+            panel1.Left = 0;
+            btnClose.Left = panel1.Width - 45;
             btnClose.Top = 0;
-            btnMinimizar.Left = panel1.Width - 60;
+            btnMinimizar.Left = panel1.Width - 90;
             btnMinimizar.Top = 0;
             lblTituloPrincipal.Font = new Font("Comic Sans MS", this.Width / 130, FontStyle.Regular);
             lblTituloPrincipal.Left = (this.Width / 2) - (lblTituloPrincipal.Width / 2);
@@ -52,11 +54,11 @@ namespace Sistema
             lblNombreEmpresa.Font = new Font("MV Boli", this.Width / 50, FontStyle.Regular);
             lblNombreEmpresa.Left = (this.Width / 2) - (lblNombreEmpresa.Width / 2);
             lblNombreEmpresa.Top = (this.Height / 2) - (lblNombreEmpresa.Height / 2) - lblTituloPrincipal.Height;
-            ptbImagen.Left = (this.Width / 2) - (ptbImagen.Width / 2) - (btnIngreso.Width / 2);
-            ptbImagen.Top = (this.Height / 2) + (ptbImagen.Height / 4);
+            pbImagen.Left = (this.Width / 2) - (pbImagen.Width / 2) - (btnIngreso.Width / 2);
+            pbImagen.Top = (this.Height / 2) + (pbImagen.Height / 4);
             btnIngreso.Font = new Font("Segoe UI", btnIngreso.Width / 30, FontStyle.Bold);
-            btnIngreso.Left = (this.Width / 2) - (btnIngreso.Width / 2) + (ptbImagen.Width / 4);
-            btnIngreso.Top = (this.Height / 2) + ((ptbImagen.Height / 2) + 4);
+            btnIngreso.Left = (this.Width / 2) - (btnIngreso.Width / 2) + (pbImagen.Width / 4);
+            btnIngreso.Top = (this.Height / 2) + ((pbImagen.Height / 2) + 4);
         }
 
         private void btnMinimizar_Click(object sender, EventArgs e)

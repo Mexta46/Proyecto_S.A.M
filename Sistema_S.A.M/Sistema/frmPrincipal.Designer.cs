@@ -30,19 +30,19 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPrincipal));
             btnIngreso = new Button();
-            ptbImagen = new PictureBox();
+            pbImagen = new PictureBox();
             lblTituloPrincipal = new Label();
             btnClose = new Button();
             panel1 = new Panel();
             btnMinimizar = new Button();
             lblNombreEmpresa = new Label();
-            ((System.ComponentModel.ISupportInitialize)ptbImagen).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pbImagen).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
             // btnIngreso
             // 
-            btnIngreso.BackColor = Color.FromArgb(245, 163, 51);
+            btnIngreso.BackColor = Color.FromArgb(95, 110, 99);
             btnIngreso.ForeColor = SystemColors.HighlightText;
             btnIngreso.Location = new Point(243, 289);
             btnIngreso.Margin = new Padding(0);
@@ -54,15 +54,15 @@
             btnIngreso.UseVisualStyleBackColor = false;
             btnIngreso.Click += btnIngreso_Click;
             // 
-            // ptbImagen
+            // pbImagen
             // 
-            ptbImagen.Image = (Image)resources.GetObject("ptbImagen.Image");
-            ptbImagen.Location = new Point(194, 235);
-            ptbImagen.Margin = new Padding(3, 2, 3, 2);
-            ptbImagen.Name = "ptbImagen";
-            ptbImagen.Size = new Size(68, 196);
-            ptbImagen.TabIndex = 4;
-            ptbImagen.TabStop = false;
+            pbImagen.Image = (Image)resources.GetObject("pbImagen.Image");
+            pbImagen.Location = new Point(194, 235);
+            pbImagen.Margin = new Padding(3, 2, 3, 2);
+            pbImagen.Name = "pbImagen";
+            pbImagen.Size = new Size(68, 196);
+            pbImagen.TabIndex = 4;
+            pbImagen.TabStop = false;
             // 
             // lblTituloPrincipal
             // 
@@ -78,7 +78,7 @@
             // 
             // btnClose
             // 
-            btnClose.BackColor = Color.FromArgb(245, 163, 51);
+            btnClose.BackColor = Color.FromArgb(95, 110, 99);
             btnClose.ForeColor = SystemColors.HighlightText;
             btnClose.Location = new Point(762, 2);
             btnClose.Margin = new Padding(3, 2, 3, 2);
@@ -100,7 +100,7 @@
             // 
             // btnMinimizar
             // 
-            btnMinimizar.BackColor = Color.FromArgb(245, 163, 51);
+            btnMinimizar.BackColor = Color.FromArgb(95, 110, 99);
             btnMinimizar.ForeColor = SystemColors.HighlightText;
             btnMinimizar.Location = new Point(719, 2);
             btnMinimizar.Name = "btnMinimizar";
@@ -130,12 +130,12 @@
             Controls.Add(lblNombreEmpresa);
             Controls.Add(panel1);
             Controls.Add(btnIngreso);
-            Controls.Add(ptbImagen);
+            Controls.Add(pbImagen);
             Controls.Add(lblTituloPrincipal);
             Name = "frmPrincipal";
             Text = "frmPrincipal";
             Load += frmPrincipal_Load;
-            ((System.ComponentModel.ISupportInitialize)ptbImagen).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbImagen).EndInit();
             panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -144,7 +144,7 @@
         #endregion
 
         private Button btnIngreso;
-        private PictureBox ptbImagen;
+        private PictureBox pbImagen;
         private Label lblTituloPrincipal;
         private Button btnClose;
         private Panel panel1;
