@@ -58,5 +58,7 @@ namespace Sistema
                 MessageBox.Show("No puedes cerrar la ventana con Alt + F4");
             }
         }
+
+        ~Configuraciones() { }
     }
 }

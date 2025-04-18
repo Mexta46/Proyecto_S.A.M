@@ -71,6 +71,7 @@
             btnVentas.TabIndex = 6;
             btnVentas.Text = "Ventas";
             btnVentas.UseVisualStyleBackColor = false;
+            btnVentas.Click += btnVentas_Click;
             // 
             // btnCamaras
             // 
@@ -115,6 +116,7 @@
             btnRegistroDevoluciones.TabIndex = 1;
             btnRegistroDevoluciones.Text = "Registro de devoluciones";
             btnRegistroDevoluciones.UseVisualStyleBackColor = false;
+            btnRegistroDevoluciones.Click += btnRegistroDevoluciones_Click;
             // 
             // btnGanancias
             // 
@@ -126,6 +128,7 @@
             btnGanancias.TabIndex = 0;
             btnGanancias.Text = "Ganancias";
             btnGanancias.UseVisualStyleBackColor = false;
+            btnGanancias.Click += btnGanancias_Click;
             // 
             // panelPrincipal
             // 

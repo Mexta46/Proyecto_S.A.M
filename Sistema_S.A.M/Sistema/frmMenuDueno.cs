@@ -71,5 +71,29 @@ namespace Sistema
         {
             Application.Exit();
         }
+
+        private void btnGanancias_Click(object sender, EventArgs e)
+        {
+            pbGoofy.Visible = false;
+            ucGanancias ganancias = new ucGanancias();
+            ganancias.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(ganancias);
+        }
+
+        private void btnRegistroDevoluciones_Click(object sender, EventArgs e)
+        {
+            pbGoofy.Visible = false;
+            /*Prueba prueba = new Prueba();
+            prueba.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear(); // Opcional: quita lo que haya antes
+            panelPrincipal.Controls.Add(prueba);*/
+
+        }
+
+        private void btnVentas_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
