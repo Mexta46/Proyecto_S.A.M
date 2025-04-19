@@ -38,6 +38,7 @@
             btnImpresiones = new Button();
             btnVentas = new Button();
             btnInventario = new Button();
+            btnSalida = new Button();
             panelSuperior.SuspendLayout();
             panelPrincipal.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbGoofy).BeginInit();
@@ -111,6 +112,7 @@
             // panelOpciones
             // 
             panelOpciones.BackColor = Color.FromArgb(95, 110, 99);
+            panelOpciones.Controls.Add(btnSalida);
             panelOpciones.Controls.Add(btnImpresiones);
             panelOpciones.Controls.Add(btnVentas);
             panelOpciones.Controls.Add(btnInventario);
@@ -155,6 +157,18 @@
             btnInventario.UseVisualStyleBackColor = false;
             btnInventario.Click += btnInventario_Click;
             // 
+            // btnSalida
+            // 
+            btnSalida.BackColor = Color.FromArgb(132, 116, 152);
+            btnSalida.ForeColor = Color.White;
+            btnSalida.Location = new Point(59, 226);
+            btnSalida.Name = "btnSalida";
+            btnSalida.Size = new Size(75, 23);
+            btnSalida.TabIndex = 8;
+            btnSalida.Text = "Salir";
+            btnSalida.UseVisualStyleBackColor = false;
+            btnSalida.Click += btnSalida_Click;
+            // 
             // frmMenuEmpleado
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -186,5 +200,6 @@
         private Button btnVentas;
         private Button btnInventario;
         private Button btnImpresiones;
+        private Button btnSalida;
     }
 }

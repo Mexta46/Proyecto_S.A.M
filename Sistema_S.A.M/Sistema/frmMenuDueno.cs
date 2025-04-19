@@ -25,6 +25,7 @@ namespace Sistema
             configuraciones.botonCircular(btnProductos, 30, 90);
             configuraciones.botonCircular(btnVentas, 30, 90);
             configuraciones.botonCircular(btnCamaras, 30, 90);
+            configuraciones.botonCircular(btnSalida, 30, 90);
         }
 
         private void frmMenuDueno_Load(object sender, EventArgs e)
@@ -124,6 +125,13 @@ namespace Sistema
             productos.Dock = DockStyle.Fill;
             panelPrincipal.Controls.Clear();
             panelPrincipal.Controls.Add(productos);
+        }
+
+        private void btnSalida_Click(object sender, EventArgs e)
+        {
+            frmPrincipal principal = new frmPrincipal();
+            this.Hide();
+            principal.Show();
         }
     }
 }

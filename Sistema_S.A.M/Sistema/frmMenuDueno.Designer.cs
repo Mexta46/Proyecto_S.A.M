@@ -41,6 +41,7 @@
             lblNavegador = new Label();
             btnMinimizar = new Button();
             btnClose = new Button();
+            btnSalida = new Button();
             panelOpciones.SuspendLayout();
             panelPrincipal.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbGoofy).BeginInit();
@@ -50,6 +51,7 @@
             // panelOpciones
             // 
             panelOpciones.BackColor = Color.FromArgb(95, 110, 99);
+            panelOpciones.Controls.Add(btnSalida);
             panelOpciones.Controls.Add(btnVentas);
             panelOpciones.Controls.Add(btnCamaras);
             panelOpciones.Controls.Add(btnProductos);
@@ -198,6 +200,18 @@
             btnClose.UseVisualStyleBackColor = false;
             btnClose.Click += btnClose_Click;
             // 
+            // btnSalida
+            // 
+            btnSalida.BackColor = Color.FromArgb(132, 116, 152);
+            btnSalida.ForeColor = Color.White;
+            btnSalida.Location = new Point(53, 428);
+            btnSalida.Name = "btnSalida";
+            btnSalida.Size = new Size(75, 23);
+            btnSalida.TabIndex = 9;
+            btnSalida.Text = "Salir";
+            btnSalida.UseVisualStyleBackColor = false;
+            btnSalida.Click += btnSalida_Click;
+            // 
             // frmMenuDueno
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -232,5 +246,6 @@
         private Button btnEmpleados;
         private Button btnVentas;
         private PictureBox pbGoofy;
+        private Button btnSalida;
     }
 }

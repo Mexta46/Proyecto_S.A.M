@@ -22,6 +22,7 @@ namespace Sistema
             configuraciones.botonCircular(btnInventario, 30, 90);
             configuraciones.botonCircular(btnVentas, 30, 90);
             configuraciones.botonCircular(btnImpresiones, 30, 90);
+            configuraciones.botonCircular(btnSalida, 30, 90);
         }
 
         private void frmLogin_Resize(object sender, EventArgs e)
@@ -94,6 +95,13 @@ namespace Sistema
             impresiones.Dock = DockStyle.Fill;
             panelPrincipal.Controls.Clear();
             panelPrincipal.Controls.Add(impresiones);
+        }
+
+        private void btnSalida_Click(object sender, EventArgs e)
+        {
+            frmPrincipal principal = new frmPrincipal();
+            this.Hide();
+            principal.Show();
         }
     }
 }

@@ -28,10 +28,133 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            cbBuscador = new ComboBox();
+            dgLista = new DataGridView();
+            btnEliminar = new Button();
+            btnBorrarT = new Button();
+            btnRealizarC = new Button();
+            lblProducto = new Label();
+            lblLista = new Label();
+            lblTotal = new Label();
+            txtTotal = new TextBox();
+            ((System.ComponentModel.ISupportInitialize)dgLista).BeginInit();
+            SuspendLayout();
+            // 
+            // cbBuscador
+            // 
+            cbBuscador.FormattingEnabled = true;
+            cbBuscador.Location = new Point(188, 88);
+            cbBuscador.Name = "cbBuscador";
+            cbBuscador.Size = new Size(347, 23);
+            cbBuscador.TabIndex = 0;
+            // 
+            // dgLista
+            // 
+            dgLista.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgLista.Location = new Point(188, 169);
+            dgLista.Name = "dgLista";
+            dgLista.Size = new Size(347, 248);
+            dgLista.TabIndex = 1;
+            // 
+            // btnEliminar
+            // 
+            btnEliminar.BackColor = Color.FromArgb(87, 65, 115);
+            btnEliminar.ForeColor = Color.White;
+            btnEliminar.Location = new Point(596, 169);
+            btnEliminar.Name = "btnEliminar";
+            btnEliminar.Size = new Size(75, 23);
+            btnEliminar.TabIndex = 2;
+            btnEliminar.Text = "Eliminar";
+            btnEliminar.UseVisualStyleBackColor = false;
+            // 
+            // btnBorrarT
+            // 
+            btnBorrarT.BackColor = Color.FromArgb(87, 65, 115);
+            btnBorrarT.ForeColor = Color.White;
+            btnBorrarT.Location = new Point(473, 498);
+            btnBorrarT.Name = "btnBorrarT";
+            btnBorrarT.Size = new Size(75, 23);
+            btnBorrarT.TabIndex = 3;
+            btnBorrarT.Text = "Borrar todo";
+            btnBorrarT.UseVisualStyleBackColor = false;
+            // 
+            // btnRealizarC
+            // 
+            btnRealizarC.BackColor = Color.FromArgb(87, 65, 115);
+            btnRealizarC.ForeColor = Color.White;
+            btnRealizarC.Location = new Point(561, 498);
+            btnRealizarC.Name = "btnRealizarC";
+            btnRealizarC.Size = new Size(110, 23);
+            btnRealizarC.TabIndex = 4;
+            btnRealizarC.Text = "Finalizar compra";
+            btnRealizarC.UseVisualStyleBackColor = false;
+            // 
+            // lblProducto
+            // 
+            lblProducto.AutoSize = true;
+            lblProducto.Location = new Point(188, 70);
+            lblProducto.Name = "lblProducto";
+            lblProducto.Size = new Size(129, 15);
+            lblProducto.TabIndex = 5;
+            lblProducto.Text = "Buscador de productos";
+            // 
+            // lblLista
+            // 
+            lblLista.AutoSize = true;
+            lblLista.Location = new Point(188, 151);
+            lblLista.Name = "lblLista";
+            lblLista.Size = new Size(104, 15);
+            lblLista.TabIndex = 6;
+            lblLista.Text = "Lista de productos";
+            // 
+            // lblTotal
+            // 
+            lblTotal.AutoSize = true;
+            lblTotal.Location = new Point(188, 438);
+            lblTotal.Name = "lblTotal";
+            lblTotal.Size = new Size(36, 15);
+            lblTotal.TabIndex = 7;
+            lblTotal.Text = "Total:";
+            // 
+            // txtTotal
+            // 
+            txtTotal.Enabled = false;
+            txtTotal.Location = new Point(230, 435);
+            txtTotal.Name = "txtTotal";
+            txtTotal.Size = new Size(305, 23);
+            txtTotal.TabIndex = 8;
+            // 
+            // ucVentasE
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(txtTotal);
+            Controls.Add(lblTotal);
+            Controls.Add(lblLista);
+            Controls.Add(lblProducto);
+            Controls.Add(btnRealizarC);
+            Controls.Add(btnBorrarT);
+            Controls.Add(btnEliminar);
+            Controls.Add(dgLista);
+            Controls.Add(cbBuscador);
+            Name = "ucVentasE";
+            Size = new Size(780, 609);
+            Load += ucVentasE_Load;
+            ((System.ComponentModel.ISupportInitialize)dgLista).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private ComboBox cbBuscador;
+        private DataGridView dgLista;
+        private Button btnEliminar;
+        private Button btnBorrarT;
+        private Button btnRealizarC;
+        private Label lblProducto;
+        private Label lblLista;
+        private Label lblTotal;
+        private TextBox txtTotal;
     }
 }
