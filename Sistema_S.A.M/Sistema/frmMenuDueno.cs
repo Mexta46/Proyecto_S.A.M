@@ -84,16 +84,46 @@ namespace Sistema
         private void btnRegistroDevoluciones_Click(object sender, EventArgs e)
         {
             pbGoofy.Visible = false;
-            /*Prueba prueba = new Prueba();
-            prueba.Dock = DockStyle.Fill;
-            panelPrincipal.Controls.Clear(); // Opcional: quita lo que haya antes
-            panelPrincipal.Controls.Add(prueba);*/
-
+            ucRegistroDevoluciones devoluciones = new ucRegistroDevoluciones();
+            devoluciones.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(devoluciones);
         }
 
         private void btnVentas_Click(object sender, EventArgs e)
         {
+            pbGoofy.Visible = false;
+            ucVentasD ventas = new ucVentasD();
+            ventas.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(ventas);
+        }
 
+        private void btnCamaras_Click(object sender, EventArgs e)
+        {
+            pbGoofy.Visible = false;
+            ucCamaras camaras = new ucCamaras();
+            camaras.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(camaras);
+        }
+
+        private void btnEmpleados_Click(object sender, EventArgs e)
+        {
+            pbGoofy.Visible = false;
+            ucEmpleados empleados = new ucEmpleados();
+            empleados.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(empleados);
+        }
+
+        private void btnProductos_Click(object sender, EventArgs e)
+        {
+            pbGoofy.Visible = false;
+            ucProductos productos = new ucProductos();
+            productos.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(productos);
         }
     }
 }

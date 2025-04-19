@@ -36,44 +36,58 @@
             lblVenta = new Label();
             lblCantidad = new Label();
             lblTotal = new Label();
+            cbProducto = new ComboBox();
+            cbVenta = new ComboBox();
+            txtCantidad = new TextBox();
+            txtTotal = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
             // 
             // dgTabla
             // 
+            dgTabla.BackgroundColor = Color.FromArgb(224, 224, 224);
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgTabla.Location = new Point(159, 240);
+            dgTabla.Location = new Point(170, 208);
             dgTabla.Name = "dgTabla";
             dgTabla.Size = new Size(322, 265);
             dgTabla.TabIndex = 0;
+            dgTabla.CellClick += dgTabla_CellClick;
             // 
             // btnAgregar
             // 
-            btnAgregar.Location = new Point(416, 177);
+            btnAgregar.BackColor = Color.FromArgb(87, 65, 115);
+            btnAgregar.ForeColor = Color.White;
+            btnAgregar.Location = new Point(215, 130);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new Size(75, 23);
             btnAgregar.TabIndex = 1;
             btnAgregar.Text = "Agregar";
-            btnAgregar.UseVisualStyleBackColor = true;
+            btnAgregar.UseVisualStyleBackColor = false;
             btnAgregar.Click += btnAgregar_Click;
             // 
             // btnEditar
             // 
-            btnEditar.Location = new Point(494, 177);
+            btnEditar.BackColor = Color.FromArgb(87, 65, 115);
+            btnEditar.ForeColor = Color.White;
+            btnEditar.Location = new Point(293, 130);
             btnEditar.Name = "btnEditar";
             btnEditar.Size = new Size(75, 23);
             btnEditar.TabIndex = 2;
             btnEditar.Text = "Editar";
-            btnEditar.UseVisualStyleBackColor = true;
+            btnEditar.UseVisualStyleBackColor = false;
+            btnEditar.Click += btnEditar_Click;
             // 
             // btnEliminar
             // 
-            btnEliminar.Location = new Point(575, 177);
+            btnEliminar.BackColor = Color.FromArgb(87, 65, 115);
+            btnEliminar.ForeColor = Color.White;
+            btnEliminar.Location = new Point(374, 130);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(75, 23);
             btnEliminar.TabIndex = 3;
             btnEliminar.Text = "Eliminar";
-            btnEliminar.UseVisualStyleBackColor = true;
+            btnEliminar.UseVisualStyleBackColor = false;
+            btnEliminar.Click += btnEliminar_Click;
             // 
             // lblProducto
             // 
@@ -87,7 +101,7 @@
             // lblVenta
             // 
             lblVenta.AutoSize = true;
-            lblVenta.Location = new Point(132, 35);
+            lblVenta.Location = new Point(227, 35);
             lblVenta.Name = "lblVenta";
             lblVenta.Size = new Size(36, 15);
             lblVenta.TabIndex = 5;
@@ -96,7 +110,7 @@
             // lblCantidad
             // 
             lblCantidad.AutoSize = true;
-            lblCantidad.Location = new Point(245, 35);
+            lblCantidad.Location = new Point(416, 35);
             lblCantidad.Name = "lblCantidad";
             lblCantidad.Size = new Size(55, 15);
             lblCantidad.TabIndex = 6;
@@ -105,16 +119,50 @@
             // lblTotal
             // 
             lblTotal.AutoSize = true;
-            lblTotal.Location = new Point(343, 37);
+            lblTotal.Location = new Point(575, 35);
             lblTotal.Name = "lblTotal";
             lblTotal.Size = new Size(33, 15);
             lblTotal.TabIndex = 0;
             lblTotal.Text = "Total";
             // 
+            // cbProducto
+            // 
+            cbProducto.FormattingEnabled = true;
+            cbProducto.Location = new Point(37, 71);
+            cbProducto.Name = "cbProducto";
+            cbProducto.Size = new Size(159, 23);
+            cbProducto.TabIndex = 7;
+            // 
+            // cbVenta
+            // 
+            cbVenta.FormattingEnabled = true;
+            cbVenta.Location = new Point(227, 71);
+            cbVenta.Name = "cbVenta";
+            cbVenta.Size = new Size(161, 23);
+            cbVenta.TabIndex = 8;
+            // 
+            // txtCantidad
+            // 
+            txtCantidad.Location = new Point(416, 71);
+            txtCantidad.Name = "txtCantidad";
+            txtCantidad.Size = new Size(135, 23);
+            txtCantidad.TabIndex = 9;
+            // 
+            // txtTotal
+            // 
+            txtTotal.Location = new Point(575, 71);
+            txtTotal.Name = "txtTotal";
+            txtTotal.Size = new Size(122, 23);
+            txtTotal.TabIndex = 10;
+            // 
             // ucRegistroDevoluciones
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(txtTotal);
+            Controls.Add(txtCantidad);
+            Controls.Add(cbVenta);
+            Controls.Add(cbProducto);
             Controls.Add(lblTotal);
             Controls.Add(lblCantidad);
             Controls.Add(lblVenta);
@@ -124,7 +172,8 @@
             Controls.Add(btnAgregar);
             Controls.Add(dgTabla);
             Name = "ucRegistroDevoluciones";
-            Size = new Size(681, 533);
+            Size = new Size(716, 533);
+            Load += ucRegistroDevoluciones_Load;
             ((System.ComponentModel.ISupportInitialize)dgTabla).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -140,5 +189,9 @@
         private Label lblVenta;
         private Label lblCantidad;
         private Label lblTotal;
+        private ComboBox cbProducto;
+        private ComboBox cbVenta;
+        private TextBox txtCantidad;
+        private TextBox txtTotal;
     }
 }

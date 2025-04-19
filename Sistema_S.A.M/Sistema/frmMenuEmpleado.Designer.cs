@@ -35,9 +35,9 @@
             panelPrincipal = new Panel();
             pbGoofy = new PictureBox();
             panelOpciones = new Panel();
+            btnImpresiones = new Button();
             btnVentas = new Button();
             btnInventario = new Button();
-            btnImpresiones = new Button();
             panelSuperior.SuspendLayout();
             panelPrincipal.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbGoofy).BeginInit();
@@ -119,6 +119,18 @@
             panelOpciones.Size = new Size(200, 562);
             panelOpciones.TabIndex = 3;
             // 
+            // btnImpresiones
+            // 
+            btnImpresiones.BackColor = Color.FromArgb(132, 116, 152);
+            btnImpresiones.ForeColor = Color.White;
+            btnImpresiones.Location = new Point(59, 161);
+            btnImpresiones.Name = "btnImpresiones";
+            btnImpresiones.Size = new Size(75, 27);
+            btnImpresiones.TabIndex = 7;
+            btnImpresiones.Text = "Impresiones";
+            btnImpresiones.UseVisualStyleBackColor = false;
+            btnImpresiones.Click += btnImpresiones_Click;
+            // 
             // btnVentas
             // 
             btnVentas.BackColor = Color.FromArgb(132, 116, 152);
@@ -129,6 +141,7 @@
             btnVentas.TabIndex = 6;
             btnVentas.Text = "Ventas";
             btnVentas.UseVisualStyleBackColor = false;
+            btnVentas.Click += btnVentas_Click;
             // 
             // btnInventario
             // 
@@ -140,17 +153,7 @@
             btnInventario.TabIndex = 1;
             btnInventario.Text = "Inventario";
             btnInventario.UseVisualStyleBackColor = false;
-            // 
-            // btnImpresiones
-            // 
-            btnImpresiones.BackColor = Color.FromArgb(132, 116, 152);
-            btnImpresiones.ForeColor = Color.White;
-            btnImpresiones.Location = new Point(59, 161);
-            btnImpresiones.Name = "btnImpresiones";
-            btnImpresiones.Size = new Size(75, 27);
-            btnImpresiones.TabIndex = 7;
-            btnImpresiones.Text = "Impresiones";
-            btnImpresiones.UseVisualStyleBackColor = false;
+            btnInventario.Click += btnInventario_Click;
             // 
             // frmMenuEmpleado
             // 

@@ -22,7 +22,19 @@ namespace Sistema
         {
             this.Height = this.Parent.Height;
             this.Width = this.Parent.Width;
+            this.Resize += new EventHandler(ucGanancias_Resize);
+            centrar();
+        }
+
+        private void ucGanancias_Resize(object sender, EventArgs e)
+        {
+            centrar();
+        }
+
+        private void centrar()
+        {
             // Grafica
+            this.Controls.Clear();
             Chart grafico = new Chart();
             grafico.Width = this.Width / 4;
             grafico.Height = this.Height / 4;
@@ -102,7 +114,7 @@ namespace Sistema
             DataGridView tablaR = new DataGridView();
             tablaR.Width = this.Width / 4;
             tablaR.Height = this.Height / 4;
-            tablaR.Location = new Point((this.Width / 6) - (tablaR.Width / 2),  this.Height - (tablaR.Height + (tablaR.Height / 4)));
+            tablaR.Location = new Point((this.Width / 6) - (tablaR.Width / 2), this.Height - (tablaR.Height + (tablaR.Height / 4)));
             tablaR.BackgroundColor = Color.White;
             tablaR.BorderStyle = BorderStyle.Fixed3D;
             tablaR.ReadOnly = true;

@@ -68,5 +68,32 @@ namespace Sistema
         {
             this.WindowState = FormWindowState.Minimized;
         }
+
+        private void btnVentas_Click(object sender, EventArgs e)
+        {
+            pbGoofy.Visible = true;
+            ucVentasE ventas = new ucVentasE();
+            ventas.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(ventas);
+        }
+
+        private void btnInventario_Click(object sender, EventArgs e)
+        {
+            pbGoofy.Visible = true;
+            ucInventario inventario = new ucInventario();
+            inventario.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(inventario);
+        }
+
+        private void btnImpresiones_Click(object sender, EventArgs e)
+        {
+            pbGoofy.Visible = true;
+            ucImpresiones impresiones = new ucImpresiones();
+            impresiones.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(impresiones);
+        }
     }
 }

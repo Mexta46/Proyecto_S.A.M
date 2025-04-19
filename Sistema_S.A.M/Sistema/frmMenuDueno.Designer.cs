@@ -83,6 +83,7 @@
             btnCamaras.TabIndex = 4;
             btnCamaras.Text = "Cámaras";
             btnCamaras.UseVisualStyleBackColor = false;
+            btnCamaras.Click += btnCamaras_Click;
             // 
             // btnProductos
             // 
@@ -94,6 +95,7 @@
             btnProductos.TabIndex = 3;
             btnProductos.Text = "Productos";
             btnProductos.UseVisualStyleBackColor = false;
+            btnProductos.Click += btnProductos_Click;
             // 
             // btnEmpleados
             // 
@@ -105,6 +107,7 @@
             btnEmpleados.TabIndex = 2;
             btnEmpleados.Text = "Empleados";
             btnEmpleados.UseVisualStyleBackColor = false;
+            btnEmpleados.Click += btnEmpleados_Click;
             // 
             // btnRegistroDevoluciones
             // 
