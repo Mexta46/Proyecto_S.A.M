@@ -65,17 +65,29 @@ namespace Sistema
 
         private void btnEntrar_Click(object sender, EventArgs e)
         {
-            if(txtUsuario.Text=="admin"&&txtContrasena.Text=="hola")
+            var checador=Conexion.singleton().checarUsuario(txtUsuario.Text, txtContrasena.Text);
+            if (checador.Item1)
             {
-                this.Hide();
-                frmMenuDueno menuDueno = new frmMenuDueno();
-                menuDueno.Show();
+                if (checador.Item2 == "Administrador")
+                {
+                    this.Hide();
+                    frmMenuDueno menuDueno = new frmMenuDueno();
+                    menuDueno.Show();
+                }
+                else if (checador.Item2 == "Empleado")
+                {
+                    this.Hide();
+                    frmMenuEmpleado menuEmpleado = new frmMenuEmpleado(txtUsuario.Text);
+                    menuEmpleado.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Usuario no reconocido");
+                }
             }
             else
             {
-                this.Hide();
-                frmMenuEmpleado menuEmpleado = new frmMenuEmpleado();
-                menuEmpleado.Show();
+                MessageBox.Show(checador.Item2);
             }
         }
     }

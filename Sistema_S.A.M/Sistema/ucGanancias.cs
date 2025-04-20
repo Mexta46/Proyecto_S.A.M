@@ -16,6 +16,7 @@ namespace Sistema
         public ucGanancias()
         {
             InitializeComponent();
+            Conexion.singleton().gananciaSemana();
         }
 
         private void ucGanancias_Load(object sender, EventArgs e)
@@ -59,13 +60,15 @@ namespace Sistema
             dias.Color = Color.LightBlue;
             dias.IsValueShownAsLabel = true;
 
-            dias.Points.AddXY("Domingo", 2);
-            dias.Points.AddXY("Lunes", 3);
-            dias.Points.AddXY("Martes", 6);
-            dias.Points.AddXY("Miércoles", 5);
-            dias.Points.AddXY("Jueves", 3);
-            dias.Points.AddXY("Viernes", 1);
-            dias.Points.AddXY("Sábado", 4);
+            int[] ganancias = Conexion.singleton().gananciaSemana();
+
+            dias.Points.AddXY("Lunes", ganancias[0]);
+            dias.Points.AddXY("Martes", ganancias[1]);
+            dias.Points.AddXY("Miércoles", ganancias[2]);
+            dias.Points.AddXY("Jueves", ganancias[3]);
+            dias.Points.AddXY("Viernes", ganancias[4]);
+            dias.Points.AddXY("Sábado", ganancias[5]);
+            dias.Points.AddXY("Domingo", ganancias[6]);
 
             grafico.Series.Add(dias);
             this.Controls.Add(grafico);
@@ -97,13 +100,13 @@ namespace Sistema
             tablaD.Columns.Add("Fecha", "Fecha");
 
             // Datos de ejemplo
-            var datos = new List<(string dia, int mm)> { ("Domingo", 2), ("Lunes", 3), ("Martes", 6) };
+            var datos = Conexion.singleton().tablaDevoluciones();
 
 
             // Agregar filas
-            foreach (var (dia, mm) in datos)
+            foreach (var (producto, perdida, cantidad, fecha) in datos)
             {
-                tablaD.Rows.Add(dia, mm);
+                tablaD.Rows.Add(producto, perdida, cantidad, fecha);
             }
 
             this.Controls.Add(tituloTD);
@@ -134,12 +137,12 @@ namespace Sistema
             tablaR.Columns.Add("Fecha", "Fecha");
 
             // Datos de ejemplo
-            datos = new List<(string dia, int mm)> { ("Domingo", 2), ("Lunes", 3), ("Martes", 6) };
+            datos = Conexion.singleton().tablaVentas();
 
             // Agregar filas
-            foreach (var (dia, mm) in datos)
+            foreach (var (producto, ganancia, cantidad, fecha) in datos)
             {
-                tablaR.Rows.Add(dia, mm);
+                tablaR.Rows.Add(producto, ganancia, cantidad, fecha);
             }
 
             this.Controls.Add(tituloTR);
@@ -169,13 +172,12 @@ namespace Sistema
             tablaG.Columns.Add("Fecha", "Fecha");
 
             // Datos de ejemplo
-            datos = new List<(string dia, int mm)> { ("Domingo", 2), ("Lunes", 3), ("Martes", 6) };
-            datos.Add(("Sabado", 5));
+            var datos2 = Conexion.singleton().tablaGananciasSemana();
 
             // Agregar filas
-            foreach (var (dia, mm) in datos)
+            foreach (var (semana, ganancia, fecha) in datos2)
             {
-                tablaG.Rows.Add(dia, mm);
+                tablaG.Rows.Add(semana, ganancia, fecha);
             }
 
             this.Controls.Add(tituloTG);

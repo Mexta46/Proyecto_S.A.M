@@ -13,10 +13,12 @@ namespace Sistema
 {
     public partial class ucVentasE : UserControl
     {
+        private string empleado;
         Configuraciones conf = new Configuraciones();
-        public ucVentasE()
+        public ucVentasE(string empleado)
         {
             InitializeComponent();
+            this.empleado = empleado;
             conf.botonCircular(btnEliminar, 25, 75);
             conf.botonCircular(btnBorrarT, 30, 90);
             conf.botonCircular(btnRealizarC, 30, 120);

@@ -31,6 +31,12 @@
             btnGuardar = new Button();
             btnCancelar = new Button();
             dgTabla = new DataGridView();
+            Clave = new DataGridViewTextBoxColumn();
+            ClaveProducto = new DataGridViewTextBoxColumn();
+            Producto = new DataGridViewTextBoxColumn();
+            Marca = new DataGridViewTextBoxColumn();
+            Cantidad = new DataGridViewTextBoxColumn();
+            Total = new DataGridViewTextBoxColumn();
             btnEliminar = new Button();
             btnEditar = new Button();
             lblProducto = new Label();
@@ -66,11 +72,54 @@
             // 
             // dgTabla
             // 
+            dgTabla.BorderStyle = BorderStyle.None;
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgTabla.Columns.AddRange(new DataGridViewColumn[] { Clave, ClaveProducto, Producto, Marca, Cantidad, Total });
             dgTabla.Location = new Point(114, 203);
             dgTabla.Name = "dgTabla";
+            dgTabla.ReadOnly = true;
+            dgTabla.RowHeadersVisible = false;
             dgTabla.Size = new Size(240, 225);
             dgTabla.TabIndex = 2;
+            dgTabla.CellClick += dgTabla_CellClick;
+            // 
+            // Clave
+            // 
+            Clave.HeaderText = "Clave";
+            Clave.Name = "Clave";
+            Clave.ReadOnly = true;
+            Clave.Visible = false;
+            // 
+            // ClaveProducto
+            // 
+            ClaveProducto.HeaderText = "ClaveProducto";
+            ClaveProducto.Name = "ClaveProducto";
+            ClaveProducto.ReadOnly = true;
+            ClaveProducto.Visible = false;
+            // 
+            // Producto
+            // 
+            Producto.HeaderText = "Producto";
+            Producto.Name = "Producto";
+            Producto.ReadOnly = true;
+            // 
+            // Marca
+            // 
+            Marca.HeaderText = "Marca";
+            Marca.Name = "Marca";
+            Marca.ReadOnly = true;
+            // 
+            // Cantidad
+            // 
+            Cantidad.HeaderText = "Cantidad";
+            Cantidad.Name = "Cantidad";
+            Cantidad.ReadOnly = true;
+            // 
+            // Total
+            // 
+            Total.HeaderText = "Total";
+            Total.Name = "Total";
+            Total.ReadOnly = true;
             // 
             // btnEliminar
             // 
@@ -82,6 +131,7 @@
             btnEliminar.TabIndex = 3;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = false;
+            btnEliminar.Click += btnEliminar_Click;
             // 
             // btnEditar
             // 
@@ -93,6 +143,7 @@
             btnEditar.TabIndex = 4;
             btnEditar.Text = "Editar";
             btnEditar.UseVisualStyleBackColor = false;
+            btnEditar.Click += btnEditar_Click;
             // 
             // lblProducto
             // 
@@ -119,6 +170,8 @@
             cbProducto.Name = "cbProducto";
             cbProducto.Size = new Size(189, 23);
             cbProducto.TabIndex = 7;
+            cbProducto.SelectedIndexChanged += cbProducto_SelectedIndexChanged;
+            cbProducto.TextChanged += cbProducto_TextChanged;
             // 
             // txtCantidad
             // 
@@ -161,5 +214,11 @@
         private Label lblCantidad;
         private ComboBox cbProducto;
         private TextBox txtCantidad;
+        private DataGridViewTextBoxColumn Clave;
+        private DataGridViewTextBoxColumn ClaveProducto;
+        private DataGridViewTextBoxColumn Producto;
+        private DataGridViewTextBoxColumn Marca;
+        private DataGridViewTextBoxColumn Cantidad;
+        private DataGridViewTextBoxColumn Total;
     }
 }

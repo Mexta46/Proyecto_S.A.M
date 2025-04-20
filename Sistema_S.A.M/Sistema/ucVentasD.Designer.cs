@@ -32,7 +32,7 @@
             lblBuscador = new Label();
             btnEditar = new Button();
             dgTabla = new DataGridView();
-            cbBuscador = new ComboBox();
+            txtBuscador = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
             // 
@@ -71,25 +71,29 @@
             // 
             // dgTabla
             // 
+            dgTabla.BorderStyle = BorderStyle.None;
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgTabla.Location = new Point(306, 307);
+            dgTabla.Location = new Point(306, 229);
             dgTabla.Name = "dgTabla";
-            dgTabla.Size = new Size(407, 300);
+            dgTabla.ReadOnly = true;
+            dgTabla.RowHeadersVisible = false;
+            dgTabla.Size = new Size(407, 378);
             dgTabla.TabIndex = 3;
+            dgTabla.CellClick += dgTabla_CellClick;
             // 
-            // cbBuscador
+            // txtBuscador
             // 
-            cbBuscador.FormattingEnabled = true;
-            cbBuscador.Location = new Point(306, 105);
-            cbBuscador.Name = "cbBuscador";
-            cbBuscador.Size = new Size(338, 23);
-            cbBuscador.TabIndex = 4;
+            txtBuscador.Location = new Point(306, 95);
+            txtBuscador.Name = "txtBuscador";
+            txtBuscador.Size = new Size(407, 23);
+            txtBuscador.TabIndex = 4;
+            txtBuscador.TextChanged += txtBuscador_TextChanged;
             // 
             // ucVentasD
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(cbBuscador);
+            Controls.Add(txtBuscador);
             Controls.Add(dgTabla);
             Controls.Add(btnEditar);
             Controls.Add(lblBuscador);
@@ -108,6 +112,6 @@
         private Label lblBuscador;
         private Button btnEditar;
         private DataGridView dgTabla;
-        private ComboBox cbBuscador;
+        private TextBox txtBuscador;
     }
 }

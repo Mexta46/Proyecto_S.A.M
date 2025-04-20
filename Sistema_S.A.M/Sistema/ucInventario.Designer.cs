@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             lblBuscador = new Label();
-            cbBuscador = new ComboBox();
             dgTabla = new DataGridView();
+            txtBuscador = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
             // 
@@ -43,14 +43,6 @@
             lblBuscador.TabIndex = 0;
             lblBuscador.Text = "Buscador";
             // 
-            // cbBuscador
-            // 
-            cbBuscador.FormattingEnabled = true;
-            cbBuscador.Location = new Point(208, 114);
-            cbBuscador.Name = "cbBuscador";
-            cbBuscador.Size = new Size(121, 23);
-            cbBuscador.TabIndex = 1;
-            // 
             // dgTabla
             // 
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -59,12 +51,20 @@
             dgTabla.Size = new Size(240, 150);
             dgTabla.TabIndex = 2;
             // 
+            // txtBuscador
+            // 
+            txtBuscador.Location = new Point(224, 111);
+            txtBuscador.Name = "txtBuscador";
+            txtBuscador.Size = new Size(100, 23);
+            txtBuscador.TabIndex = 3;
+            txtBuscador.TextChanged += txtBuscador_TextChanged;
+            // 
             // ucInventario
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(txtBuscador);
             Controls.Add(dgTabla);
-            Controls.Add(cbBuscador);
             Controls.Add(lblBuscador);
             Name = "ucInventario";
             Size = new Size(628, 608);
@@ -77,7 +77,7 @@
         #endregion
 
         private Label lblBuscador;
-        private ComboBox cbBuscador;
         private DataGridView dgTabla;
+        private TextBox txtBuscador;
     }
 }

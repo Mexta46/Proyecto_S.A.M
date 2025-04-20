@@ -12,10 +12,12 @@ namespace Sistema
 {
     public partial class frmMenuEmpleado : Form
     {
+        private string empleado;
         Configuraciones configuraciones = new Configuraciones();
-        public frmMenuEmpleado()
+        public frmMenuEmpleado(string empleado)
         {
             InitializeComponent();
+            this.empleado = empleado;
             configuraciones.formConf(this);
             configuraciones.botonCuadrado(btnMinimizar, 45, 45);
             configuraciones.botonCuadrado(btnClose, 45, 45);
@@ -73,7 +75,7 @@ namespace Sistema
         private void btnVentas_Click(object sender, EventArgs e)
         {
             pbGoofy.Visible = true;
-            ucVentasE ventas = new ucVentasE();
+            ucVentasE ventas = new ucVentasE(this.empleado);
             ventas.Dock = DockStyle.Fill;
             panelPrincipal.Controls.Clear();
             panelPrincipal.Controls.Add(ventas);
