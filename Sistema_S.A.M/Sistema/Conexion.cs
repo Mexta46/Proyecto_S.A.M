@@ -35,12 +35,13 @@ namespace Sistema
 
         }
 
-        public (bool, string) checarUsuario(string user, string con)
+        public (bool, string, int) checarUsuario(string user, string con)
         {
             try
             {
                 bool existe = false;
                 string mensaje = "";
+                int claveuser = 0;
 
                 using (MySqlConnection conection = new MySqlConnection(cadena))
                 {
@@ -56,7 +57,8 @@ namespace Sistema
                             if (reader.Read())
                             {
                                 existe = true;
-                                mensaje = reader.GetValue(6).ToString();
+                                mensaje = reader.GetString(6);
+                                claveuser = reader.GetInt32(0);
                             }
                             else
                             {
@@ -65,15 +67,15 @@ namespace Sistema
                         }
                     }
                 }
-                return (existe, mensaje);
+                return (existe, mensaje, claveuser);
             }
             catch (MySqlException)
             {
-                return (false, "Error en la conexion de la base de datos");
+                return (false, "Error en la conexion de la base de datos",0);
             }
             catch (Exception ex)
             {
-                return (false, $"Error: {ex.Message}");
+                return (false, $"Error: {ex.Message}",0);
             }
         }
 
@@ -374,7 +376,7 @@ namespace Sistema
                             int i = 0;
                             while (reader.Read())
                             {
-                                inventario[i] = ((reader.GetString(1), reader.GetString(2), reader.GetDecimal(3), reader.GetInt32(4), reader.GetString(5)));
+                            inventario[i] = ((reader.GetString(0), reader.GetString(1), reader.GetDecimal(2), reader.GetInt32(3), (reader.GetString(4) + reader.GetString(5))));
                                 i++;
                             }
                             return inventario;
@@ -1383,6 +1385,148 @@ namespace Sistema
                 MessageBox.Show($"Error: {ex.Message}");
             }
         }
+
+        public (int, string, decimal)[] buscarProductoCodigo(string entrada)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    (int, string, decimal)[] productos = new (int, string, decimal)[1];
+                    string consulta = "SELECT Clave_producto, Nombre_producto, Marca_producto, Precio_neto FROM Productos WHERE Codigo = @codi";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@codi", entrada);
+                        using (MySqlDataReader reader = cm.ExecuteReader())
+                        {
+                            int i = 0;
+                            while (reader.Read())
+                            {
+                                productos[i] = (reader.GetInt32(0), reader.GetString(1) + " " + reader.GetString(2), reader.GetDecimal(3));
+                                i++;
+                            }
+                            return productos;
+                        }
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("El codigo de barras no esta en la base de datos");
+                return new (int, string, decimal)[0];
+            }
+            catch (Exception ex)
+            {
+                return new (int, string, decimal)[0];
+            }
+        }
+
+        public (int, string, decimal)[] buscarProductoClave(int entrada)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    (int, string, decimal)[] productos = new (int, string, decimal)[1];
+                    string consulta = "SELECT Clave_producto, Nombre_producto, Marca_producto, Precio_neto FROM Productos WHERE Clave_producto = @clave";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@clave", entrada);
+                        using (MySqlDataReader reader = cm.ExecuteReader())
+                        {
+                            int i = 0;
+                            while (reader.Read())
+                            {
+                                productos[i] = (reader.GetInt32(0), reader.GetString(1) + " " + reader.GetString(2), reader.GetDecimal(3));
+                                i++;
+                            }
+                            return productos;
+                        }
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("La clave del producto no esta en la base de datos");
+                return new (int, string, decimal)[0];
+            }
+            catch (Exception ex)
+            {
+                return new (int, string, decimal)[0];
+            }
+        }
+
+        public void AgregarVenta(DataGridView dgvProductos, decimal GananciaTotal, int usuario)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    MySqlTransaction transaccion = conexion.BeginTransaction();
+
+                    try
+                    {
+                        // 1. Insertar en tabla Ventas
+                        string insertVenta = "INSERT INTO Ventas (Fecha_venta, Ganancia_total, Clave_usuario) VALUES (@fecha, @ganancia, @user); SELECT LAST_INSERT_ID();";
+                        int claveVenta;
+
+                        using (MySqlCommand cmdVenta = new MySqlCommand(insertVenta, conexion, transaccion))
+                        {
+                            cmdVenta.Parameters.AddWithValue("@fecha", DateTime.Now);
+                            cmdVenta.Parameters.AddWithValue("@ganancia", GananciaTotal);
+                            cmdVenta.Parameters.AddWithValue("@user", usuario);
+
+                            claveVenta = Convert.ToInt32(cmdVenta.ExecuteScalar());
+                        }
+
+                        // 2. Insertar productos en Detalle_ventas
+                        foreach (DataGridViewRow row in dgvProductos.Rows)
+                        {
+                            if (row.IsNewRow) continue; // Saltar fila nueva vacía
+
+                            int claveProducto = Convert.ToInt32(row.Cells[0].Value);
+                            int cantidad = Convert.ToInt32(row.Cells[3].Value);
+                            decimal total = Convert.ToDecimal(row.Cells[4].Value);
+
+                            string insertDetalle = @"INSERT INTO Detalle_ventas 
+                        (Clave_venta, Clave_producto, Cantidad, Total) 
+                        VALUES (@venta, @producto, @cantidad, @total)";
+
+                            using (MySqlCommand cmdDetalle = new MySqlCommand(insertDetalle, conexion, transaccion))
+                            {
+                                cmdDetalle.Parameters.AddWithValue("@venta", claveVenta);
+                                cmdDetalle.Parameters.AddWithValue("@producto", claveProducto);
+                                cmdDetalle.Parameters.AddWithValue("@cantidad", cantidad);
+                                cmdDetalle.Parameters.AddWithValue("@total", total);
+                                cmdDetalle.ExecuteNonQuery();
+                            }
+                        }
+                        string consulta = "UPDATE Ganancias_usuario SET Ganancias = Ganancias + @ganancia WHERE Clave_usuario = @usuario";
+                        using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                        {
+                            cm.Parameters.AddWithValue("@ganancia", GananciaTotal);
+                            cm.Parameters.AddWithValue("@usuario", usuario);
+                            cm.ExecuteNonQuery();
+                        }
+                        transaccion.Commit();
+                        MessageBox.Show("Venta registrada con éxito.");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaccion.Rollback();
+                        MessageBox.Show("Error al guardar venta: " + ex.Message);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error de conexión: " + ex.Message);
+            }
+        }
+
     }
 
 }

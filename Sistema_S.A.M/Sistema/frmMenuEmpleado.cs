@@ -12,9 +12,9 @@ namespace Sistema
 {
     public partial class frmMenuEmpleado : Form
     {
-        private string empleado;
+        private int empleado;
         Configuraciones configuraciones = new Configuraciones();
-        public frmMenuEmpleado(string empleado)
+        public frmMenuEmpleado(int empleado)
         {
             InitializeComponent();
             this.empleado = empleado;

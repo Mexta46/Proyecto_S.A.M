@@ -77,7 +77,7 @@ namespace Sistema
                 else if (checador.Item2 == "Empleado")
                 {
                     this.Hide();
-                    frmMenuEmpleado menuEmpleado = new frmMenuEmpleado(txtUsuario.Text);
+                    frmMenuEmpleado menuEmpleado = new frmMenuEmpleado(checador.Item3);
                     menuEmpleado.Show();
                 }
                 else

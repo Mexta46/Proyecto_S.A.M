@@ -37,6 +37,11 @@
             lblLista = new Label();
             lblTotal = new Label();
             txtTotal = new TextBox();
+            ClaveProducto = new DataGridViewTextBoxColumn();
+            Producto = new DataGridViewTextBoxColumn();
+            PrecioNeto = new DataGridViewTextBoxColumn();
+            Cantidad = new DataGridViewTextBoxColumn();
+            Total = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgLista).BeginInit();
             SuspendLayout();
             // 
@@ -47,14 +52,20 @@
             cbBuscador.Name = "cbBuscador";
             cbBuscador.Size = new Size(347, 23);
             cbBuscador.TabIndex = 0;
+            cbBuscador.SelectedIndexChanged += cbBuscador_SelectedIndexChanged;
+            cbBuscador.KeyDown += cbBuscador_KeyDown;
             // 
             // dgLista
             // 
             dgLista.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgLista.Columns.AddRange(new DataGridViewColumn[] { ClaveProducto, Producto, PrecioNeto, Cantidad, Total });
             dgLista.Location = new Point(188, 169);
             dgLista.Name = "dgLista";
+            dgLista.ReadOnly = true;
+            dgLista.RowHeadersVisible = false;
             dgLista.Size = new Size(347, 248);
             dgLista.TabIndex = 1;
+            dgLista.CellClick += dgLista_CellClick;
             // 
             // btnEliminar
             // 
@@ -66,6 +77,7 @@
             btnEliminar.TabIndex = 2;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = false;
+            btnEliminar.Click += btnEliminar_Click;
             // 
             // btnBorrarT
             // 
@@ -77,6 +89,7 @@
             btnBorrarT.TabIndex = 3;
             btnBorrarT.Text = "Borrar todo";
             btnBorrarT.UseVisualStyleBackColor = false;
+            btnBorrarT.Click += btnBorrarT_Click;
             // 
             // btnRealizarC
             // 
@@ -88,6 +101,7 @@
             btnRealizarC.TabIndex = 4;
             btnRealizarC.Text = "Finalizar compra";
             btnRealizarC.UseVisualStyleBackColor = false;
+            btnRealizarC.Click += btnRealizarC_Click;
             // 
             // lblProducto
             // 
@@ -124,6 +138,39 @@
             txtTotal.Size = new Size(305, 23);
             txtTotal.TabIndex = 8;
             // 
+            // ClaveProducto
+            // 
+            ClaveProducto.HeaderText = "ClaveProducto";
+            ClaveProducto.Name = "ClaveProducto";
+            ClaveProducto.ReadOnly = true;
+            ClaveProducto.Visible = false;
+            // 
+            // Producto
+            // 
+            Producto.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            Producto.HeaderText = "Producto";
+            Producto.Name = "Producto";
+            Producto.ReadOnly = true;
+            Producto.Width = 81;
+            // 
+            // PrecioNeto
+            // 
+            PrecioNeto.HeaderText = "Precio";
+            PrecioNeto.Name = "PrecioNeto";
+            PrecioNeto.ReadOnly = true;
+            // 
+            // Cantidad
+            // 
+            Cantidad.HeaderText = "Cantidad";
+            Cantidad.Name = "Cantidad";
+            Cantidad.ReadOnly = true;
+            // 
+            // Total
+            // 
+            Total.HeaderText = "Total";
+            Total.Name = "Total";
+            Total.ReadOnly = true;
+            // 
             // ucVentasE
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -156,5 +203,10 @@
         private Label lblLista;
         private Label lblTotal;
         private TextBox txtTotal;
+        private DataGridViewTextBoxColumn ClaveProducto;
+        private DataGridViewTextBoxColumn Producto;
+        private DataGridViewTextBoxColumn PrecioNeto;
+        private DataGridViewTextBoxColumn Cantidad;
+        private DataGridViewTextBoxColumn Total;
     }
 }
