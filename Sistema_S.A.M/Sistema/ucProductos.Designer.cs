@@ -32,7 +32,7 @@
             lblMarca = new Label();
             lblCodigo = new Label();
             lblPrecioBruto = new Label();
-            lblPrecioNeto = new Label();
+            lblPorcentaje = new Label();
             lblProveedor = new Label();
             lblCantidad = new Label();
             lblUbicacion = new Label();
@@ -40,14 +40,25 @@
             txtNombreM = new TextBox();
             txtCodigoB = new TextBox();
             txtPrecioB = new TextBox();
-            txtPrecioN = new TextBox();
-            txtProveedor = new TextBox();
+            txtPorcentaje = new TextBox();
             txtCantidad = new TextBox();
-            txtUbicacion = new TextBox();
             btnEliminar = new Button();
             btnEditar = new Button();
             btnAgregar = new Button();
             dgTabla = new DataGridView();
+            ClaveProducto = new DataGridViewTextBoxColumn();
+            ClaveProveedor = new DataGridViewTextBoxColumn();
+            ClaveUbicacion = new DataGridViewTextBoxColumn();
+            Producto = new DataGridViewTextBoxColumn();
+            Marca = new DataGridViewTextBoxColumn();
+            Codigo = new DataGridViewTextBoxColumn();
+            PrecioBruto = new DataGridViewTextBoxColumn();
+            PrecioNeto = new DataGridViewTextBoxColumn();
+            Proveedor = new DataGridViewTextBoxColumn();
+            Cantidad = new DataGridViewTextBoxColumn();
+            Ubicacion = new DataGridViewTextBoxColumn();
+            cbProveedor = new ComboBox();
+            cbUbicacion = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
             // 
@@ -87,14 +98,14 @@
             lblPrecioBruto.TabIndex = 3;
             lblPrecioBruto.Text = "Precio bruto";
             // 
-            // lblPrecioNeto
+            // lblPorcentaje
             // 
-            lblPrecioNeto.AutoSize = true;
-            lblPrecioNeto.Location = new Point(67, 140);
-            lblPrecioNeto.Name = "lblPrecioNeto";
-            lblPrecioNeto.Size = new Size(67, 15);
-            lblPrecioNeto.TabIndex = 4;
-            lblPrecioNeto.Text = "Precio neto";
+            lblPorcentaje.AutoSize = true;
+            lblPorcentaje.Location = new Point(67, 140);
+            lblPorcentaje.Name = "lblPorcentaje";
+            lblPorcentaje.Size = new Size(130, 15);
+            lblPorcentaje.TabIndex = 4;
+            lblPorcentaje.Text = "Porcentaje de ganancia";
             // 
             // lblProveedor
             // 
@@ -151,19 +162,12 @@
             txtPrecioB.Size = new Size(100, 23);
             txtPrecioB.TabIndex = 11;
             // 
-            // txtPrecioN
+            // txtPorcentaje
             // 
-            txtPrecioN.Location = new Point(67, 158);
-            txtPrecioN.Name = "txtPrecioN";
-            txtPrecioN.Size = new Size(100, 23);
-            txtPrecioN.TabIndex = 12;
-            // 
-            // txtProveedor
-            // 
-            txtProveedor.Location = new Point(224, 158);
-            txtProveedor.Name = "txtProveedor";
-            txtProveedor.Size = new Size(100, 23);
-            txtProveedor.TabIndex = 13;
+            txtPorcentaje.Location = new Point(67, 158);
+            txtPorcentaje.Name = "txtPorcentaje";
+            txtPorcentaje.Size = new Size(100, 23);
+            txtPorcentaje.TabIndex = 12;
             // 
             // txtCantidad
             // 
@@ -171,13 +175,6 @@
             txtCantidad.Name = "txtCantidad";
             txtCantidad.Size = new Size(100, 23);
             txtCantidad.TabIndex = 14;
-            // 
-            // txtUbicacion
-            // 
-            txtUbicacion.Location = new Point(513, 158);
-            txtUbicacion.Name = "txtUbicacion";
-            txtUbicacion.Size = new Size(100, 23);
-            txtUbicacion.TabIndex = 15;
             // 
             // btnEliminar
             // 
@@ -189,6 +186,7 @@
             btnEliminar.TabIndex = 19;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = false;
+            btnEliminar.Click += btnEliminar_Click;
             // 
             // btnEditar
             // 
@@ -200,6 +198,7 @@
             btnEditar.TabIndex = 18;
             btnEditar.Text = "Editar";
             btnEditar.UseVisualStyleBackColor = false;
+            btnEditar.Click += btnEditar_Click;
             // 
             // btnAgregar
             // 
@@ -211,27 +210,119 @@
             btnAgregar.TabIndex = 17;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = false;
+            btnAgregar.Click += btnAgregar_Click;
             // 
             // dgTabla
             // 
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgTabla.Columns.AddRange(new DataGridViewColumn[] { ClaveProducto, ClaveProveedor, ClaveUbicacion, Producto, Marca, Codigo, PrecioBruto, PrecioNeto, Proveedor, Cantidad, Ubicacion });
             dgTabla.Location = new Point(79, 280);
             dgTabla.Name = "dgTabla";
+            dgTabla.ReadOnly = true;
+            dgTabla.RowHeadersVisible = false;
             dgTabla.Size = new Size(524, 279);
             dgTabla.TabIndex = 16;
+            dgTabla.CellClick += dgTabla_CellClick;
+            // 
+            // ClaveProducto
+            // 
+            ClaveProducto.HeaderText = "ClaveProducto";
+            ClaveProducto.Name = "ClaveProducto";
+            ClaveProducto.ReadOnly = true;
+            ClaveProducto.Visible = false;
+            // 
+            // ClaveProveedor
+            // 
+            ClaveProveedor.HeaderText = "ClaveProveedor";
+            ClaveProveedor.Name = "ClaveProveedor";
+            ClaveProveedor.ReadOnly = true;
+            ClaveProveedor.Visible = false;
+            // 
+            // ClaveUbicacion
+            // 
+            ClaveUbicacion.HeaderText = "ClaveUbicacion";
+            ClaveUbicacion.Name = "ClaveUbicacion";
+            ClaveUbicacion.ReadOnly = true;
+            ClaveUbicacion.Visible = false;
+            // 
+            // Producto
+            // 
+            Producto.HeaderText = "Nombre de producto";
+            Producto.Name = "Producto";
+            Producto.ReadOnly = true;
+            // 
+            // Marca
+            // 
+            Marca.HeaderText = "Marca";
+            Marca.Name = "Marca";
+            Marca.ReadOnly = true;
+            // 
+            // Codigo
+            // 
+            Codigo.HeaderText = "Codigo de barras";
+            Codigo.Name = "Codigo";
+            Codigo.ReadOnly = true;
+            // 
+            // PrecioBruto
+            // 
+            PrecioBruto.HeaderText = "Precio bruto";
+            PrecioBruto.Name = "PrecioBruto";
+            PrecioBruto.ReadOnly = true;
+            // 
+            // PrecioNeto
+            // 
+            PrecioNeto.HeaderText = "Precio neto";
+            PrecioNeto.Name = "PrecioNeto";
+            PrecioNeto.ReadOnly = true;
+            // 
+            // Proveedor
+            // 
+            Proveedor.HeaderText = "Proveedor";
+            Proveedor.Name = "Proveedor";
+            Proveedor.ReadOnly = true;
+            // 
+            // Cantidad
+            // 
+            Cantidad.HeaderText = "Cantidad";
+            Cantidad.Name = "Cantidad";
+            Cantidad.ReadOnly = true;
+            // 
+            // Ubicacion
+            // 
+            Ubicacion.HeaderText = "Ubicación";
+            Ubicacion.Name = "Ubicacion";
+            Ubicacion.ReadOnly = true;
+            // 
+            // cbProveedor
+            // 
+            cbProveedor.FormattingEnabled = true;
+            cbProveedor.Location = new Point(224, 158);
+            cbProveedor.Name = "cbProveedor";
+            cbProveedor.Size = new Size(121, 23);
+            cbProveedor.TabIndex = 20;
+            cbProveedor.SelectedIndexChanged += cbProveedor_SelectedIndexChanged;
+            // 
+            // cbUbicacion
+            // 
+            cbUbicacion.FormattingEnabled = true;
+            cbUbicacion.Location = new Point(513, 158);
+            cbUbicacion.Name = "cbUbicacion";
+            cbUbicacion.Size = new Size(121, 23);
+            cbUbicacion.TabIndex = 21;
+            cbUbicacion.SelectedIndexChanged += cbUbicacion_SelectedIndexChanged;
             // 
             // ucProductos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(cbUbicacion);
+            Controls.Add(cbProveedor);
             Controls.Add(btnEliminar);
             Controls.Add(btnEditar);
             Controls.Add(btnAgregar);
             Controls.Add(dgTabla);
-            Controls.Add(txtUbicacion);
             Controls.Add(txtCantidad);
-            Controls.Add(txtProveedor);
-            Controls.Add(txtPrecioN);
+            Controls.Add(txtPorcentaje);
             Controls.Add(txtPrecioB);
             Controls.Add(txtCodigoB);
             Controls.Add(txtNombreM);
@@ -239,7 +330,7 @@
             Controls.Add(lblUbicacion);
             Controls.Add(lblCantidad);
             Controls.Add(lblProveedor);
-            Controls.Add(lblPrecioNeto);
+            Controls.Add(lblPorcentaje);
             Controls.Add(lblPrecioBruto);
             Controls.Add(lblCodigo);
             Controls.Add(lblMarca);
@@ -258,7 +349,7 @@
         private Label lblMarca;
         private Label lblCodigo;
         private Label lblPrecioBruto;
-        private Label lblPrecioNeto;
+        private Label lblPorcentaje;
         private Label lblProveedor;
         private Label lblCantidad;
         private Label lblUbicacion;
@@ -266,13 +357,24 @@
         private TextBox txtNombreM;
         private TextBox txtCodigoB;
         private TextBox txtPrecioB;
-        private TextBox txtPrecioN;
-        private TextBox txtProveedor;
+        private TextBox txtPorcentaje;
         private TextBox txtCantidad;
-        private TextBox txtUbicacion;
         private Button btnEliminar;
         private Button btnEditar;
         private Button btnAgregar;
         private DataGridView dgTabla;
+        private ComboBox cbProveedor;
+        private DataGridViewTextBoxColumn ClaveProducto;
+        private DataGridViewTextBoxColumn ClaveProveedor;
+        private DataGridViewTextBoxColumn ClaveUbicacion;
+        private DataGridViewTextBoxColumn Producto;
+        private DataGridViewTextBoxColumn Marca;
+        private DataGridViewTextBoxColumn Codigo;
+        private DataGridViewTextBoxColumn PrecioBruto;
+        private DataGridViewTextBoxColumn PrecioNeto;
+        private DataGridViewTextBoxColumn Proveedor;
+        private DataGridViewTextBoxColumn Cantidad;
+        private DataGridViewTextBoxColumn Ubicacion;
+        private ComboBox cbUbicacion;
     }
 }

@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             panelOpciones = new Panel();
+            btnProveedores = new Button();
+            btnSalida = new Button();
             btnVentas = new Button();
             btnCamaras = new Button();
             btnProductos = new Button();
@@ -41,7 +43,6 @@
             lblNavegador = new Label();
             btnMinimizar = new Button();
             btnClose = new Button();
-            btnSalida = new Button();
             panelOpciones.SuspendLayout();
             panelPrincipal.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbGoofy).BeginInit();
@@ -51,6 +52,7 @@
             // panelOpciones
             // 
             panelOpciones.BackColor = Color.FromArgb(95, 110, 99);
+            panelOpciones.Controls.Add(btnProveedores);
             panelOpciones.Controls.Add(btnSalida);
             panelOpciones.Controls.Add(btnVentas);
             panelOpciones.Controls.Add(btnCamaras);
@@ -62,6 +64,30 @@
             panelOpciones.Name = "panelOpciones";
             panelOpciones.Size = new Size(200, 562);
             panelOpciones.TabIndex = 0;
+            // 
+            // btnProveedores
+            // 
+            btnProveedores.BackColor = Color.FromArgb(132, 116, 152);
+            btnProveedores.ForeColor = Color.White;
+            btnProveedores.Location = new Point(53, 428);
+            btnProveedores.Name = "btnProveedores";
+            btnProveedores.Size = new Size(75, 23);
+            btnProveedores.TabIndex = 10;
+            btnProveedores.Text = "Proveedores";
+            btnProveedores.UseVisualStyleBackColor = false;
+            btnProveedores.Click += btnProveedores_Click;
+            // 
+            // btnSalida
+            // 
+            btnSalida.BackColor = Color.FromArgb(132, 116, 152);
+            btnSalida.ForeColor = Color.White;
+            btnSalida.Location = new Point(53, 483);
+            btnSalida.Name = "btnSalida";
+            btnSalida.Size = new Size(75, 23);
+            btnSalida.TabIndex = 9;
+            btnSalida.Text = "Salir";
+            btnSalida.UseVisualStyleBackColor = false;
+            btnSalida.Click += btnSalida_Click;
             // 
             // btnVentas
             // 
@@ -200,18 +226,6 @@
             btnClose.UseVisualStyleBackColor = false;
             btnClose.Click += btnClose_Click;
             // 
-            // btnSalida
-            // 
-            btnSalida.BackColor = Color.FromArgb(132, 116, 152);
-            btnSalida.ForeColor = Color.White;
-            btnSalida.Location = new Point(53, 428);
-            btnSalida.Name = "btnSalida";
-            btnSalida.Size = new Size(75, 23);
-            btnSalida.TabIndex = 9;
-            btnSalida.Text = "Salir";
-            btnSalida.UseVisualStyleBackColor = false;
-            btnSalida.Click += btnSalida_Click;
-            // 
             // frmMenuDueno
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -247,5 +261,6 @@
         private Button btnVentas;
         private PictureBox pbGoofy;
         private Button btnSalida;
+        private Button btnProveedores;
     }
 }

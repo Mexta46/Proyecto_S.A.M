@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnGuardar = new Button();
+            btnAceptar = new Button();
             btnCancelar = new Button();
             dgTabla = new DataGridView();
             Clave = new DataGridViewTextBoxColumn();
@@ -46,17 +46,17 @@
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
             // 
-            // btnGuardar
+            // btnAceptar
             // 
-            btnGuardar.BackColor = Color.FromArgb(87, 65, 115);
-            btnGuardar.ForeColor = Color.White;
-            btnGuardar.Location = new Point(58, 490);
-            btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(75, 23);
-            btnGuardar.TabIndex = 0;
-            btnGuardar.Text = "Guardar";
-            btnGuardar.UseVisualStyleBackColor = false;
-            btnGuardar.Click += btnGuardar_Click;
+            btnAceptar.BackColor = Color.FromArgb(87, 65, 115);
+            btnAceptar.ForeColor = Color.White;
+            btnAceptar.Location = new Point(58, 490);
+            btnAceptar.Name = "btnAceptar";
+            btnAceptar.Size = new Size(75, 23);
+            btnAceptar.TabIndex = 0;
+            btnAceptar.Text = "Aceptar";
+            btnAceptar.UseVisualStyleBackColor = false;
+            btnAceptar.Click += btnAceptar_Click;
             // 
             // btnCancelar
             // 
@@ -165,6 +165,7 @@
             // 
             // cbProducto
             // 
+            cbProducto.Enabled = false;
             cbProducto.FormattingEnabled = true;
             cbProducto.Location = new Point(95, 60);
             cbProducto.Name = "cbProducto";
@@ -175,6 +176,7 @@
             // 
             // txtCantidad
             // 
+            txtCantidad.Enabled = false;
             txtCantidad.Location = new Point(328, 60);
             txtCantidad.Name = "txtCantidad";
             txtCantidad.Size = new Size(100, 23);
@@ -193,7 +195,7 @@
             Controls.Add(btnEliminar);
             Controls.Add(dgTabla);
             Controls.Add(btnCancelar);
-            Controls.Add(btnGuardar);
+            Controls.Add(btnAceptar);
             Name = "frmEditarVenta";
             StartPosition = FormStartPosition.CenterParent;
             Text = "frmEditarVenta";
@@ -205,7 +207,7 @@
 
         #endregion
 
-        private Button btnGuardar;
+        private Button btnAceptar;
         private Button btnCancelar;
         private DataGridView dgTabla;
         private Button btnEliminar;

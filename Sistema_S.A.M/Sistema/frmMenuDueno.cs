@@ -26,6 +26,7 @@ namespace Sistema
             configuraciones.botonCircular(btnVentas, 30, 90);
             configuraciones.botonCircular(btnCamaras, 30, 90);
             configuraciones.botonCircular(btnSalida, 30, 90);
+            configuraciones.botonCircular(btnProveedores, 30, 90);
         }
 
         private void frmMenuDueno_Load(object sender, EventArgs e)
@@ -132,6 +133,14 @@ namespace Sistema
             frmPrincipal principal = new frmPrincipal();
             this.Hide();
             principal.Show();
+        }
+
+        private void btnProveedores_Click(object sender, EventArgs e)
+        {
+            ucProveedores proveedores = new ucProveedores();
+            proveedores.Dock = DockStyle.Fill;
+            panelPrincipal.Controls.Clear();
+            panelPrincipal.Controls.Add(proveedores);
         }
     }
 }

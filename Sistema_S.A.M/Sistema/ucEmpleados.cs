@@ -13,6 +13,7 @@ namespace Sistema
     public partial class ucEmpleados : UserControl
     {
         Configuraciones configuraciones = new Configuraciones();
+        private int seleccionE = 0;
         public ucEmpleados()
         {
             InitializeComponent();
@@ -23,8 +24,19 @@ namespace Sistema
 
         private void ucEmpleados_Load(object sender, EventArgs e)
         {
+            actualizarTabla();
             this.Resize += new EventHandler(ucEmpleados_Resize);
             central();
+        }
+
+        private void actualizarTabla()
+        {
+            dgTabla.Rows.Clear();
+            (int, string, decimal, decimal, string, string)[] empleados = Conexion.singleton().showEmpleados();
+            foreach (var empleado in empleados)
+            {
+                dgTabla.Rows.Add(empleado.Item1, empleado.Item2, empleado.Item3, empleado.Item4, empleado.Item5, empleado.Item6);
+            }
         }
 
         private void ucEmpleados_Resize(object sender, EventArgs e)
@@ -74,6 +86,112 @@ namespace Sistema
             lblContra.Top = txtContra.Top - lblContra.Height;
             lblTelefono.Left = txtNumeroT.Left + (txtNumeroT.Width / 2) - (lblTelefono.Width / 2);
             lblTelefono.Top = txtNumeroT.Top - lblTelefono.Height;
+        }
+
+        private void btnAgregar_Click(object sender, EventArgs e)
+        {
+            if (txtPrimerNombre.Text != "" && txtApellidoP.Text != "" && txtApellidoM.Text != "" && txtContra.Text != "")
+            {
+                Conexion.singleton().agregarEmpleado(txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, txtNumeroT.Text);
+                actualizarTabla();
+            }
+            else
+            {
+                MessageBox.Show("Rellena todos los campos");
+            }
+        }
+
+        private void btnEditar_Click(object sender, EventArgs e)
+        {
+            if (seleccionE != 0)
+            {
+                if (txtPrimerNombre.Text != "" && txtApellidoP.Text != "" && txtApellidoM.Text != "" && txtContra.Text != "")
+                {
+                    Conexion.singleton().editarEmpleado(seleccionE, txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, txtNumeroT.Text);
+                    actualizarTabla();
+                }
+                else
+                {
+                    MessageBox.Show("Rellena todos los campos");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Selecciona un empleado");
+            }
+        }
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            if (seleccionE != 0)
+            {
+                DialogResult result = MessageBox.Show("¿Estás seguro de que deseas eliminar este empleado?", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (result == DialogResult.Yes)
+                {
+                    Conexion.singleton().eliminarEmpleado(seleccionE);
+                    actualizarTabla();
+                    seleccionE = 0;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Selecciona un empleado");
+            }
+        }
+
+        private void dgTabla_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow fila = dgTabla.Rows[e.RowIndex];
+
+                int idEmpleado = Convert.ToInt32(fila.Cells[0].Value);
+
+                seleccionE = idEmpleado;
+                var datos = Conexion.singleton().showEmpleado(idEmpleado);
+                foreach (var dato in datos)
+                {
+                    txtPrimerNombre.Text = dato.Item1;
+                    txtSegundoNombre.Text = dato.Item2;
+                    txtTercerNombre.Text = dato.Item3;
+                    txtApellidoP.Text = dato.Item4;
+                    txtApellidoM.Text = dato.Item5;
+                    txtContra.Text = dato.Item6;
+                    txtNumeroT.Text = dato.Item7;
+                }
+            }
+        }
+
+        private void dgTabla_CellPainting(object sender, DataGridViewCellPaintingEventArgs e)
+        {
+            if (e.RowIndex >= 0 && (e.ColumnIndex == 2 || e.ColumnIndex == 3) && e.Value != null)
+            {
+                e.Handled = true;
+                e.PaintBackground(e.CellBounds, true);
+
+                // Leer el valor decimal
+                if (decimal.TryParse(e.Value.ToString(), out decimal valor))
+                {
+                    // Define el rango máximo (ajusta según tus datos)
+                    decimal max = 10000m;
+                    int barraAncho = (int)((e.CellBounds.Width - 6) * (valor / max));
+                    barraAncho = Math.Min(barraAncho, e.CellBounds.Width - 6); // evita desbordes
+
+                    Rectangle rect = new Rectangle(e.CellBounds.X + 3, e.CellBounds.Y + 3, barraAncho, e.CellBounds.Height - 6);
+
+                    // Color dependiendo si es ganancia o pérdida
+                    Color colorBarra = e.ColumnIndex == 2 ? Color.SeaGreen : Color.IndianRed;
+
+                    using (Brush brush = new SolidBrush(colorBarra))
+                    {
+                        e.Graphics.FillRectangle(brush, rect);
+                    }
+
+                    // Dibujar texto encima
+                    TextRenderer.DrawText(e.Graphics, valor.ToString("C2"), e.CellStyle.Font, e.CellBounds,
+                        e.CellStyle.ForeColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                }
+            }
         }
     }
 }

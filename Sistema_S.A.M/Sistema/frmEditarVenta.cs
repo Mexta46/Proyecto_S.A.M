@@ -29,7 +29,7 @@ namespace Sistema
             this.Width = ancho;
             this.Height = alto;
             this.FormBorderStyle = FormBorderStyle.None;
-            configuraciones.botonCircular(btnGuardar, 25, 85);
+            configuraciones.botonCircular(btnAceptar, 25, 85);
             configuraciones.botonCircular(btnCancelar, 25, 85);
             configuraciones.botonCircular(btnEliminar, 25, 85);
             configuraciones.botonCircular(btnEditar, 25, 85);
@@ -62,8 +62,8 @@ namespace Sistema
             lblProducto.Top = cbProducto.Top - lblProducto.Height;
             lblCantidad.Left = txtCantidad.Left + (txtCantidad.Width / 2) - (lblCantidad.Width / 2);
             lblCantidad.Top = txtCantidad.Top - lblCantidad.Height;
-            btnGuardar.Left = (this.Width / 2) - (btnGuardar.Width + (btnGuardar.Width / 2));
-            btnGuardar.Top = this.Height - (btnGuardar.Height * 2);
+            btnAceptar.Left = (this.Width / 2) - (btnAceptar.Width + (btnAceptar.Width / 2));
+            btnAceptar.Top = this.Height - (btnAceptar.Height * 2);
             btnCancelar.Left = (this.Width / 2) + (btnCancelar.Width / 2);
             btnCancelar.Top = this.Height - (btnCancelar.Height * 2);
             dgTabla.Left = (this.Width / 2) - (dgTabla.Width / 2);
@@ -74,7 +74,7 @@ namespace Sistema
             btnEliminar.Top = btnEditar.Top + (btnEliminar.Height * 2);
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private void btnAceptar_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.OK;
             this.Close();
@@ -88,9 +88,9 @@ namespace Sistema
 
         private void cbProducto_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cbProducto.SelectedValue != null)
+            if (cbProducto.SelectedValue != null && cbProducto.SelectedValue is int)
             {
-                seleccionP = Convert.ToInt32(cbProducto.SelectedValue);
+                seleccionP = (int)cbProducto.SelectedValue;
             }
         }
 

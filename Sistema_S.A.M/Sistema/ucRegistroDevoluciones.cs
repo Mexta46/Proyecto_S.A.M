@@ -13,6 +13,9 @@ namespace Sistema
     public partial class ucRegistroDevoluciones : UserControl
     {
         Configuraciones configuraciones = new Configuraciones();
+        private int selectDev = 0;
+        private int selectProd = 0;
+        private int selectVenta = 0;
         public ucRegistroDevoluciones()
         {
             InitializeComponent();
@@ -23,20 +26,75 @@ namespace Sistema
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
-
+            if (txtCantidad.Text != "" && txtCantidad.Text != "")
+            {
+                if (selectProd != 0 && selectVenta != 0)
+                {
+                    Conexion.singleton().agregarDevolucion(selectProd, selectVenta, Convert.ToInt32(txtCantidad.Text), Convert.ToDecimal(txtTotal.Text));
+                    actualizaTabla();
+                }
+                else
+                {
+                    MessageBox.Show("Selecciona un proveedor y una ubicacion");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Por favor, completa todos los campos.");
+            }
         }
         private void btnEditar_Click(object sender, EventArgs e)
         {
-
+            if (txtCantidad.Text != "" && txtCantidad.Text != "")
+            {
+                if (selectProd != 0 && selectVenta != 0)
+                {
+                    Conexion.singleton().editarDevolucion(selectDev, selectProd, selectVenta, Convert.ToInt32(txtCantidad.Text), Convert.ToDecimal(txtTotal.Text));
+                    actualizaTabla();
+                }
+                else
+                {
+                    MessageBox.Show("Selecciona un proveedor y una ubicacion");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Por favor, completa todos los campos.");
+            }
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
         {
+            if (selectDev != 0)
+            {
+                DialogResult result = MessageBox.Show("¿Estás seguro de que deseas eliminar esta devolución?", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (result == DialogResult.Yes)
+                {
+                    Conexion.singleton().eliminarDevolucion(selectDev);
+                    actualizaTabla();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Selecciona una devolución para eliminar.");
+            }
+        }
 
+        private void actualizaTabla()
+        {
+            dgTabla.Rows.Clear();
+            (int, int, int, string, int, decimal)[] devoluciones = Conexion.singleton().showDevoluciones();
+            foreach (var devolucion in devoluciones)
+            {
+                dgTabla.Rows.Add(devolucion.Item1, devolucion.Item2, devolucion.Item3, devolucion.Item4, devolucion.Item5, devolucion.Item6);
+            }
         }
 
         private void ucRegistroDevoluciones_Load(object sender, EventArgs e)
         {
+            Conexion.singleton().CargarProductosEnComboBox(cbProducto);
+            Conexion.singleton().CargarVentasEnComboBox(cbVenta);
+            actualizaTabla();
             this.Resize += new EventHandler(ucRegistroDevoluciones_Resize);
             centrar();
         }
@@ -78,7 +136,42 @@ namespace Sistema
 
         private void dgTabla_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow fila = dgTabla.Rows[e.RowIndex];
 
+                int idDevolucion = Convert.ToInt32(fila.Cells[0].Value);
+                int idProducto = Convert.ToInt32(fila.Cells[1].Value);
+                int idVenta = Convert.ToInt32(fila.Cells[2].Value);
+
+                selectDev = idDevolucion;
+                selectProd = idProducto;
+                selectVenta = idVenta;
+                (int, decimal)[] datos = Conexion.singleton().showDevolucion(idDevolucion);
+                foreach (var dato in datos)
+                {
+                    cbProducto.SelectedValue = idProducto;
+                    cbVenta.SelectedValue = idVenta;
+                    txtCantidad.Text = dato.Item1.ToString();
+                    txtTotal.Text = dato.Item2.ToString();
+                }
+            }
+        }
+
+        private void cbProducto_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbProducto.SelectedValue != null && cbProducto.SelectedValue is int)
+            {
+                selectProd = (int)cbProducto.SelectedValue;
+            }
+        }
+
+        private void cbVenta_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbVenta.SelectedValue != null && cbVenta.SelectedValue is int)
+            {
+                selectVenta = (int)cbVenta.SelectedValue;
+            }
         }
     }
 }

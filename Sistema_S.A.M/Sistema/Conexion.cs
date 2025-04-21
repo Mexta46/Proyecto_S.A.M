@@ -86,7 +86,7 @@ namespace Sistema
                 {
                     conecction.Open();
                     string consulta = "SELECT Ganancias FROM Semana_ganancias WHERE Semana = (SELECT MAX(Semana) FROM Semana_ganancias) ORDER BY Clave_dia ASC";
-                    using(MySqlCommand com = new MySqlCommand(consulta, conecction))
+                    using (MySqlCommand com = new MySqlCommand(consulta, conecction))
                     {
                         using (MySqlDataReader reader = com.ExecuteReader())
                         {
@@ -147,7 +147,7 @@ namespace Sistema
                 return new List<(string, decimal, int, DateTime)>();
             }
         }
-        
+
         public List<(string, decimal, int, DateTime)> tablaVentas()
         {
             try
@@ -186,7 +186,7 @@ namespace Sistema
             {
                 List<(int, decimal, DateTime)> acumulaciones = new List<(int, decimal, DateTime)>();
                 List<(int, decimal, DateTime)> ganancias = new List<(int, decimal, DateTime)>();
-                using (MySqlConnection connection=new MySqlConnection(cadena))
+                using (MySqlConnection connection = new MySqlConnection(cadena))
                 {
                     connection.Open();
                     string consulta = "SELECT * FROM Semana_ganancias ORDER BY Semana ASC";
@@ -303,7 +303,7 @@ namespace Sistema
                 {
                     conexion.Open();
                     decimal Nuevototal = 0;
-                    using (MySqlCommand cm=new MySqlCommand("SELECT Precio_neto FROM Productos WHERE Clave_producto = @clave", conexion))
+                    using (MySqlCommand cm = new MySqlCommand("SELECT Precio_neto FROM Productos WHERE Clave_producto = @clave", conexion))
                     {
                         cm.Parameters.AddWithValue("@clave", producto);
                         using (MySqlDataReader reader = cm.ExecuteReader())
@@ -420,39 +420,969 @@ namespace Sistema
 
         public void CargarProductosEnComboBox(ComboBox comboBox1)
         {
-            string consulta = "SELECT Clave_producto, Nombre_producto, Marca_producto, Codigo FROM Productos ORDER BY Nombre_producto";
-            DataTable tablaProductos = new DataTable();
-
-            using (SqlConnection conexion = new SqlConnection(cadena))
+            try
             {
-                SqlDataAdapter adaptador = new SqlDataAdapter(consulta, conexion);
-                adaptador.Fill(tablaProductos);
+                string consulta = "SELECT Clave_producto, Nombre_producto, Marca_producto, Codigo FROM Productos ORDER BY Nombre_producto";
+                DataTable tablaProductos = new DataTable();
 
-                // Columna para mostrar: Nombre + Marca
-                tablaProductos.Columns.Add("NombreCompleto", typeof(string), "Nombre_producto + ' ' + Marca_producto");
-
-                // Asignar fuente al ComboBox
-                comboBox1.DataSource = tablaProductos;
-                comboBox1.DisplayMember = "NombreCompleto";
-                comboBox1.ValueMember = "Clave_producto"; // El ID real que usarás internamente
-
-                // Autocompletado por nombre + marca o por código de barras
-                AutoCompleteStringCollection autocompletado = new AutoCompleteStringCollection();
-                foreach (DataRow fila in tablaProductos.Rows)
+                using (MySqlConnection conexion = new MySqlConnection(cadena)) // Usa tu cadena de conexión a MySQL
                 {
-                    string nombreCompleto = fila["NombreCompleto"].ToString();
-                    string codigoBarras = fila["Codigo"].ToString();
+                    conexion.Open();
 
-                    autocompletado.Add(nombreCompleto);   // Buscar por nombre
-                    autocompletado.Add(codigoBarras);     // Buscar por código de barras
+                    using (MySqlDataAdapter adaptador = new MySqlDataAdapter(consulta, conexion))
+                    {
+                        adaptador.Fill(tablaProductos);
+                    }
+
+                    // Crear columna para mostrar el nombre + marca
+                    tablaProductos.Columns.Add("NombreCompleto", typeof(string), "Nombre_producto + ' ' + Marca_producto");
+
+                    // Configurar ComboBox
+                    comboBox1.DataSource = tablaProductos;
+                    comboBox1.DisplayMember = "NombreCompleto";
+                    comboBox1.ValueMember = "Clave_producto"; // ID del producto (interno)
+
+                    // Autocompletado con nombre+marca y código de barras
+                    AutoCompleteStringCollection autocompletado = new AutoCompleteStringCollection();
+                    foreach (DataRow fila in tablaProductos.Rows)
+                    {
+                        string nombreCompleto = fila["NombreCompleto"].ToString();
+                        string codigoBarras = fila["Codigo"].ToString();
+
+                        autocompletado.Add(nombreCompleto);
+                        autocompletado.Add(codigoBarras);
+                    }
+
+                    comboBox1.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                    comboBox1.AutoCompleteSource = AutoCompleteSource.CustomSource;
+                    comboBox1.AutoCompleteCustomSource = autocompletado;
                 }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexion de la base de datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
 
-                comboBox1.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-                comboBox1.AutoCompleteSource = AutoCompleteSource.CustomSource;
-                comboBox1.AutoCompleteCustomSource = autocompletado;
+        public (int, string, decimal, decimal, string, string)[] showEmpleados()
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    int cantidad;
+                    using (MySqlCommand cm = new MySqlCommand("SELECT COUNT(*) FROM Usuarios WHERE Tipo_usuario = 'Empleado'", conexion))
+                    {
+                        cantidad = Convert.ToInt32(cm.ExecuteScalar());
+                    }
+                    (int, string, decimal, decimal, string, string)[] empleados = new (int, string, decimal, decimal, string, string)[cantidad];
+                    string consulta = "SELECT Usuarios.Clave_usuario, Usuarios.Primer_nombre, Usuarios.Segundo_nombre, Usuarios.Tercer_nombre, Usuarios.Apellido_paterno, Usuarios.Apellido_materno, Ganancias_usuario.Ganancias, Ganancias_usuario.Perdidas, Usuarios.Contrasena, Usuarios.Telefono FROM Usuarios INNER JOIN Ganancias_usuario ON Usuarios.Clave_usuario=Ganancias_usuario.Clave_usuario WHERE Tipo_usuario = 'Empleado'";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        using (MySqlDataReader reader = cm.ExecuteReader())
+                        {
+                            int i = 0;
+                            while (reader.Read())
+                            {
+                                empleados[i] = ((reader.GetInt32(0), (reader.GetString(1) + " ") + (!reader.IsDBNull(2) ? (reader.GetString(2) + " ") : "") + (!reader.IsDBNull(3) ? (reader.GetString(3) + " ") : "") + (!reader.IsDBNull(4) ? (reader.GetString(4) + " ") : "") + (!reader.IsDBNull(5) ? (reader.GetString(5) + " ") : ""), reader.GetDecimal(6), reader.GetDecimal(7), reader.GetString(8), (!reader.IsDBNull(9) ? reader.GetString(9) : "")));
+                                i++;
+                            }
+                            return empleados;
+                        }
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                return new (int, string, decimal, decimal, string, string)[0];
+            }
+            catch (Exception ex)
+            {
+                return new (int, string, decimal, decimal, string, string)[0];
+            }
+        }
+
+        public (string, string, string, string, string, string, string)[] showEmpleado(int idempleado)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    int cantidad;
+                    using (MySqlCommand cm = new MySqlCommand("SELECT COUNT(*) FROM Usuarios WHERE Tipo_usuario = 'Empleado'", conexion))
+                    {
+                        cantidad = Convert.ToInt32(cm.ExecuteScalar());
+                    }
+                    (string, string, string, string, string, string, string)[] empleados = new (string, string, string, string, string, string, string)[cantidad];
+                    string consulta = "SELECT Primer_nombre, Segundo_nombre, Tercer_nombre, Apellido_paterno, Apellido_materno, Contrasena, Telefono FROM Usuarios WHERE  Clave_usuario = @usuario";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@usuario", idempleado);
+                        using (MySqlDataReader reader = cm.ExecuteReader())
+                        {
+                            int i = 0;
+                            while (reader.Read())
+                            {
+                                empleados[i] = (reader.GetString(0), (!reader.IsDBNull(1) ? reader.GetString(1) : ""), (!reader.IsDBNull(2) ? reader.GetString(2) : ""), (!reader.IsDBNull(3) ? reader.GetString(3) : ""), (!reader.IsDBNull(4) ? reader.GetString(4) : ""), reader.GetString(5), (!reader.IsDBNull(6) ? reader.GetString(6) : ""));
+                                i++;
+                            }
+                            return empleados;
+                        }
+                    }
+                }
+            }
+            catch(MySqlException)
+            {
+                return new (string, string, string, string, string, string, string)[0];
+            }
+            catch (Exception ex)
+            {
+                return new (string, string, string, string, string, string, string)[0];
+            }
+        }
+
+        public void editarEmpleado(int idempleado, string Pnombre, string Snombre, string Tnombre, string apellidoP, string apellidoM, string contra, string numero)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena)) 
+                {
+                    conexion.Open();
+                    string consulta = "UPDATE Usuarios SET Primer_nombre = @Pnombre, Segundo_nombre = @Snombre, Tercer_nombre = @Tnombre, Apellido_paterno = @apellidoP, Apellido_materno = @apellidoM, Contrasena = @contra, Telefono = @numero WHERE Clave_usuario = @usuario";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@usuario", idempleado);
+                        cm.Parameters.AddWithValue("@Pnombre", Pnombre);
+                        cm.Parameters.AddWithValue("@Snombre", Snombre);
+                        cm.Parameters.AddWithValue("@Tnombre", Tnombre);
+                        cm.Parameters.AddWithValue("@apellidoP", apellidoP);
+                        cm.Parameters.AddWithValue("@apellidoM", apellidoM);
+                        cm.Parameters.AddWithValue("@contra", contra);
+                        cm.Parameters.AddWithValue("@numero", numero);
+                        cm.ExecuteNonQuery();
+                        MessageBox.Show("Empleado editado");
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexion de la base de datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void eliminarEmpleado(int idempleado)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    string consulta = "DELETE FROM Usuarios WHERE Clave_usuario = @usuario";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@usuario", idempleado);
+                        cm.ExecuteNonQuery();
+                        MessageBox.Show("Empleado eliminado");
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexion de la base de datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void agregarEmpleado(string Pnombre, string Snombre, string Tnombre, string apellidoP, string apellidoM, string contra, string numero)
+        {
+            using (MySqlConnection conexion = new MySqlConnection(cadena))
+            {
+                conexion.Open();
+
+                using (MySqlTransaction transaccion = conexion.BeginTransaction())
+                {
+                    try
+                    {
+                        string consulta1 = "INSERT INTO Usuarios (Primer_nombre, Segundo_nombre, Tercer_nombre, Apellido_paterno, Apellido_materno, Contrasena, Telefono, Tipo_usuario) " +
+                                           "VALUES (@Pnombre, @Snombre, @Tnombre, @apellidoP, @apellidoM, @contra, @numero, 'Empleado')";
+
+                        using (MySqlCommand cm1 = new MySqlCommand(consulta1, conexion, transaccion))
+                        {
+                            cm1.Parameters.AddWithValue("@Pnombre", Pnombre);
+                            cm1.Parameters.AddWithValue("@Snombre", Snombre);
+                            cm1.Parameters.AddWithValue("@Tnombre", Tnombre);
+                            cm1.Parameters.AddWithValue("@apellidoP", apellidoP);
+                            cm1.Parameters.AddWithValue("@apellidoM", apellidoM);
+                            cm1.Parameters.AddWithValue("@contra", contra);
+                            cm1.Parameters.AddWithValue("@numero", numero);
+                            cm1.ExecuteNonQuery();
+                        }
+
+                        string consulta2 = "INSERT INTO Ganancias_usuario (Clave_usuario, Ganancias, Perdidas) VALUES (LAST_INSERT_ID(), 0, 0)";
+                        using (MySqlCommand cm2 = new MySqlCommand(consulta2, conexion, transaccion))
+                        {
+                            cm2.ExecuteNonQuery();
+                        }
+
+                        transaccion.Commit();
+                        MessageBox.Show("Empleado agregado correctamente.");
+                    }
+                    catch (MySqlException)
+                    {
+                        transaccion.Rollback();
+                        MessageBox.Show("Error en la conexion a la base de datos");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaccion.Rollback();
+                        MessageBox.Show($"Error: {ex.Message}");
+                    }
+                }
+            }
+        }
+
+        public void agregarProveedor(string nombre, string direccion, string telefono, string correo)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    string consulta1 = "INSERT INTO Proveedores (Nombre, Direccion, Telefono, Correo_electronico) VALUES (@nombre, @direccion, @telefono, @correo)";
+                    using (MySqlCommand cm1 = new MySqlCommand(consulta1, conexion))
+                    {
+                        cm1.Parameters.AddWithValue("@nombre", nombre);
+                        cm1.Parameters.AddWithValue("@direccion", direccion);
+                        cm1.Parameters.AddWithValue("@telefono", telefono);
+                        cm1.Parameters.AddWithValue("@correo", correo);
+                        cm1.ExecuteNonQuery();
+                    }
+                    MessageBox.Show("Proveedor agregado correctamente.");
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexion a la base de datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+        
+        public (int, string, string, string, string)[] showProveedores()
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    int cantidad;
+                    using (MySqlCommand cm = new MySqlCommand("SELECT COUNT(*) FROM Proveedores", conexion))
+                    {
+                        cantidad = Convert.ToInt32(cm.ExecuteScalar());
+                    }
+                    (int, string, string, string, string)[] proveedores = new (int, string, string, string, string)[cantidad];
+                    string consulta = "SELECT Clave_proveedor, Nombre, Direccion, Telefono, Correo_electronico FROM Proveedores";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        using (MySqlDataReader reader = cm.ExecuteReader())
+                        {
+                            int i = 0;
+                            while (reader.Read())
+                            {
+                                proveedores[i] = (reader.GetInt32(0), reader.GetString(1), (!reader.IsDBNull(2) ? reader.GetString(2) : ""), (!reader.IsDBNull(3) ? reader.GetString(3) : ""), (!reader.IsDBNull(4) ? reader.GetString(4) : ""));
+                                i++;
+                            }
+                            return proveedores;
+                        }
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                return new (int, string, string, string, string)[0];
+            }
+            catch (Exception ex)
+            {
+                return new (int, string, string, string, string)[0];
+            }
+        }
+        
+        public void eliminarProveedor(int idproveedor)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    string consulta = "DELETE FROM Proveedores WHERE Clave_proveedor = @proveedor";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@proveedor", idproveedor);
+                        cm.ExecuteNonQuery();
+                        MessageBox.Show("Proveedor eliminado");
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexion de la base de datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+        
+        public (string, string, string, string)[] showProveedor(int idproveedor)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    int cantidad;
+                    using (MySqlCommand cm = new MySqlCommand("SELECT COUNT(*) FROM Proveedores", conexion))
+                    {
+                        cantidad = Convert.ToInt32(cm.ExecuteScalar());
+                    }
+                    (string, string, string, string)[] proveedores = new (string, string, string, string)[cantidad];
+                    string consulta = "SELECT Nombre, Direccion, Telefono, Correo_electronico FROM Proveedores WHERE  Clave_proveedor = @proveedor";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@proveedor", idproveedor);
+                        using (MySqlDataReader reader = cm.ExecuteReader())
+                        {
+                            int i = 0;
+                            while (reader.Read())
+                            {
+                                proveedores[i] = (reader.GetString(0), (!reader.IsDBNull(1) ? reader.GetString(1) : ""), (!reader.IsDBNull(2) ? reader.GetString(2) : ""), (!reader.IsDBNull(3) ? reader.GetString(3) : ""));
+                                i++;
+                            }
+                            return proveedores;
+                        }
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                return new (string, string, string, string)[0];
+            }
+            catch (Exception ex)
+            {
+                return new (string, string, string, string)[0];
+            }
+        }
+        
+        public void editarProveedor(int idproveedor, string nombre, string direccion, string telefono, string correo)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    string consulta = "UPDATE Proveedores SET Nombre = @nombre, Direccion = @direccion, Telefono = @telefono, Correo_electronico = @correo WHERE Clave_proveedor = @proveedor";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@proveedor", idproveedor);
+                        cm.Parameters.AddWithValue("@nombre", nombre);
+                        cm.Parameters.AddWithValue("@direccion", direccion);
+                        cm.Parameters.AddWithValue("@telefono", telefono);
+                        cm.Parameters.AddWithValue("@correo", correo);
+                        cm.ExecuteNonQuery();
+                        MessageBox.Show("Proveedor editado");
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexion de la base de datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void CargarProveedoresEnComboBox(ComboBox comboBoxProveedores)
+        {
+            try
+            {
+                string consulta = "SELECT Clave_proveedor, Nombre FROM Proveedores ORDER BY Nombre";
+                DataTable tablaProveedores = new DataTable();
+
+                using (MySqlConnection conexion = new MySqlConnection(cadena)) // Usa tu cadena de conexión a MySQL
+                {
+                    conexion.Open();
+
+                    using (MySqlDataAdapter adaptador = new MySqlDataAdapter(consulta, conexion))
+                    {
+                        adaptador.Fill(tablaProveedores);
+                    }
+
+                    // Configurar ComboBox
+                    comboBoxProveedores.DataSource = tablaProveedores;
+                    comboBoxProveedores.DisplayMember = "Nombre"; // Mostrar solo el nombre
+                    comboBoxProveedores.ValueMember = "Clave_proveedor";     // Internamente usar la clave
+
+                    // Autocompletado con nombres de proveedores
+                    AutoCompleteStringCollection autocompletado = new AutoCompleteStringCollection();
+                    foreach (DataRow fila in tablaProveedores.Rows)
+                    {
+                        autocompletado.Add(fila["Nombre"].ToString());
+                    }
+
+                    comboBoxProveedores.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                    comboBoxProveedores.AutoCompleteSource = AutoCompleteSource.CustomSource;
+                    comboBoxProveedores.AutoCompleteCustomSource = autocompletado;
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexión con la base de datos.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void CargarUbicacionesEnComboBox(ComboBox comboBoxUbicaciones)
+        {
+            try
+            {
+                string consulta = "SELECT Clave_ubicacion, Letra_seccion, Numero_seccion FROM Ubicacion ORDER BY Letra_seccion, Numero_seccion";
+                DataTable tablaUbicaciones = new DataTable();
+
+                using (MySqlConnection conexion = new MySqlConnection(cadena)) // Usa tu cadena de conexión a MySQL
+                {
+                    conexion.Open();
+
+                    using (MySqlDataAdapter adaptador = new MySqlDataAdapter(consulta, conexion))
+                    {
+                        adaptador.Fill(tablaUbicaciones);
+                    }
+
+                    // Crear columna combinada: Letra + Número (ej: "A - 1")
+                    tablaUbicaciones.Columns.Add("SeccionCompleta", typeof(string), "Letra_seccion + ' - ' + Numero_seccion");
+
+                    // Configurar ComboBox
+                    comboBoxUbicaciones.DataSource = tablaUbicaciones;
+                    comboBoxUbicaciones.DisplayMember = "SeccionCompleta";       // Mostrar sección combinada
+                    comboBoxUbicaciones.ValueMember = "Clave_ubicacion";         // Usar internamente la clave
+
+                    // Autocompletado con sección completa
+                    AutoCompleteStringCollection autocompletado = new AutoCompleteStringCollection();
+                    foreach (DataRow fila in tablaUbicaciones.Rows)
+                    {
+                        autocompletado.Add(fila["SeccionCompleta"].ToString());
+                    }
+
+                    comboBoxUbicaciones.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                    comboBoxUbicaciones.AutoCompleteSource = AutoCompleteSource.CustomSource;
+                    comboBoxUbicaciones.AutoCompleteCustomSource = autocompletado;
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexión con la base de datos.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void CargarVentasEnComboBox(ComboBox comboBoxVentas)
+        {
+            try
+            {
+                string consulta = "SELECT Clave_venta FROM Ventas ORDER BY Clave_venta";
+                DataTable tablaVentas = new DataTable();
+
+                using (MySqlConnection conexion = new MySqlConnection(cadena)) // Usa tu cadena de conexión a MySQL
+                {
+                    conexion.Open();
+
+                    using (MySqlDataAdapter adaptador = new MySqlDataAdapter(consulta, conexion))
+                    {
+                        adaptador.Fill(tablaVentas);
+                    }
+
+                    // Configurar ComboBox
+                    comboBoxVentas.DataSource = tablaVentas;
+                    comboBoxVentas.DisplayMember = "Clave_venta";   // Mostrar clave al usuario
+                    comboBoxVentas.ValueMember = "Clave_venta";     // Usar la misma como valor interno
+
+                    // Autocompletado con claves de venta
+                    AutoCompleteStringCollection autocompletado = new AutoCompleteStringCollection();
+                    foreach (DataRow fila in tablaVentas.Rows)
+                    {
+                        autocompletado.Add(fila["Clave_venta"].ToString());
+                    }
+
+                    comboBoxVentas.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                    comboBoxVentas.AutoCompleteSource = AutoCompleteSource.CustomSource;
+                    comboBoxVentas.AutoCompleteCustomSource = autocompletado;
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexión con la base de datos.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
             }
         }
 
 
+        public void agregarProducto(string nombre, string marca, string codigo, decimal precioB, decimal porcentaje, int cantidad, int proveedor, int ubicacion)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    decimal precioN = precioB * (1 + (porcentaje / 100)); // Calcular el precio con el porcentaje
+                    string consulta1 = "INSERT INTO Productos (Nombre_producto, Marca_producto, Codigo, Precio_bruto, Porcentaje, Precio_neto, Clave_proveedor) VALUES (@nombre, @marca, @codigo, @precioB, @Porcentaje, @precioN, @claveP)";
+                    using (MySqlCommand cm1 = new MySqlCommand(consulta1, conexion))
+                    {
+                        cm1.Parameters.AddWithValue("@nombre", nombre);
+                        cm1.Parameters.AddWithValue("@marca", marca);
+                        cm1.Parameters.AddWithValue("@codigo", codigo);
+                        cm1.Parameters.AddWithValue("@precioB", precioB);
+                        cm1.Parameters.AddWithValue("@Porcentaje", porcentaje);
+                        cm1.Parameters.AddWithValue("@precioN", precioN);
+                        cm1.Parameters.AddWithValue("@claveP", proveedor);
+                        cm1.ExecuteNonQuery();
+                    }
+                    string consulta2 = "INSERT INTO Inventario (Clave_producto, Cantidad, Clave_ubicacion) VALUES (LAST_INSERT_ID(), @cantidad, @ubicacion)";
+                    using (MySqlCommand cm2 = new MySqlCommand(consulta2, conexion))
+                    {
+                        cm2.Parameters.AddWithValue("@cantidad", cantidad);
+                        cm2.Parameters.AddWithValue("@ubicacion", ubicacion);
+                        cm2.ExecuteNonQuery();
+                    }
+                    MessageBox.Show("Producto agregado correctamente.");
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexión con la base de datos.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void eliminarProducto(int idproducto)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    string consulta = "DELETE FROM Productos WHERE Clave_producto = @producto";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@producto", idproducto);
+                        cm.ExecuteNonQuery();
+                        MessageBox.Show("Producto eliminado");
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexion de la base de datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void editarProducto(int idProducto, string nombre, string marca, string codigo, decimal precioBruto, decimal porcentaje, int claveProveedor, int cantidad, int claveU)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    decimal precioNeto = precioBruto * (1 + (porcentaje / 100));
+                    string consulta = @"UPDATE Productos 
+                                SET Nombre_producto = @nombre, 
+                                    Marca_producto = @marca, 
+                                    Codigo = @codigo, 
+                                    Precio_bruto = @precioBruto, 
+                                    Porcentaje = @porcentaje,
+                                    Precio_neto = @precioNeto, 
+                                    Clave_proveedor = @claveProveedor 
+                                WHERE Clave_producto = @idProducto";
+
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@idProducto", idProducto);
+                        cm.Parameters.AddWithValue("@nombre", nombre);
+                        cm.Parameters.AddWithValue("@marca", marca);
+                        cm.Parameters.AddWithValue("@codigo", codigo);
+                        cm.Parameters.AddWithValue("@precioBruto", precioBruto);
+                        cm.Parameters.AddWithValue("@porcentaje", porcentaje);
+                        cm.Parameters.AddWithValue("@precioNeto", precioNeto);
+                        cm.Parameters.AddWithValue("@claveProveedor", claveProveedor);
+
+                        cm.ExecuteNonQuery();
+                    }
+                    string consulta2 = "UPDATE Inventario SET Cantidad = @cantidad, Clave_ubicacion = @claveU WHERE Clave_producto = @idProducto";
+                    using (MySqlCommand cm2 = new MySqlCommand(consulta2, conexion))
+                    {
+                        cm2.Parameters.AddWithValue("@cantidad", cantidad);
+                        cm2.Parameters.AddWithValue("@claveU", claveU);
+                        cm2.Parameters.AddWithValue("@idProducto", idProducto);
+                        cm2.ExecuteNonQuery();
+                    }
+                    MessageBox.Show("Producto editado correctamente.");
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexión con la base de datos.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[] showProducto(int idproducto)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+
+
+                    (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[] productos = new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[1];
+
+                    // Consulta completa
+                    string consulta = @"
+                SELECT 
+                    Productos.Clave_producto,
+                    Proveedores.Clave_proveedor,
+                    Ubicacion.Clave_ubicacion,
+                    Productos.Nombre_producto,
+                    Productos.Marca_producto,
+                    Productos.Codigo,
+                    Productos.Precio_bruto,
+                    Productos.Porcentaje,
+                    Proveedores.Nombre,
+                    Inventario.Cantidad,
+                    Ubicacion.Letra_seccion,
+                    Ubicacion.Numero_seccion
+                FROM Productos
+                INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor
+                INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto
+                INNER JOIN Ubicacion ON Inventario.Clave_ubicacion = Ubicacion.Clave_ubicacion
+                WHERE Productos.Clave_producto = @producto";
+
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@producto", idproducto);
+
+                        using (MySqlDataReader reader = cm.ExecuteReader())
+                        {
+                            int i = 0;
+                            while (reader.Read())
+                            {
+                                productos[i] = (
+                                    reader.GetInt32(0),  // Clave_producto
+                                    reader.GetInt32(1),  // Clave_proveedor
+                                    reader.GetInt32(2),  // Clave_ubicacion
+                                    reader.GetString(3), // Nombre_producto
+                                    reader.GetString(4), // Marca_producto
+                                    reader.IsDBNull(5) ? "" : reader.GetString(5), // Codigo
+                                    reader.GetDecimal(6), // Precio_bruto
+                                    reader.GetDecimal(7), // Porcentaje
+                                    reader.IsDBNull(8) ? "" : reader.GetString(8), // Nombre proveedor
+                                    reader.GetInt32(9),  // Cantidad
+                                    reader.IsDBNull(10) ? "" : reader.GetString(10), // Letra_seccion
+                                    reader.IsDBNull(11) ? "" : reader.GetString(11)  // Numero_seccion
+                                );
+                                i++;
+                            }
+                        }
+                    }
+
+                    return productos;
+                }
+            }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Error de conexión: " + ex.Message);
+                return new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[0];
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error general: " + ex.Message);
+                return new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[0];
+            }
+        }
+
+        public (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[] showProductos()
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+
+                    // 1. Obtener cantidad de registros
+                    int cantidad;
+                    using (MySqlCommand cm = new MySqlCommand(@"
+                SELECT COUNT(*) 
+                FROM Productos 
+                INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor 
+                INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto 
+                INNER JOIN Ubicacion ON Inventario.Clave_ubicacion = Ubicacion.Clave_ubicacion", conexion))
+                    {
+                        cantidad = Convert.ToInt32(cm.ExecuteScalar());
+                    }
+
+                    // 2. Crear arreglo con el tamaño exacto
+                    var productos = new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[cantidad];
+
+                    // 3. Consulta completa con JOINs
+                    string consulta = @"
+                SELECT 
+                    Productos.Clave_producto,
+                    Proveedores.Clave_proveedor,
+                    Ubicacion.Clave_ubicacion,
+                    Productos.Nombre_producto,
+                    Productos.Marca_producto,
+                    Productos.Codigo,
+                    Productos.Precio_bruto,
+                    Productos.Precio_neto,
+                    Proveedores.Nombre,
+                    Inventario.Cantidad,
+                    Ubicacion.Letra_seccion,
+                    Ubicacion.Numero_seccion
+                FROM Productos
+                INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor
+                INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto
+                INNER JOIN Ubicacion ON Inventario.Clave_ubicacion = Ubicacion.Clave_ubicacion";
+
+                    // 4. Ejecutar y llenar el arreglo
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    using (MySqlDataReader reader = cm.ExecuteReader())
+                    {
+                        int i = 0;
+                        while (reader.Read())
+                        {
+                            productos[i] = (
+                                reader.GetInt32(0),  // Clave_producto
+                                reader.GetInt32(1),  // Clave_proveedor
+                                reader.GetInt32(2),  // Clave_ubicacion
+                                reader.GetString(3), // Nombre_producto
+                                !reader.IsDBNull(4) ? reader.GetString(4) : "", // Marca_producto
+                                !reader.IsDBNull(5) ? reader.GetString(5) : "", // Codigo
+                                reader.GetDecimal(6), // Precio_bruto
+                                reader.GetDecimal(7), // Precio_neto
+                                !reader.IsDBNull(8) ? reader.GetString(8) : "", // Nombre proveedor
+                                reader.GetInt32(9),  // Cantidad
+                                !reader.IsDBNull(10) ? reader.GetString(10) : "", // Letra_seccion
+                                !reader.IsDBNull(11) ? reader.GetString(11) : ""  // Numero_seccion
+                            );
+                            i++;
+                        }
+                    }
+
+                    return productos;
+                }
+            }
+            catch (MySqlException)
+            {
+                return new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[0];
+            }
+            catch (Exception ex)
+            {
+                return new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[0];
+            }
+        }
+
+        public (int, int, int, string, int, decimal)[] showDevoluciones()
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    int cantidad;
+                    using (MySqlCommand cm = new MySqlCommand("SELECT COUNT(*) FROM Devoluciones", conexion))
+                    {
+                        cantidad = Convert.ToInt32(cm.ExecuteScalar());
+                    }
+                    (int, int, int, string, int, decimal)[] devoluciones = new (int, int, int, string, int, decimal)[cantidad];
+                    string consulta = "SELECT Devoluciones.Clave_Devolucion, Productos.Clave_producto, Devoluciones.Clave_venta, Productos.Nombre_producto, Productos.Marca_producto, Devoluciones.Cantidad, Devoluciones.Total FROM Devoluciones INNER JOIN Productos ON Devoluciones.Clave_producto = Productos.Clave_producto";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        using (MySqlDataReader reader = cm.ExecuteReader())
+                        {
+                            int i = 0;
+                            while (reader.Read())
+                            {
+                                devoluciones[i] = (reader.GetInt32(0), reader.GetInt32(1), reader.GetInt32(2), (reader.GetString(3) + " " + reader.GetString(4)), reader.GetInt32(5), reader.GetDecimal(6));
+                                i++;
+                            }
+                            return devoluciones;
+                        }
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                return new (int, int, int, string, int, decimal)[0];
+            }
+            catch (Exception ex)
+            {
+                return new (int, int, int, string, int, decimal)[0];
+            }
+        }
+
+        public (int, decimal)[] showDevolucion(int claveDevolucion)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    (int, decimal)[] devoluciones = new (int, decimal)[1];
+                    string consulta = "SELECT Cantidad, Total FROM Devoluciones WHERE Clave_Devolucion = @clave";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@clave", claveDevolucion);
+                        using (MySqlDataReader reader = cm.ExecuteReader())
+                        {
+                            int i = 0;
+                            while (reader.Read())
+                            {
+                                devoluciones[i] = (reader.GetInt32(0), reader.GetDecimal(2));
+                                i++;
+                            }
+                            return devoluciones;
+                        }
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                return new (int, decimal)[0];
+            }
+            catch (Exception ex)
+            {
+                return new (int, decimal)[0];
+            }
+        }
+
+        public void agregarDevolucion(int claveProducto, int claveVenta, int cantidad, decimal total)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    string consulta = "INSERT INTO Devoluciones (Clave_producto, Clave_venta, Cantidad, Total) VALUES (@claveProducto, @claveVenta, @cantidad, @total)";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@claveProducto", claveProducto);
+                        cm.Parameters.AddWithValue("@claveVenta", claveVenta);
+                        cm.Parameters.AddWithValue("@cantidad", cantidad);
+                        cm.Parameters.AddWithValue("@total", total);
+                        cm.ExecuteNonQuery();
+                        MessageBox.Show("Devolución agregada correctamente.");
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexión con la base de datos.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void eliminarDevolucion(int claveDevolucion)
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    string consulta = "DELETE FROM Devoluciones WHERE Clave_Devolucion = @clave";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@clave", claveDevolucion);
+                        cm.ExecuteNonQuery();
+                        MessageBox.Show("Devolución eliminada");
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexion de la base de datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
+        public void editarDevolucion(int claveDevolucion, int claveProducto, int claveVenta, int cantidad, decimal total) 
+        {
+            try
+            {
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    string consulta = "UPDATE Devoluciones SET Clave_producto = @claveProducto, Clave_venta = @claveVenta, Cantidad = @cantidad, Total = @total WHERE Clave_Devolucion = @claveDevolucion";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@claveDevolucion", claveDevolucion);
+                        cm.Parameters.AddWithValue("@claveProducto", claveProducto);
+                        cm.Parameters.AddWithValue("@claveVenta", claveVenta);
+                        cm.Parameters.AddWithValue("@cantidad", cantidad);
+                        cm.Parameters.AddWithValue("@total", total);
+                        cm.ExecuteNonQuery();
+                        MessageBox.Show("Devolución editada correctamente.");
+                    }
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexión con la base de datos.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
     }
+
 }
