@@ -28,6 +28,8 @@ namespace Sistema
         {
             Conexion.singleton().CargarProveedoresEnComboBox(cbProveedor);
             Conexion.singleton().CargarUbicacionesEnComboBox(cbUbicacion);
+            cbProveedor.Text = "";
+            cbUbicacion.Text = "";
             actualizarTabla();
             this.Resize += new EventHandler(ucProductos_Resize);
             central();
@@ -35,11 +37,22 @@ namespace Sistema
         private void actualizarTabla()
         {
             dgTabla.Rows.Clear();
-            (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[] productos = Conexion.singleton().showProductos();
+            (int, int, int, string, string, string, decimal, decimal, string, int, string)[] productos = Conexion.singleton().showProductos();
             foreach (var producto in productos)
             {
-                dgTabla.Rows.Add(producto.Item1, producto.Item2, producto.Item3, producto.Item4, producto.Item5, producto.Item6, producto.Item7, producto.Item8, producto.Item9, producto.Item10, producto.Item11, producto.Item12);
+                dgTabla.Rows.Add(producto.Item1, producto.Item2, producto.Item3, producto.Item4, producto.Item5, producto.Item6, producto.Item7, producto.Item8, producto.Item9, producto.Item10, producto.Item11);
             }
+            txtCantidad.Text = "";
+            txtCodigoB.Text = "";
+            txtNombreM.Text = "";
+            txtNombreP.Text = "";
+            txtPrecioB.Text = "";
+            txtPorcentaje.Text = "";
+            cbProveedor.Text = "";
+            cbUbicacion.Text = "";
+            selectProd = 0;
+            selectProv = 0;
+            selectUbic = 0;
         }
         private void ucProductos_Resize(object sender, EventArgs e)
         {
@@ -97,7 +110,7 @@ namespace Sistema
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
-            if(txtNombreM.Text != "" && txtNombreP.Text != "" && txtCodigoB.Text != "" && txtPrecioB.Text != "" && txtPorcentaje.Text != "" && txtCantidad.Text != "")
+            if(txtNombreM.Text != "" && txtNombreP.Text != "" && txtPrecioB.Text != "" && txtPorcentaje.Text != "" && txtCantidad.Text != "")
             {
                 if (selectProv != 0 && selectUbic != 0)
                 {
@@ -117,10 +130,11 @@ namespace Sistema
 
         private void btnEditar_Click(object sender, EventArgs e)
         {
-            if(selectProd != 0 && txtNombreM.Text != "" && txtNombreP.Text != "" && txtCodigoB.Text != "" && txtPrecioB.Text != "" && txtPorcentaje.Text != "" && txtCantidad.Text != "")
+            if(selectProd != 0 && txtNombreM.Text != "" && txtNombreP.Text != "" && txtPrecioB.Text != "" && txtPorcentaje.Text != "" && txtCantidad.Text != "")
             {
                 if (selectProv != 0 && selectUbic != 0)
                 {
+                    MessageBox.Show("Proveedor: "+selectProv+"Ubicacion: "+selectUbic);
                     Conexion.singleton().editarProducto(selectProd, txtNombreP.Text, txtNombreM.Text, txtCodigoB.Text, Convert.ToDecimal(txtPrecioB.Text), Convert.ToDecimal(txtPorcentaje.Text), Convert.ToInt32(txtCantidad.Text), selectProv, selectUbic);
                     actualizarTabla();
                 }
@@ -188,7 +202,7 @@ namespace Sistema
         {
             if (cbUbicacion.SelectedValue != null && cbUbicacion.SelectedValue is int)
             {
-                selectProv = (int)cbUbicacion.SelectedValue;
+                selectUbic = (int)cbUbicacion.SelectedValue;
             }
         }
     }

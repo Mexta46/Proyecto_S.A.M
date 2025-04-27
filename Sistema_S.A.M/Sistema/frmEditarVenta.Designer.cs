@@ -28,8 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnAceptar = new Button();
-            btnCancelar = new Button();
             dgTabla = new DataGridView();
             Clave = new DataGridViewTextBoxColumn();
             ClaveProducto = new DataGridViewTextBoxColumn();
@@ -43,32 +41,9 @@
             lblCantidad = new Label();
             cbProducto = new ComboBox();
             txtCantidad = new TextBox();
+            btnAceptar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
-            // 
-            // btnAceptar
-            // 
-            btnAceptar.BackColor = Color.FromArgb(87, 65, 115);
-            btnAceptar.ForeColor = Color.White;
-            btnAceptar.Location = new Point(58, 490);
-            btnAceptar.Name = "btnAceptar";
-            btnAceptar.Size = new Size(75, 23);
-            btnAceptar.TabIndex = 0;
-            btnAceptar.Text = "Aceptar";
-            btnAceptar.UseVisualStyleBackColor = false;
-            btnAceptar.Click += btnAceptar_Click;
-            // 
-            // btnCancelar
-            // 
-            btnCancelar.BackColor = Color.FromArgb(87, 65, 115);
-            btnCancelar.ForeColor = Color.White;
-            btnCancelar.Location = new Point(328, 490);
-            btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(75, 23);
-            btnCancelar.TabIndex = 1;
-            btnCancelar.Text = "Cancelar";
-            btnCancelar.UseVisualStyleBackColor = false;
-            btnCancelar.Click += btnCancelar_Click;
             // 
             // dgTabla
             // 
@@ -182,6 +157,18 @@
             txtCantidad.Size = new Size(100, 23);
             txtCantidad.TabIndex = 8;
             // 
+            // btnAceptar
+            // 
+            btnAceptar.BackColor = Color.FromArgb(87, 65, 115);
+            btnAceptar.ForeColor = Color.White;
+            btnAceptar.Location = new Point(328, 490);
+            btnAceptar.Name = "btnAceptar";
+            btnAceptar.Size = new Size(75, 23);
+            btnAceptar.TabIndex = 1;
+            btnAceptar.Text = "Aceptar";
+            btnAceptar.UseVisualStyleBackColor = false;
+            btnAceptar.Click += btnCancelar_Click;
+            // 
             // frmEditarVenta
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -194,7 +181,6 @@
             Controls.Add(btnEditar);
             Controls.Add(btnEliminar);
             Controls.Add(dgTabla);
-            Controls.Add(btnCancelar);
             Controls.Add(btnAceptar);
             Name = "frmEditarVenta";
             StartPosition = FormStartPosition.CenterParent;
@@ -206,9 +192,6 @@
         }
 
         #endregion
-
-        private Button btnAceptar;
-        private Button btnCancelar;
         private DataGridView dgTabla;
         private Button btnEliminar;
         private Button btnEditar;
@@ -222,5 +205,6 @@
         private DataGridViewTextBoxColumn Marca;
         private DataGridViewTextBoxColumn Cantidad;
         private DataGridViewTextBoxColumn Total;
+        private Button btnAceptar;
     }
 }

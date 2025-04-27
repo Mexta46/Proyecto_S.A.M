@@ -48,6 +48,8 @@
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgTabla.Location = new Point(151, 196);
             dgTabla.Name = "dgTabla";
+            dgTabla.ReadOnly = true;
+            dgTabla.RowHeadersVisible = false;
             dgTabla.Size = new Size(240, 150);
             dgTabla.TabIndex = 2;
             // 

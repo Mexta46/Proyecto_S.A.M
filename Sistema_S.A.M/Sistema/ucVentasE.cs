@@ -28,8 +28,9 @@ namespace Sistema
 
         private void ucVentasE_Load(object sender, EventArgs e)
         {
-            cbBuscador.Focus();
             Conexion.singleton().CargarProductosEnComboBox(cbBuscador);
+            cbBuscador.Text = "";
+            cbBuscador.Focus();
             this.Resize += new EventHandler(ucVentasE_Resize);
             central();
         }
@@ -113,22 +114,35 @@ namespace Sistema
 
         private void btnEliminar_Click(object sender, EventArgs e)
         {
-            foreach (DataGridViewRow fila in dgLista.SelectedRows)
+            if (seleccionCelda != 0)
             {
-                if (!fila.IsNewRow)
+                foreach (DataGridViewRow fila in dgLista.Rows)
                 {
-                    dgLista.Rows.Remove(fila);
+                    if (!fila.IsNewRow && Convert.ToInt32(fila.Cells[0].Value) == seleccionCelda)
+                    {
+                        dgLista.Rows.Remove(fila);
+                        break;
+                    }
                 }
+                // Recalcular el total
+                decimal total = 0;
+                foreach (DataGridViewRow fila in dgLista.Rows)
+                {
+                    if (!fila.IsNewRow)
+                    {
+                        total += Convert.ToDecimal(fila.Cells[4].Value);
+                    }
+                }
+                txtTotal.Text = total.ToString("0.00");
+                cbBuscador.Text = "";
+                cbBuscador.Focus();
             }
-
-            // Recalcular el total después de eliminar
-            decimal totalGeneral = 0;
-            foreach (DataGridViewRow fila in dgLista.Rows)
+            else
             {
-                if (!fila.IsNewRow)
-                    totalGeneral += Convert.ToDecimal(fila.Cells[4].Value);
+                MessageBox.Show("Selecciona un producto para eliminarlo.");
+                cbBuscador.Text = "";
+                cbBuscador.Focus();
             }
-            txtTotal.Text = totalGeneral.ToString("0.00");
         }
 
 
@@ -144,14 +158,18 @@ namespace Sistema
         {
             dgLista.Rows.Clear();
             txtTotal.Text = "0.00";
+            cbBuscador.Text = "";
+            cbBuscador.Focus();
         }
 
 
         private void btnRealizarC_Click(object sender, EventArgs e)
         {
-            if (dgLista.Rows.Count <= 1) // Solo la fila nueva
+            if (dgLista.Rows.Count <= 0) // Solo la fila nueva
             {
                 MessageBox.Show("No hay productos en la lista para registrar.");
+                cbBuscador.Text = "";
+                cbBuscador.Focus();
                 return;
             }
 
@@ -167,6 +185,8 @@ namespace Sistema
             // Limpiar la lista después de registrar
             dgLista.Rows.Clear();
             txtTotal.Text = "0.00";
+            cbBuscador.Text = "";
+            cbBuscador.Focus();
         }
 
 
@@ -215,13 +235,64 @@ namespace Sistema
 
                         cbBuscador.Text = ""; // Limpiar campo de búsqueda
                     }
+                    cbBuscador.Text = "";
+                    cbBuscador.Focus();
                 }
                 else
                 {
                     MessageBox.Show("Por favor, ingrese un producto para buscar.");
+                    cbBuscador.Text = "";
+                    cbBuscador.Focus();
                 }
             }
         }
 
+        private void dgLista_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.ColumnIndex == 3) // Columna de Cantidad
+            {
+                var fila = dgLista.Rows[e.RowIndex];
+
+                int cantidad = 1;
+                decimal precio = 0;
+
+                // Validar cantidad
+                if (fila.Cells[3].Value != null && int.TryParse(fila.Cells[3].Value.ToString(), out cantidad))
+                {
+                    if (cantidad < 1)
+                    {
+                        cantidad = 1;
+                        fila.Cells[3].Value = 1;
+                    }
+                }
+                else
+                {
+                    cantidad = 1;
+                    fila.Cells[3].Value = 1;
+                }
+
+                // Obtener precio
+                if (fila.Cells[2].Value != null)
+                {
+                    precio = Convert.ToDecimal(fila.Cells[2].Value);
+                }
+
+                // Calcular nuevo total
+                fila.Cells[4].Value = (cantidad * precio).ToString("0.00");
+
+                // Recalcular total general
+                decimal totalGeneral = 0;
+                foreach (DataGridViewRow row in dgLista.Rows)
+                {
+                    if (!row.IsNewRow && row.Cells[4].Value != null)
+                    {
+                        totalGeneral += Convert.ToDecimal(row.Cells[4].Value);
+                    }
+                }
+                txtTotal.Text = totalGeneral.ToString("0.00");
+                cbBuscador.Text = "";
+                cbBuscador.Focus();
+            }
+        }
     }
 }

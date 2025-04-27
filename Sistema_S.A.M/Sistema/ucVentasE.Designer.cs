@@ -30,6 +30,11 @@
         {
             cbBuscador = new ComboBox();
             dgLista = new DataGridView();
+            ClaveProducto = new DataGridViewTextBoxColumn();
+            Producto = new DataGridViewTextBoxColumn();
+            PrecioNeto = new DataGridViewTextBoxColumn();
+            Cantidad = new DataGridViewTextBoxColumn();
+            Total = new DataGridViewTextBoxColumn();
             btnEliminar = new Button();
             btnBorrarT = new Button();
             btnRealizarC = new Button();
@@ -37,11 +42,6 @@
             lblLista = new Label();
             lblTotal = new Label();
             txtTotal = new TextBox();
-            ClaveProducto = new DataGridViewTextBoxColumn();
-            Producto = new DataGridViewTextBoxColumn();
-            PrecioNeto = new DataGridViewTextBoxColumn();
-            Cantidad = new DataGridViewTextBoxColumn();
-            Total = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgLista).BeginInit();
             SuspendLayout();
             // 
@@ -57,15 +57,48 @@
             // 
             // dgLista
             // 
+            dgLista.AllowUserToAddRows = false;
             dgLista.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgLista.Columns.AddRange(new DataGridViewColumn[] { ClaveProducto, Producto, PrecioNeto, Cantidad, Total });
             dgLista.Location = new Point(188, 169);
             dgLista.Name = "dgLista";
-            dgLista.ReadOnly = true;
             dgLista.RowHeadersVisible = false;
             dgLista.Size = new Size(347, 248);
             dgLista.TabIndex = 1;
             dgLista.CellClick += dgLista_CellClick;
+            dgLista.CellEndEdit += dgLista_CellEndEdit;
+            // 
+            // ClaveProducto
+            // 
+            ClaveProducto.HeaderText = "ClaveProducto";
+            ClaveProducto.Name = "ClaveProducto";
+            ClaveProducto.ReadOnly = true;
+            ClaveProducto.Visible = false;
+            // 
+            // Producto
+            // 
+            Producto.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            Producto.HeaderText = "Producto";
+            Producto.Name = "Producto";
+            Producto.ReadOnly = true;
+            Producto.Width = 81;
+            // 
+            // PrecioNeto
+            // 
+            PrecioNeto.HeaderText = "Precio";
+            PrecioNeto.Name = "PrecioNeto";
+            PrecioNeto.ReadOnly = true;
+            // 
+            // Cantidad
+            // 
+            Cantidad.HeaderText = "Cantidad";
+            Cantidad.Name = "Cantidad";
+            // 
+            // Total
+            // 
+            Total.HeaderText = "Total";
+            Total.Name = "Total";
+            Total.ReadOnly = true;
             // 
             // btnEliminar
             // 
@@ -137,39 +170,6 @@
             txtTotal.Name = "txtTotal";
             txtTotal.Size = new Size(305, 23);
             txtTotal.TabIndex = 8;
-            // 
-            // ClaveProducto
-            // 
-            ClaveProducto.HeaderText = "ClaveProducto";
-            ClaveProducto.Name = "ClaveProducto";
-            ClaveProducto.ReadOnly = true;
-            ClaveProducto.Visible = false;
-            // 
-            // Producto
-            // 
-            Producto.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            Producto.HeaderText = "Producto";
-            Producto.Name = "Producto";
-            Producto.ReadOnly = true;
-            Producto.Width = 81;
-            // 
-            // PrecioNeto
-            // 
-            PrecioNeto.HeaderText = "Precio";
-            PrecioNeto.Name = "PrecioNeto";
-            PrecioNeto.ReadOnly = true;
-            // 
-            // Cantidad
-            // 
-            Cantidad.HeaderText = "Cantidad";
-            Cantidad.Name = "Cantidad";
-            Cantidad.ReadOnly = true;
-            // 
-            // Total
-            // 
-            Total.HeaderText = "Total";
-            Total.Name = "Total";
-            Total.ReadOnly = true;
             // 
             // ucVentasE
             // 

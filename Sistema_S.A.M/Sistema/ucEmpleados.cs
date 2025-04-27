@@ -37,6 +37,14 @@ namespace Sistema
             {
                 dgTabla.Rows.Add(empleado.Item1, empleado.Item2, empleado.Item3, empleado.Item4, empleado.Item5, empleado.Item6);
             }
+            txtPrimerNombre.Text = "";
+            txtSegundoNombre.Text = "";
+            txtTercerNombre.Text = "";
+            txtApellidoP.Text = "";
+            txtApellidoM.Text = "";
+            txtContra.Text = "";
+            txtNumeroT.Text = "";
+            seleccionE = 0;
         }
 
         private void ucEmpleados_Resize(object sender, EventArgs e)

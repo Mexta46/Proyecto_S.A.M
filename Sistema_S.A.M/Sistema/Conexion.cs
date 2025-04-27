@@ -376,7 +376,7 @@ namespace Sistema
                             int i = 0;
                             while (reader.Read())
                             {
-                            inventario[i] = ((reader.GetString(0), reader.GetString(1), reader.GetDecimal(2), reader.GetInt32(3), (reader.GetString(4) + reader.GetString(5))));
+                            inventario[i] = ((reader.GetString(0), reader.GetString(1), reader.GetDecimal(2), reader.GetInt32(3), (reader.GetString(4) + reader.GetInt32(5))));
                                 i++;
                             }
                             return inventario;
@@ -509,45 +509,49 @@ namespace Sistema
             }
         }
 
-        public (string, string, string, string, string, string, string)[] showEmpleado(int idempleado)
+        public List<(string, string, string, string, string, string, string)> showEmpleado(int idempleado)
         {
+            List<(string, string, string, string, string, string, string)> empleados = new List<(string, string, string, string, string, string, string)>();
+
             try
             {
                 using (MySqlConnection conexion = new MySqlConnection(cadena))
                 {
                     conexion.Open();
-                    int cantidad;
-                    using (MySqlCommand cm = new MySqlCommand("SELECT COUNT(*) FROM Usuarios WHERE Tipo_usuario = 'Empleado'", conexion))
-                    {
-                        cantidad = Convert.ToInt32(cm.ExecuteScalar());
-                    }
-                    (string, string, string, string, string, string, string)[] empleados = new (string, string, string, string, string, string, string)[cantidad];
-                    string consulta = "SELECT Primer_nombre, Segundo_nombre, Tercer_nombre, Apellido_paterno, Apellido_materno, Contrasena, Telefono FROM Usuarios WHERE  Clave_usuario = @usuario";
+                    string consulta = @"SELECT Primer_nombre, Segundo_nombre, Tercer_nombre, Apellido_paterno, Apellido_materno, Contrasena, Telefono FROM Usuarios WHERE Clave_usuario = @usuario";
                     using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
                     {
                         cm.Parameters.AddWithValue("@usuario", idempleado);
                         using (MySqlDataReader reader = cm.ExecuteReader())
                         {
-                            int i = 0;
                             while (reader.Read())
                             {
-                                empleados[i] = (reader.GetString(0), (!reader.IsDBNull(1) ? reader.GetString(1) : ""), (!reader.IsDBNull(2) ? reader.GetString(2) : ""), (!reader.IsDBNull(3) ? reader.GetString(3) : ""), (!reader.IsDBNull(4) ? reader.GetString(4) : ""), reader.GetString(5), (!reader.IsDBNull(6) ? reader.GetString(6) : ""));
-                                i++;
+                                empleados.Add((
+                                    reader.GetString(0),
+                                    !reader.IsDBNull(1) ? reader.GetString(1) : "",
+                                    !reader.IsDBNull(2) ? reader.GetString(2) : "",
+                                    !reader.IsDBNull(3) ? reader.GetString(3) : "",
+                                    !reader.IsDBNull(4) ? reader.GetString(4) : "",
+                                    reader.GetString(5),
+                                    !reader.IsDBNull(6) ? reader.GetString(6) : ""
+                                ));
                             }
-                            return empleados;
                         }
                     }
                 }
             }
-            catch(MySqlException)
+            catch (MySqlException ex)
             {
-                return new (string, string, string, string, string, string, string)[0];
+                MessageBox.Show("Error en base de datos: " + ex.Message);
             }
             catch (Exception ex)
             {
-                return new (string, string, string, string, string, string, string)[0];
+                MessageBox.Show("Error general: " + ex.Message);
             }
+
+            return empleados;
         }
+
 
         public void editarEmpleado(int idempleado, string Pnombre, string Snombre, string Tnombre, string apellidoP, string apellidoM, string contra, string numero)
         {
@@ -952,7 +956,6 @@ namespace Sistema
             }
         }
 
-
         public void agregarProducto(string nombre, string marca, string codigo, decimal precioB, decimal porcentaje, int cantidad, int proveedor, int ubicacion)
         {
             try
@@ -1019,7 +1022,7 @@ namespace Sistema
             }
         }
 
-        public void editarProducto(int idProducto, string nombre, string marca, string codigo, decimal precioBruto, decimal porcentaje, int claveProveedor, int cantidad, int claveU)
+        public void editarProducto(int idProducto, string nombre, string marca, string codigo, decimal precioBruto, decimal porcentaje, int cantidad, int claveProveedor, int claveU)
         {
             try
             {
@@ -1124,7 +1127,7 @@ namespace Sistema
                                     reader.IsDBNull(8) ? "" : reader.GetString(8), // Nombre proveedor
                                     reader.GetInt32(9),  // Cantidad
                                     reader.IsDBNull(10) ? "" : reader.GetString(10), // Letra_seccion
-                                    reader.IsDBNull(11) ? "" : reader.GetString(11)  // Numero_seccion
+                                    reader.IsDBNull(11) ? "" : reader.GetInt32(11) + ""  // Numero_seccion
                                 );
                                 i++;
                             }
@@ -1146,7 +1149,7 @@ namespace Sistema
             }
         }
 
-        public (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[] showProductos()
+        public (int, int, int, string, string, string, decimal, decimal, string, int, string)[] showProductos()
         {
             try
             {
@@ -1156,38 +1159,16 @@ namespace Sistema
 
                     // 1. Obtener cantidad de registros
                     int cantidad;
-                    using (MySqlCommand cm = new MySqlCommand(@"
-                SELECT COUNT(*) 
-                FROM Productos 
-                INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor 
-                INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto 
-                INNER JOIN Ubicacion ON Inventario.Clave_ubicacion = Ubicacion.Clave_ubicacion", conexion))
+                    using (MySqlCommand cm = new MySqlCommand("SELECT COUNT(*) FROM Productos", conexion))
                     {
                         cantidad = Convert.ToInt32(cm.ExecuteScalar());
                     }
 
                     // 2. Crear arreglo con el tamaño exacto
-                    var productos = new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[cantidad];
+                    var productos = new (int, int, int, string, string, string, decimal, decimal, string, int, string)[cantidad];
 
                     // 3. Consulta completa con JOINs
-                    string consulta = @"
-                SELECT 
-                    Productos.Clave_producto,
-                    Proveedores.Clave_proveedor,
-                    Ubicacion.Clave_ubicacion,
-                    Productos.Nombre_producto,
-                    Productos.Marca_producto,
-                    Productos.Codigo,
-                    Productos.Precio_bruto,
-                    Productos.Precio_neto,
-                    Proveedores.Nombre,
-                    Inventario.Cantidad,
-                    Ubicacion.Letra_seccion,
-                    Ubicacion.Numero_seccion
-                FROM Productos
-                INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor
-                INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto
-                INNER JOIN Ubicacion ON Inventario.Clave_ubicacion = Ubicacion.Clave_ubicacion";
+                    string consulta = "SELECT Productos.Clave_producto, Proveedores.Clave_proveedor, Ubicacion.Clave_ubicacion, Productos.Nombre_producto, Productos.Marca_producto, Productos.Codigo, Productos.Precio_bruto, Productos.Precio_neto, Proveedores.Nombre, Inventario.Cantidad, Ubicacion.Letra_seccion, Ubicacion.Numero_seccion FROM Productos INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto INNER JOIN Ubicacion ON Inventario.Clave_ubicacion = Ubicacion.Clave_ubicacion";
 
                     // 4. Ejecutar y llenar el arreglo
                     using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
@@ -1207,8 +1188,8 @@ namespace Sistema
                                 reader.GetDecimal(7), // Precio_neto
                                 !reader.IsDBNull(8) ? reader.GetString(8) : "", // Nombre proveedor
                                 reader.GetInt32(9),  // Cantidad
-                                !reader.IsDBNull(10) ? reader.GetString(10) : "", // Letra_seccion
-                                !reader.IsDBNull(11) ? reader.GetString(11) : ""  // Numero_seccion
+                                (!reader.IsDBNull(10) ? reader.GetString(10) : "") + // Letra_seccion
+                                (!reader.IsDBNull(11) ? reader.GetInt32(11) : "")  // Numero_seccion
                             );
                             i++;
                         }
@@ -1219,11 +1200,11 @@ namespace Sistema
             }
             catch (MySqlException)
             {
-                return new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[0];
+                return new (int, int, int, string, string, string, decimal, decimal, string, int, string)[0];
             }
             catch (Exception ex)
             {
-                return new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[0];
+                return new (int, int, int, string, string, string, decimal, decimal, string, int, string)[0];
             }
         }
 
@@ -1393,34 +1374,43 @@ namespace Sistema
                 using (MySqlConnection conexion = new MySqlConnection(cadena))
                 {
                     conexion.Open();
-                    (int, string, decimal)[] productos = new (int, string, decimal)[1];
+
+                    List<(int, string, decimal)> productos = new List<(int, string, decimal)>();
+
                     string consulta = "SELECT Clave_producto, Nombre_producto, Marca_producto, Precio_neto FROM Productos WHERE Codigo = @codi";
+
                     using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
                     {
                         cm.Parameters.AddWithValue("@codi", entrada);
+
                         using (MySqlDataReader reader = cm.ExecuteReader())
                         {
-                            int i = 0;
                             while (reader.Read())
                             {
-                                productos[i] = (reader.GetInt32(0), reader.GetString(1) + " " + reader.GetString(2), reader.GetDecimal(3));
-                                i++;
+                                productos.Add(
+                                    (reader.GetInt32(0),
+                                    reader.GetString(1) + " " + reader.GetString(2),
+                                    reader.GetDecimal(3))
+                                );
                             }
-                            return productos;
                         }
                     }
+
+                    return productos.ToArray();
                 }
             }
             catch (MySqlException)
             {
-                MessageBox.Show("El codigo de barras no esta en la base de datos");
-                return new (int, string, decimal)[0];
+                MessageBox.Show("El código de barras no está en la base de datos.", "Error de base de datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return Array.Empty<(int, string, decimal)>();
             }
             catch (Exception ex)
             {
-                return new (int, string, decimal)[0];
+                MessageBox.Show($"Error general: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return Array.Empty<(int, string, decimal)>();
             }
         }
+
 
         public (int, string, decimal)[] buscarProductoClave(int entrada)
         {
@@ -1469,6 +1459,8 @@ namespace Sistema
 
                     try
                     {
+
+
                         // 1. Insertar en tabla Ventas
                         string insertVenta = "INSERT INTO Ventas (Fecha_venta, Ganancia_total, Clave_usuario) VALUES (@fecha, @ganancia, @user); SELECT LAST_INSERT_ID();";
                         int claveVenta;
@@ -1504,8 +1496,28 @@ namespace Sistema
                                 cmdDetalle.ExecuteNonQuery();
                             }
                         }
+                        // 3. Actualizar inventario
+                        foreach (DataGridViewRow row in dgvProductos.Rows)
+                        {
+                            if (row.IsNewRow) continue; // Saltar fila nueva vacía
+                            int claveProducto = Convert.ToInt32(row.Cells[0].Value);
+                            int cantidad = Convert.ToInt32(row.Cells[3].Value);
+                            string consultaI = "UPDATE Inventario SET Cantidad = Cantidad - @cantidad WHERE Clave_producto = @producto AND Cantidad >= @cantidad";
+                            using (MySqlCommand cm = new MySqlCommand(consultaI, conexion, transaccion))
+                            {
+                                cm.Parameters.AddWithValue("@cantidad", cantidad);
+                                cm.Parameters.AddWithValue("@producto", claveProducto);
+                                int filasAfectadas = cm.ExecuteNonQuery();
+
+                                if (filasAfectadas == 0)
+                                {
+                                    throw new Exception($"No hay suficiente stock para el producto con clave {row.Cells[1].Value}.");
+                                }
+                            }
+                        }
+                        // 4. Actualizar ganancias del usuario
                         string consulta = "UPDATE Ganancias_usuario SET Ganancias = Ganancias + @ganancia WHERE Clave_usuario = @usuario";
-                        using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                        using (MySqlCommand cm = new MySqlCommand(consulta, conexion, transaccion))
                         {
                             cm.Parameters.AddWithValue("@ganancia", GananciaTotal);
                             cm.Parameters.AddWithValue("@usuario", usuario);

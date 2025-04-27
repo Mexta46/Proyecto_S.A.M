@@ -88,6 +88,13 @@ namespace Sistema
             {
                 dgTabla.Rows.Add(devolucion.Item1, devolucion.Item2, devolucion.Item3, devolucion.Item4, devolucion.Item5, devolucion.Item6);
             }
+            cbProducto.Text = "";
+            cbVenta.Text = "";
+            txtCantidad.Text = "";
+            txtTotal.Text = "";
+            selectDev = 0;
+            selectProd = 0;
+            selectVenta = 0;
         }
 
         private void ucRegistroDevoluciones_Load(object sender, EventArgs e)

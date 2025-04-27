@@ -28,10 +28,19 @@ namespace Sistema
             tableOriginal.Columns.Add("Cantidad");
             tableOriginal.Columns.Add("Ubicacion");
             (string, string, decimal, int, string)[] datos = Conexion.singleton().inventario();
+            MessageBox.Show(datos.Length.ToString());
             foreach (var item in datos)
             {
-                tableOriginal.Rows.Add(item.Item1, item.Item2, item.Item3, item.Item4, item.Item5);
+                try
+                {
+                    tableOriginal.Rows.Add(item.Item1, item.Item2, item.Item3, item.Item4, item.Item5);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
             }
+
             dgTabla.DataSource = tableOriginal;
             this.Resize += new EventHandler(ucInventario_Resize);
             central();

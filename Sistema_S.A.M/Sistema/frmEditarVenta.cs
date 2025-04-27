@@ -30,7 +30,6 @@ namespace Sistema
             this.Height = alto;
             this.FormBorderStyle = FormBorderStyle.None;
             configuraciones.botonCircular(btnAceptar, 25, 85);
-            configuraciones.botonCircular(btnCancelar, 25, 85);
             configuraciones.botonCircular(btnEliminar, 25, 85);
             configuraciones.botonCircular(btnEditar, 25, 85);
         }
@@ -62,10 +61,8 @@ namespace Sistema
             lblProducto.Top = cbProducto.Top - lblProducto.Height;
             lblCantidad.Left = txtCantidad.Left + (txtCantidad.Width / 2) - (lblCantidad.Width / 2);
             lblCantidad.Top = txtCantidad.Top - lblCantidad.Height;
-            btnAceptar.Left = (this.Width / 2) - (btnAceptar.Width + (btnAceptar.Width / 2));
+            btnAceptar.Left = (this.Width / 2) + (btnAceptar.Width / 2);
             btnAceptar.Top = this.Height - (btnAceptar.Height * 2);
-            btnCancelar.Left = (this.Width / 2) + (btnCancelar.Width / 2);
-            btnCancelar.Top = this.Height - (btnCancelar.Height * 2);
             dgTabla.Left = (this.Width / 2) - (dgTabla.Width / 2);
             dgTabla.Top = (this.Height / 2) - (dgTabla.Height / 2);
             btnEditar.Left = dgTabla.Left + dgTabla.Width + (btnEditar.Width / 2);
@@ -98,6 +95,8 @@ namespace Sistema
         {
             if (e.RowIndex >= 0)
             {
+                cbProducto.Enabled = true;
+                txtCantidad.Enabled = true;
                 DataGridViewRow fila = dgTabla.Rows[e.RowIndex];
 
                 int idProducto = Convert.ToInt32(fila.Cells[1].Value);

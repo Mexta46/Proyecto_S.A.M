@@ -30,6 +30,16 @@ namespace Sistema
                 if (result == DialogResult.Yes)
                 {
                     Conexion.singleton().eliminarVenta(seleccionado);
+                    tableOriginal = new DataTable();
+                    tableOriginal.Columns.Add("Venta");
+                    tableOriginal.Columns.Add("Fecha");
+                    tableOriginal.Columns.Add("Ganancia total");
+                    var datos = Conexion.singleton().listaVentas();
+                    foreach (var item in datos)
+                    {
+                        tableOriginal.Rows.Add(item.Item1, item.Item2, item.Item3);
+                    }
+                    dgTabla.DataSource = tableOriginal;
                 }
             }
             else
