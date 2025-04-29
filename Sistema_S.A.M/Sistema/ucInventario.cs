@@ -28,7 +28,6 @@ namespace Sistema
             tableOriginal.Columns.Add("Cantidad");
             tableOriginal.Columns.Add("Ubicacion");
             (string, string, decimal, int, string)[] datos = Conexion.singleton().inventario();
-            MessageBox.Show(datos.Length.ToString());
             foreach (var item in datos)
             {
                 try

@@ -30,8 +30,22 @@ namespace Sistema
             {
                 if (selectProd != 0 && selectVenta != 0)
                 {
-                    Conexion.singleton().agregarDevolucion(selectProd, selectVenta, Convert.ToInt32(txtCantidad.Text), Convert.ToDecimal(txtTotal.Text));
-                    actualizaTabla();
+                    if (int.TryParse(txtCantidad.Text, out int cant) && decimal.TryParse(txtTotal.Text, out decimal total))
+                    {
+                        if (cant > 0 && total > 0)
+                        {
+                            Conexion.singleton().agregarDevolucion(selectProd, selectVenta, cant, total);
+                            actualizaTabla();
+                        }
+                        else
+                        {
+                            MessageBox.Show("La cantidad y el total deben ser mayores a cero.");
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("La cantidad y el total deben ser números válidos.");
+                    }
                 }
                 else
                 {
@@ -49,8 +63,22 @@ namespace Sistema
             {
                 if (selectProd != 0 && selectVenta != 0)
                 {
-                    Conexion.singleton().editarDevolucion(selectDev, selectProd, selectVenta, Convert.ToInt32(txtCantidad.Text), Convert.ToDecimal(txtTotal.Text));
-                    actualizaTabla();
+                    if (int.TryParse(txtCantidad.Text, out int cantidad) && decimal.TryParse(txtTotal.Text, out decimal total))
+                    {
+                        if (cantidad > 0 && total > 0)
+                        {
+                            Conexion.singleton().editarDevolucion(selectDev, selectProd, selectVenta, cantidad, total);
+                            actualizaTabla();
+                        }
+                        else
+                        {
+                            MessageBox.Show("La cantidad y el total deben ser mayores a cero.");
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("La cantidad y el total deben ser números válidos.");
+                    }
                 }
                 else
                 {

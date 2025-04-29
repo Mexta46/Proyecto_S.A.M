@@ -43,44 +43,58 @@ namespace Sistema
             {
                 string script = @"
                     (function() {
-                        const delay = ms => new Promise(res => setTimeout(res, ms));
+    const delay = ms => new Promise(res => setTimeout(res, ms));
 
-                        async function login() {
-                            // Esperar a que el campo de usuario aparezca
-                            let userInput = null;
-                            for (let i = 0; i < 10; i++) {
-                                userInput = document.querySelector('input[type=text]');
-                                if (userInput) break;
-                                await delay(500);
-                            }
-                            if (!userInput) return;
+    async function login() {
+        let userInput = null;
+        for (let i = 0; i < 10; i++) {
+            userInput = document.querySelector('input[type=text]');
+            if (userInput) break;
+            await delay(500);
+        }
+        if (!userInput) return;
 
-                            userInput.value = 'Mxgt';
-                            userInput.dispatchEvent(new Event('input', { bubbles: true }));
+        userInput.value = 'Mxgt';
+        userInput.dispatchEvent(new Event('input', { bubbles: true }));
 
-                            // Click en botón flecha
-                            let nextBtn = document.querySelector('button');
-                            if (nextBtn) nextBtn.click();
+        // Primer Enter (usuario)
+        const enterUser = new KeyboardEvent('keydown', {
+            bubbles: true,
+            cancelable: true,
+            key: 'Enter',
+            code: 'Enter',
+            which: 13,
+            keyCode: 13
+        });
+        userInput.dispatchEvent(enterUser);
 
-                            // Esperar al campo de contraseña
-                            let passInput = null;
-                            for (let i = 0; i < 10; i++) {
-                                passInput = document.querySelector('input[type=password]');
-                                if (passInput) break;
-                                await delay(500);
-                            }
-                            if (!passInput) return;
+        // Esperar que cargue el campo de contraseña
+        let passInput = null;
+        for (let i = 0; i < 10; i++) {
+            passInput = document.querySelector('input[type=password]');
+            if (passInput) break;
+            await delay(500);
+        }
+        if (!passInput) return;
 
-                            passInput.value = 'Mis3cret@456?';
-                            passInput.dispatchEvent(new Event('input', { bubbles: true }));
+        passInput.value = 'Mis3cret@456?';
+        passInput.dispatchEvent(new Event('input', { bubbles: true }));
 
-                            // Click en botón final
-                            let loginBtn = document.querySelector('button');
-                            if (loginBtn) loginBtn.click();
-                        }
+        // Segundo Enter (contraseña)
+        const enterPass = new KeyboardEvent('keydown', {
+            bubbles: true,
+            cancelable: true,
+            key: 'Enter',
+            code: 'Enter',
+            which: 13,
+            keyCode: 13
+        });
+        passInput.dispatchEvent(enterPass);
+    }
 
-                        login();
-                    })();
+    login();
+})();
+
                 ";
 
                 await webView.ExecuteScriptAsync(script);

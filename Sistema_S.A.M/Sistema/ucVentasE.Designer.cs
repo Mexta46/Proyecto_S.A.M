@@ -42,7 +42,9 @@
             lblLista = new Label();
             lblTotal = new Label();
             txtTotal = new TextBox();
+            pbGoofy = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)dgLista).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pbGoofy).BeginInit();
             SuspendLayout();
             // 
             // cbBuscador
@@ -171,10 +173,20 @@
             txtTotal.Size = new Size(305, 23);
             txtTotal.TabIndex = 8;
             // 
+            // pbGoofy
+            // 
+            pbGoofy.Image = Properties.Resources.GoffyVenta;
+            pbGoofy.Location = new Point(29, 498);
+            pbGoofy.Name = "pbGoofy";
+            pbGoofy.Size = new Size(100, 88);
+            pbGoofy.TabIndex = 9;
+            pbGoofy.TabStop = false;
+            // 
             // ucVentasE
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(pbGoofy);
             Controls.Add(txtTotal);
             Controls.Add(lblTotal);
             Controls.Add(lblLista);
@@ -188,6 +200,7 @@
             Size = new Size(780, 609);
             Load += ucVentasE_Load;
             ((System.ComponentModel.ISupportInitialize)dgLista).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbGoofy).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -208,5 +221,6 @@
         private DataGridViewTextBoxColumn PrecioNeto;
         private DataGridViewTextBoxColumn Cantidad;
         private DataGridViewTextBoxColumn Total;
+        private PictureBox pbGoofy;
     }
 }

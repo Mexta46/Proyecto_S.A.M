@@ -62,6 +62,8 @@ namespace Sistema
             btnRealizarC.Top = txtTotal.Bottom + txtTotal.Height;
             btnBorrarT.Left = btnRealizarC.Left - (btnBorrarT.Width + (btnBorrarT.Width / 2));
             btnBorrarT.Top = btnRealizarC.Top;
+            pbGoofy.Left = (this.Width / 9) - (pbGoofy.Width / 2);
+            pbGoofy.Top = (this.Height) - (pbGoofy.Height + (pbGoofy.Height));
         }
 
         private void cbBuscador_SelectedIndexChanged(object sender, EventArgs e)

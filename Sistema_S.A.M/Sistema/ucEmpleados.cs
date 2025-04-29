@@ -98,10 +98,17 @@ namespace Sistema
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
-            if (txtPrimerNombre.Text != "" && txtApellidoP.Text != "" && txtApellidoM.Text != "" && txtContra.Text != "")
+            if (txtPrimerNombre.Text != "" && txtContra.Text != "")
             {
-                Conexion.singleton().agregarEmpleado(txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, txtNumeroT.Text);
-                actualizarTabla();
+                if (int.TryParse(txtNumeroT.Text, out int numero))
+                {
+                    Conexion.singleton().agregarEmpleado(txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, numero + "");
+                    actualizarTabla();
+                }
+                else
+                {
+                    MessageBox.Show("El número de teléfono debe ser un número entero");
+                }
             }
             else
             {
@@ -113,10 +120,17 @@ namespace Sistema
         {
             if (seleccionE != 0)
             {
-                if (txtPrimerNombre.Text != "" && txtApellidoP.Text != "" && txtApellidoM.Text != "" && txtContra.Text != "")
+                if (txtPrimerNombre.Text != "" && txtContra.Text != "")
                 {
-                    Conexion.singleton().editarEmpleado(seleccionE, txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, txtNumeroT.Text);
-                    actualizarTabla();
+                    if(int.TryParse(txtNumeroT.Text, out int numero))
+                    {
+                        Conexion.singleton().editarEmpleado(seleccionE, txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, numero + "");
+                        actualizarTabla();
+                    }
+                    else
+                    {
+                        MessageBox.Show("El número de teléfono debe ser un número entero");
+                    }
                 }
                 else
                 {
@@ -138,7 +152,6 @@ namespace Sistema
                 {
                     Conexion.singleton().eliminarEmpleado(seleccionE);
                     actualizarTabla();
-                    seleccionE = 0;
                 }
             }
             else

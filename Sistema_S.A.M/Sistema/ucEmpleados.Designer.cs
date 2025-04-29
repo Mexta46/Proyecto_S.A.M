@@ -29,6 +29,12 @@
         private void InitializeComponent()
         {
             dgTabla = new DataGridView();
+            Clave_empleado = new DataGridViewTextBoxColumn();
+            Nombre = new DataGridViewTextBoxColumn();
+            Ganancias = new DataGridViewTextBoxColumn();
+            Perdidas = new DataGridViewTextBoxColumn();
+            Contrasena = new DataGridViewTextBoxColumn();
+            Numero = new DataGridViewTextBoxColumn();
             btnAgregar = new Button();
             btnEditar = new Button();
             btnEliminar = new Button();
@@ -46,17 +52,12 @@
             txtApellidoM = new TextBox();
             txtContra = new TextBox();
             txtNumeroT = new TextBox();
-            Clave_empleado = new DataGridViewTextBoxColumn();
-            Nombre = new DataGridViewTextBoxColumn();
-            Ganancias = new DataGridViewTextBoxColumn();
-            Perdidas = new DataGridViewTextBoxColumn();
-            Contrasena = new DataGridViewTextBoxColumn();
-            Numero = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
             // 
             // dgTabla
             // 
+            dgTabla.AllowUserToAddRows = false;
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgTabla.Columns.AddRange(new DataGridViewColumn[] { Clave_empleado, Nombre, Ganancias, Perdidas, Contrasena, Numero });
             dgTabla.Location = new Point(79, 248);
@@ -67,6 +68,45 @@
             dgTabla.TabIndex = 0;
             dgTabla.CellClick += dgTabla_CellClick;
             dgTabla.CellPainting += dgTabla_CellPainting;
+            // 
+            // Clave_empleado
+            // 
+            Clave_empleado.HeaderText = "Clave_empleado";
+            Clave_empleado.Name = "Clave_empleado";
+            Clave_empleado.ReadOnly = true;
+            Clave_empleado.Visible = false;
+            // 
+            // Nombre
+            // 
+            Nombre.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            Nombre.HeaderText = "Nombre completo";
+            Nombre.Name = "Nombre";
+            Nombre.ReadOnly = true;
+            Nombre.Width = 119;
+            // 
+            // Ganancias
+            // 
+            Ganancias.HeaderText = "Ganancias";
+            Ganancias.Name = "Ganancias";
+            Ganancias.ReadOnly = true;
+            // 
+            // Perdidas
+            // 
+            Perdidas.HeaderText = "Perdidas";
+            Perdidas.Name = "Perdidas";
+            Perdidas.ReadOnly = true;
+            // 
+            // Contrasena
+            // 
+            Contrasena.HeaderText = "Contraseña";
+            Contrasena.Name = "Contrasena";
+            Contrasena.ReadOnly = true;
+            // 
+            // Numero
+            // 
+            Numero.HeaderText = "Numero telefonico";
+            Numero.Name = "Numero";
+            Numero.ReadOnly = true;
             // 
             // btnAgregar
             // 
@@ -215,45 +255,6 @@
             txtNumeroT.Name = "txtNumeroT";
             txtNumeroT.Size = new Size(100, 23);
             txtNumeroT.TabIndex = 17;
-            // 
-            // Clave_empleado
-            // 
-            Clave_empleado.HeaderText = "Clave_empleado";
-            Clave_empleado.Name = "Clave_empleado";
-            Clave_empleado.ReadOnly = true;
-            Clave_empleado.Visible = false;
-            // 
-            // Nombre
-            // 
-            Nombre.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            Nombre.HeaderText = "Nombre completo";
-            Nombre.Name = "Nombre";
-            Nombre.ReadOnly = true;
-            Nombre.Width = 119;
-            // 
-            // Ganancias
-            // 
-            Ganancias.HeaderText = "Ganancias";
-            Ganancias.Name = "Ganancias";
-            Ganancias.ReadOnly = true;
-            // 
-            // Perdidas
-            // 
-            Perdidas.HeaderText = "Perdidas";
-            Perdidas.Name = "Perdidas";
-            Perdidas.ReadOnly = true;
-            // 
-            // Contrasena
-            // 
-            Contrasena.HeaderText = "Contraseña";
-            Contrasena.Name = "Contrasena";
-            Contrasena.ReadOnly = true;
-            // 
-            // Numero
-            // 
-            Numero.HeaderText = "Numero telefonico";
-            Numero.Name = "Numero";
-            Numero.ReadOnly = true;
             // 
             // ucEmpleados
             // 

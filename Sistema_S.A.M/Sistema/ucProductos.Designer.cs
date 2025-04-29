@@ -214,6 +214,7 @@
             // 
             // dgTabla
             // 
+            dgTabla.AllowUserToAddRows = false;
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgTabla.Columns.AddRange(new DataGridViewColumn[] { ClaveProducto, ClaveProveedor, ClaveUbicacion, Producto, Marca, Codigo, PrecioBruto, PrecioNeto, Proveedor, Cantidad, Ubicacion });
             dgTabla.Location = new Point(79, 280);

@@ -32,7 +32,6 @@ namespace Sistema
         private Conexion()
         {
             cadena = $"Server={server};Port={port};Database={data};User Id={u};Password={pas};";
-
         }
 
         public (bool, string, int) checarUsuario(string user, string con)

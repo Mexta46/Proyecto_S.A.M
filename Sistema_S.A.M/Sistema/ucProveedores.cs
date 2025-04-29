@@ -106,8 +106,15 @@ namespace Sistema
         {
             if (txtNombre.Text != "")
             {
-                Conexion.singleton().agregarProveedor(txtNombre.Text, txtDireccion.Text, txtNumeroT.Text, txtCorreo.Text);
-                actualizarTabla();
+                if(int.TryParse(txtNumeroT.Text, out int numero))
+                {
+                    Conexion.singleton().agregarProveedor(txtNombre.Text, txtDireccion.Text, numero + "", txtCorreo.Text);
+                    actualizarTabla();
+                }
+                else
+                {
+                    MessageBox.Show("El numero de telefono debe de ser un numero");
+                }
             }
             else
             {
@@ -121,8 +128,15 @@ namespace Sistema
             {
                 if (txtNombre.Text != "")
                 {
-                    Conexion.singleton().editarProveedor(seleccionP, txtNombre.Text, txtDireccion.Text, txtNumeroT.Text, txtCorreo.Text);
-                    actualizarTabla();
+                    if (int.TryParse(txtNumeroT.Text, out int numero))
+                    {
+                        Conexion.singleton().editarProveedor(seleccionP, txtNombre.Text, txtDireccion.Text, numero + "", txtCorreo.Text);
+                        actualizarTabla();
+                    }
+                    else
+                    {
+                        MessageBox.Show("El numero de telefono debe de ser un numero");
+                    }
                 }
                 else
                 {

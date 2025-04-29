@@ -29,6 +29,12 @@
         private void InitializeComponent()
         {
             dgTabla = new DataGridView();
+            ClaveDevoluciones = new DataGridViewTextBoxColumn();
+            ClaveProducto = new DataGridViewTextBoxColumn();
+            ClaveVenta = new DataGridViewTextBoxColumn();
+            Producto = new DataGridViewTextBoxColumn();
+            Cantidad = new DataGridViewTextBoxColumn();
+            Total = new DataGridViewTextBoxColumn();
             btnAgregar = new Button();
             btnEditar = new Button();
             btnEliminar = new Button();
@@ -40,17 +46,12 @@
             cbVenta = new ComboBox();
             txtCantidad = new TextBox();
             txtTotal = new TextBox();
-            ClaveDevoluciones = new DataGridViewTextBoxColumn();
-            ClaveProducto = new DataGridViewTextBoxColumn();
-            ClaveVenta = new DataGridViewTextBoxColumn();
-            Producto = new DataGridViewTextBoxColumn();
-            Cantidad = new DataGridViewTextBoxColumn();
-            Total = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
             // 
             // dgTabla
             // 
+            dgTabla.AllowUserToAddRows = false;
             dgTabla.BackgroundColor = Color.FromArgb(224, 224, 224);
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgTabla.Columns.AddRange(new DataGridViewColumn[] { ClaveDevoluciones, ClaveProducto, ClaveVenta, Producto, Cantidad, Total });
@@ -61,6 +62,44 @@
             dgTabla.Size = new Size(322, 265);
             dgTabla.TabIndex = 0;
             dgTabla.CellClick += dgTabla_CellClick;
+            // 
+            // ClaveDevoluciones
+            // 
+            ClaveDevoluciones.HeaderText = "ClaveDevoluciones";
+            ClaveDevoluciones.Name = "ClaveDevoluciones";
+            ClaveDevoluciones.ReadOnly = true;
+            ClaveDevoluciones.Visible = false;
+            // 
+            // ClaveProducto
+            // 
+            ClaveProducto.HeaderText = "ClaveProducto";
+            ClaveProducto.Name = "ClaveProducto";
+            ClaveProducto.ReadOnly = true;
+            ClaveProducto.Visible = false;
+            // 
+            // ClaveVenta
+            // 
+            ClaveVenta.HeaderText = "Venta";
+            ClaveVenta.Name = "ClaveVenta";
+            ClaveVenta.ReadOnly = true;
+            // 
+            // Producto
+            // 
+            Producto.HeaderText = "Producto";
+            Producto.Name = "Producto";
+            Producto.ReadOnly = true;
+            // 
+            // Cantidad
+            // 
+            Cantidad.HeaderText = "Cantidad";
+            Cantidad.Name = "Cantidad";
+            Cantidad.ReadOnly = true;
+            // 
+            // Total
+            // 
+            Total.HeaderText = "Total";
+            Total.Name = "Total";
+            Total.ReadOnly = true;
             // 
             // btnAgregar
             // 
@@ -165,44 +204,6 @@
             txtTotal.Name = "txtTotal";
             txtTotal.Size = new Size(122, 23);
             txtTotal.TabIndex = 10;
-            // 
-            // ClaveDevoluciones
-            // 
-            ClaveDevoluciones.HeaderText = "ClaveDevoluciones";
-            ClaveDevoluciones.Name = "ClaveDevoluciones";
-            ClaveDevoluciones.ReadOnly = true;
-            ClaveDevoluciones.Visible = false;
-            // 
-            // ClaveProducto
-            // 
-            ClaveProducto.HeaderText = "ClaveProducto";
-            ClaveProducto.Name = "ClaveProducto";
-            ClaveProducto.ReadOnly = true;
-            ClaveProducto.Visible = false;
-            // 
-            // ClaveVenta
-            // 
-            ClaveVenta.HeaderText = "Venta";
-            ClaveVenta.Name = "ClaveVenta";
-            ClaveVenta.ReadOnly = true;
-            // 
-            // Producto
-            // 
-            Producto.HeaderText = "Producto";
-            Producto.Name = "Producto";
-            Producto.ReadOnly = true;
-            // 
-            // Cantidad
-            // 
-            Cantidad.HeaderText = "Cantidad";
-            Cantidad.Name = "Cantidad";
-            Cantidad.ReadOnly = true;
-            // 
-            // Total
-            // 
-            Total.HeaderText = "Total";
-            Total.Name = "Total";
-            Total.ReadOnly = true;
             // 
             // ucRegistroDevoluciones
             // 

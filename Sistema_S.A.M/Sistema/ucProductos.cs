@@ -114,8 +114,22 @@ namespace Sistema
             {
                 if (selectProv != 0 && selectUbic != 0)
                 {
-                    Conexion.singleton().agregarProducto(txtNombreP.Text, txtNombreM.Text, txtCodigoB.Text, Convert.ToDecimal(txtPrecioB.Text), Convert.ToDecimal(txtPorcentaje.Text), Convert.ToInt32(txtCantidad.Text), selectProv, selectUbic);
-                    actualizarTabla();
+                    if (decimal.TryParse(txtPrecioB.Text, out decimal precioB) && decimal.TryParse(txtPorcentaje.Text, out decimal porcentaje))
+                    {
+                        if (int.TryParse(txtCantidad.Text, out int cantidad))
+                        {
+                            Conexion.singleton().agregarProducto(txtNombreP.Text, txtNombreM.Text, txtCodigoB.Text, precioB, porcentaje, cantidad, selectProv, selectUbic);
+                            actualizarTabla();
+                        }
+                        else
+                        {
+                            MessageBox.Show("La cantidad debe ser un numero entero");
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("El precio bruto y el porcentaje deben ser numeros decimales");
+                    }
                 }
                 else
                 {
@@ -134,9 +148,22 @@ namespace Sistema
             {
                 if (selectProv != 0 && selectUbic != 0)
                 {
-                    MessageBox.Show("Proveedor: "+selectProv+"Ubicacion: "+selectUbic);
-                    Conexion.singleton().editarProducto(selectProd, txtNombreP.Text, txtNombreM.Text, txtCodigoB.Text, Convert.ToDecimal(txtPrecioB.Text), Convert.ToDecimal(txtPorcentaje.Text), Convert.ToInt32(txtCantidad.Text), selectProv, selectUbic);
-                    actualizarTabla();
+                    if (decimal.TryParse(txtPrecioB.Text, out decimal precioB) && decimal.TryParse(txtPorcentaje.Text, out decimal porcentaje))
+                    {
+                        if (int.TryParse(txtCantidad.Text, out int cantidad))
+                        {
+                            Conexion.singleton().editarProducto(selectProd, txtNombreP.Text, txtNombreM.Text, txtCodigoB.Text, precioB, porcentaje, cantidad, selectProv, selectUbic);
+                            actualizarTabla();
+                        }
+                        else
+                        {
+                            MessageBox.Show("La cantidad debe ser un numero entero");
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("El precio bruto y el porcentaje deben ser numeros decimales");
+                    }
                 }
                 else
                 {

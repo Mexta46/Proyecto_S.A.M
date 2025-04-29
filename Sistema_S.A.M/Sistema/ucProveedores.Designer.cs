@@ -150,6 +150,7 @@
             // 
             // dgTabla
             // 
+            dgTabla.AllowUserToAddRows = false;
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgTabla.Columns.AddRange(new DataGridViewColumn[] { Clave_proveedor, Nombre, Direccion, NumeroTelefonico, Correo_electronico });
             dgTabla.Location = new Point(158, 247);

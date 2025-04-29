@@ -47,6 +47,7 @@
             // 
             // dgTabla
             // 
+            dgTabla.AllowUserToAddRows = false;
             dgTabla.BorderStyle = BorderStyle.None;
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgTabla.Columns.AddRange(new DataGridViewColumn[] { Clave, ClaveProducto, Producto, Marca, Cantidad, Total });
