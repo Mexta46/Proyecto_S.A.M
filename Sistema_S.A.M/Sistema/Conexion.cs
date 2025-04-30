@@ -83,39 +83,49 @@ namespace Sistema
             try
             {
                 int[] semana = new int[7];
-                using (MySqlConnection conecction = new MySqlConnection(cadena))
+
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
                 {
-                    conecction.Open();
-                    string consulta = "SELECT Ganancias FROM Semana_ganancias WHERE Semana = (SELECT MAX(Semana) FROM Semana_ganancias) ORDER BY Clave_dia ASC";
-                    using (MySqlCommand com = new MySqlCommand(consulta, conecction))
+                    conexion.Open();
+
+                    int semanaActual = System.Globalization.CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(
+                        DateTime.Now,
+                        System.Globalization.CalendarWeekRule.FirstDay,
+                        DayOfWeek.Monday);
+
+                    string consulta = @"
+                SELECT Clave_dia, Ganancias 
+                FROM Semana_ganancias 
+                WHERE Semana = @semana 
+                ORDER BY Clave_dia ASC";
+
+                    using (MySqlCommand cmd = new MySqlCommand(consulta, conexion))
                     {
-                        using (MySqlDataReader reader = com.ExecuteReader())
+                        cmd.Parameters.AddWithValue("@semana", semanaActual);
+
+                        using (MySqlDataReader reader = cmd.ExecuteReader())
                         {
-                            for (int i = 0; i < 7; i++)
+                            while (reader.Read())
                             {
-                                if (reader.Read())
+                                int claveDia = reader.GetInt32(0); // 1 (Lunes) a 7 (Domingo)
+                                decimal ganancia = reader.GetDecimal(1);
+                                if (claveDia >= 1 && claveDia <= 7)
                                 {
-                                    semana[i] = reader.GetInt32(0);
-                                }
-                                else
-                                {
-                                    semana[i] = 0;
+                                    semana[claveDia - 1] = (int)ganancia;
                                 }
                             }
                         }
                     }
                 }
+
                 return semana;
             }
-            catch (MySqlException)
-            {
-                return new int[] { 0, 0, 0, 0, 0, 0, 0 };
-            }
-            catch (Exception ex)
+            catch
             {
                 return new int[] { 0, 0, 0, 0, 0, 0, 0 };
             }
         }
+
 
         public List<(string, decimal, int, DateTime)> tablaDevoluciones()
         {
@@ -1458,8 +1468,6 @@ namespace Sistema
 
                     try
                     {
-
-
                         // 1. Insertar en tabla Ventas
                         string insertVenta = "INSERT INTO Ventas (Fecha_venta, Ganancia_total, Clave_usuario) VALUES (@fecha, @ganancia, @user); SELECT LAST_INSERT_ID();";
                         int claveVenta;
@@ -1469,14 +1477,13 @@ namespace Sistema
                             cmdVenta.Parameters.AddWithValue("@fecha", DateTime.Now);
                             cmdVenta.Parameters.AddWithValue("@ganancia", GananciaTotal);
                             cmdVenta.Parameters.AddWithValue("@user", usuario);
-
                             claveVenta = Convert.ToInt32(cmdVenta.ExecuteScalar());
                         }
 
                         // 2. Insertar productos en Detalle_ventas
                         foreach (DataGridViewRow row in dgvProductos.Rows)
                         {
-                            if (row.IsNewRow) continue; // Saltar fila nueva vacía
+                            if (row.IsNewRow) continue;
 
                             int claveProducto = Convert.ToInt32(row.Cells[0].Value);
                             int cantidad = Convert.ToInt32(row.Cells[3].Value);
@@ -1495,12 +1502,14 @@ namespace Sistema
                                 cmdDetalle.ExecuteNonQuery();
                             }
                         }
+
                         // 3. Actualizar inventario
                         foreach (DataGridViewRow row in dgvProductos.Rows)
                         {
-                            if (row.IsNewRow) continue; // Saltar fila nueva vacía
+                            if (row.IsNewRow) continue;
                             int claveProducto = Convert.ToInt32(row.Cells[0].Value);
                             int cantidad = Convert.ToInt32(row.Cells[3].Value);
+
                             string consultaI = "UPDATE Inventario SET Cantidad = Cantidad - @cantidad WHERE Clave_producto = @producto AND Cantidad >= @cantidad";
                             using (MySqlCommand cm = new MySqlCommand(consultaI, conexion, transaccion))
                             {
@@ -1514,14 +1523,59 @@ namespace Sistema
                                 }
                             }
                         }
+
                         // 4. Actualizar ganancias del usuario
-                        string consulta = "UPDATE Ganancias_usuario SET Ganancias = Ganancias + @ganancia WHERE Clave_usuario = @usuario";
-                        using (MySqlCommand cm = new MySqlCommand(consulta, conexion, transaccion))
+                        string consultaUsuario = "UPDATE Ganancias_usuario SET Ganancias = Ganancias + @ganancia WHERE Clave_usuario = @usuario";
+                        using (MySqlCommand cm = new MySqlCommand(consultaUsuario, conexion, transaccion))
                         {
                             cm.Parameters.AddWithValue("@ganancia", GananciaTotal);
                             cm.Parameters.AddWithValue("@usuario", usuario);
                             cm.ExecuteNonQuery();
                         }
+
+                        // 5. Actualizar Semana_ganancias
+                        int claveDia = ((int)DateTime.Now.DayOfWeek + 6) % 7 + 1; // 1 = Lunes, ..., 7 = Domingo
+                        int semanaActual = System.Globalization.CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(
+                            DateTime.Now,
+                            System.Globalization.CalendarWeekRule.FirstDay,
+                            DayOfWeek.Monday);
+                        DateTime fechaActual = DateTime.Now.Date;
+
+                        // Comprobar si ya existe el registro
+                        string select = "SELECT COUNT(*) FROM Semana_ganancias WHERE Semana = @semana AND Clave_dia = @dia";
+                        using (MySqlCommand cmdCheck = new MySqlCommand(select, conexion, transaccion))
+                        {
+                            cmdCheck.Parameters.AddWithValue("@semana", semanaActual);
+                            cmdCheck.Parameters.AddWithValue("@dia", claveDia);
+                            int existe = Convert.ToInt32(cmdCheck.ExecuteScalar());
+
+                            if (existe > 0)
+                            {
+                                // Si existe, actualizamos la ganancia
+                                string update = "UPDATE Semana_ganancias SET Ganancias = Ganancias + @ganancia WHERE Semana = @semana AND Clave_dia = @dia";
+                                using (MySqlCommand cmdUpdate = new MySqlCommand(update, conexion, transaccion))
+                                {
+                                    cmdUpdate.Parameters.AddWithValue("@ganancia", GananciaTotal);
+                                    cmdUpdate.Parameters.AddWithValue("@semana", semanaActual);
+                                    cmdUpdate.Parameters.AddWithValue("@dia", claveDia);
+                                    cmdUpdate.ExecuteNonQuery();
+                                }
+                            }
+                            else
+                            {
+                                // Si no existe, insertamos nuevo registro
+                                string insert = "INSERT INTO Semana_ganancias (Semana, Clave_dia, Ganancias, Fecha) VALUES (@semana, @dia, @ganancia, @fecha)";
+                                using (MySqlCommand cmdInsert = new MySqlCommand(insert, conexion, transaccion))
+                                {
+                                    cmdInsert.Parameters.AddWithValue("@semana", semanaActual);
+                                    cmdInsert.Parameters.AddWithValue("@dia", claveDia);
+                                    cmdInsert.Parameters.AddWithValue("@ganancia", GananciaTotal);
+                                    cmdInsert.Parameters.AddWithValue("@fecha", fechaActual);
+                                    cmdInsert.ExecuteNonQuery();
+                                }
+                            }
+                        }
+
                         transaccion.Commit();
                         MessageBox.Show("Venta registrada con éxito.");
                     }
