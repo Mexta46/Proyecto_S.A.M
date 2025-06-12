@@ -965,14 +965,13 @@ namespace Sistema
             }
         }
 
-        public void agregarProducto(string nombre, string marca, string codigo, decimal precioB, decimal porcentaje, int cantidad, int proveedor, int ubicacion)
+        public void agregarProducto(string nombre, string marca, string codigo, decimal precioB, decimal precioN, decimal porcentaje, int cantidad, int proveedor, int ubicacion)
         {
             try
             {
                 using (MySqlConnection conexion = new MySqlConnection(cadena))
                 {
                     conexion.Open();
-                    decimal precioN = precioB * (1 + (porcentaje / 100)); // Calcular el precio con el porcentaje
                     string consulta1 = "INSERT INTO Productos (Nombre_producto, Marca_producto, Codigo, Precio_bruto, Porcentaje, Precio_neto, Clave_proveedor) VALUES (@nombre, @marca, @codigo, @precioB, @Porcentaje, @precioN, @claveP)";
                     using (MySqlCommand cm1 = new MySqlCommand(consulta1, conexion))
                     {
@@ -1031,14 +1030,13 @@ namespace Sistema
             }
         }
 
-        public void editarProducto(int idProducto, string nombre, string marca, string codigo, decimal precioBruto, decimal porcentaje, int cantidad, int claveProveedor, int claveU)
+        public void editarProducto(int idProducto, string nombre, string marca, string codigo, decimal precioBruto, decimal precioNeto, decimal porcentaje, int cantidad, int claveProveedor, int claveU)
         {
             try
             {
                 using (MySqlConnection conexion = new MySqlConnection(cadena))
                 {
                     conexion.Open();
-                    decimal precioNeto = precioBruto * (1 + (porcentaje / 100));
                     string consulta = @"UPDATE Productos 
                                 SET Nombre_producto = @nombre, 
                                     Marca_producto = @marca, 
@@ -1083,7 +1081,7 @@ namespace Sistema
             }
         }
 
-        public (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[] showProducto(int idproducto)
+        public (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[] showProducto(int idproducto)
         {
             try
             {
@@ -1092,7 +1090,7 @@ namespace Sistema
                     conexion.Open();
 
 
-                    (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[] productos = new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[1];
+                    (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[] productos = new (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[1];
 
                     // Consulta completa
                     string consulta = @"
@@ -1104,6 +1102,7 @@ namespace Sistema
                     Productos.Marca_producto,
                     Productos.Codigo,
                     Productos.Precio_bruto,
+                    Productos.Precio_neto,
                     Productos.Porcentaje,
                     Proveedores.Nombre,
                     Inventario.Cantidad,
@@ -1132,11 +1131,12 @@ namespace Sistema
                                     reader.GetString(4), // Marca_producto
                                     reader.IsDBNull(5) ? "" : reader.GetString(5), // Codigo
                                     reader.GetDecimal(6), // Precio_bruto
-                                    reader.GetDecimal(7), // Porcentaje
-                                    reader.IsDBNull(8) ? "" : reader.GetString(8), // Nombre proveedor
-                                    reader.GetInt32(9),  // Cantidad
-                                    reader.IsDBNull(10) ? "" : reader.GetString(10), // Letra_seccion
-                                    reader.IsDBNull(11) ? "" : reader.GetInt32(11) + ""  // Numero_seccion
+                                    reader.GetDecimal(7), // Precio_neto
+                                    reader.GetDecimal(8), // Porcentaje
+                                    reader.IsDBNull(9) ? "" : reader.GetString(9), // Nombre proveedor
+                                    reader.GetInt32(10),  // Cantidad
+                                    reader.IsDBNull(11) ? "" : reader.GetString(11), // Letra_seccion
+                                    reader.IsDBNull(12) ? "" : reader.GetInt32(12) + ""  // Numero_seccion
                                 );
                                 i++;
                             }
@@ -1149,12 +1149,12 @@ namespace Sistema
             catch (MySqlException ex)
             {
                 MessageBox.Show("Error de conexión: " + ex.Message);
-                return new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[0];
+                return new (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[0];
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error general: " + ex.Message);
-                return new (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[0];
+                return new (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[0];
             }
         }
 

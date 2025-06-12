@@ -47,6 +47,7 @@ namespace Sistema
             txtNombreM.Text = "";
             txtNombreP.Text = "";
             txtPrecioB.Text = "";
+            txtPrecioNeto.Text = "";
             txtPorcentaje.Text = "";
             cbProveedor.Text = "";
             cbUbicacion.Text = "";
@@ -82,12 +83,14 @@ namespace Sistema
             txtPrecioB.Top = (this.Height / 7) - (txtPrecioB.Height / 2);
             txtPorcentaje.Left = (this.Width / 5) - (txtPorcentaje.Width / 2);
             txtPorcentaje.Top = (this.Height / 5) - (txtPorcentaje.Height / 2);
-            cbProveedor.Left = txtPorcentaje.Left + (this.Width / 5) - (cbProveedor.Width / 2);
+            txtPrecioNeto.Left = txtPorcentaje.Left + (this.Width / 5) - (txtPrecioNeto.Width / 2);
+            txtPrecioNeto.Top = (this.Height / 5) - (txtPrecioNeto.Height / 2);
+            cbProveedor.Left = txtPrecioNeto.Left + (this.Width / 5) - (cbProveedor.Width / 2);
             cbProveedor.Top = (this.Height / 5) - (cbProveedor.Height / 2);
             txtCantidad.Left = cbProveedor.Left + (this.Width / 5) - (txtCantidad.Width / 2);
             txtCantidad.Top = (this.Height / 5) - (txtCantidad.Height / 2);
-            cbUbicacion.Left = txtCantidad.Left + (this.Width / 5) - (cbUbicacion.Width / 2);
-            cbUbicacion.Top = (this.Height / 5) - (cbUbicacion.Height / 2);
+            cbUbicacion.Left = (this.Width / 5) - (cbUbicacion.Width / 2);
+            cbUbicacion.Top = (this.Height / 4) - (cbUbicacion.Height / 2);
             lblProducto.Left = txtNombreP.Left + (txtNombreP.Width / 2) - (lblProducto.Width / 2);
             lblProducto.Top = txtNombreP.Top - lblProducto.Height;
             lblMarca.Left = txtNombreM.Left + (txtNombreM.Width / 2) - (lblMarca.Width / 2);
@@ -96,6 +99,8 @@ namespace Sistema
             lblCodigo.Top = txtCodigoB.Top - lblCodigo.Height;
             lblPrecioBruto.Left = txtPrecioB.Left + (txtPrecioB.Width / 2) - (lblPrecioBruto.Width / 2);
             lblPrecioBruto.Top = txtPrecioB.Top - lblPrecioBruto.Height;
+            lblPrecioNeto.Left = txtPrecioNeto.Left + (txtPrecioNeto.Width / 2) - (lblPrecioNeto.Width / 2);
+            lblPrecioNeto.Top = txtPrecioNeto.Top - lblPrecioNeto.Height;
             lblPorcentaje.Left = txtPorcentaje.Left + (txtPorcentaje.Width / 2) - (lblPorcentaje.Width / 2);
             lblPorcentaje.Top = txtPorcentaje.Top - lblPorcentaje.Height;
             lblProveedor.Left = cbProveedor.Left + (cbProveedor.Width / 2) - (lblProveedor.Width / 2);
@@ -110,15 +115,15 @@ namespace Sistema
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
-            if(txtNombreM.Text != "" && txtNombreP.Text != "" && txtPrecioB.Text != "" && txtPorcentaje.Text != "" && txtCantidad.Text != "")
+            if (txtNombreM.Text != "" && txtNombreP.Text != "" && txtPrecioB.Text != "" && txtPorcentaje.Text != "" && txtCantidad.Text != "")
             {
                 if (selectProv != 0 && selectUbic != 0)
                 {
-                    if (decimal.TryParse(txtPrecioB.Text, out decimal precioB) && decimal.TryParse(txtPorcentaje.Text, out decimal porcentaje))
+                    if (decimal.TryParse(txtPrecioB.Text, out decimal precioB) && decimal.TryParse(txtPorcentaje.Text, out decimal porcentaje) && decimal.TryParse(txtPrecioNeto.Text, out decimal precioN))
                     {
                         if (int.TryParse(txtCantidad.Text, out int cantidad))
                         {
-                            Conexion.singleton().agregarProducto(txtNombreP.Text, txtNombreM.Text, txtCodigoB.Text, precioB, porcentaje, cantidad, selectProv, selectUbic);
+                            Conexion.singleton().agregarProducto(txtNombreP.Text, txtNombreM.Text, txtCodigoB.Text, precioB, precioN, porcentaje, cantidad, selectProv, selectUbic);
                             actualizarTabla();
                         }
                         else
@@ -144,15 +149,15 @@ namespace Sistema
 
         private void btnEditar_Click(object sender, EventArgs e)
         {
-            if(selectProd != 0 && txtNombreM.Text != "" && txtNombreP.Text != "" && txtPrecioB.Text != "" && txtPorcentaje.Text != "" && txtCantidad.Text != "")
+            if (selectProd != 0 && txtNombreM.Text != "" && txtNombreP.Text != "" && txtPrecioB.Text != "" && txtPorcentaje.Text != "" && txtCantidad.Text != "")
             {
                 if (selectProv != 0 && selectUbic != 0)
                 {
-                    if (decimal.TryParse(txtPrecioB.Text, out decimal precioB) && decimal.TryParse(txtPorcentaje.Text, out decimal porcentaje))
+                    if (decimal.TryParse(txtPrecioB.Text, out decimal precioB) && decimal.TryParse(txtPorcentaje.Text, out decimal porcentaje) && decimal.TryParse(txtPrecioNeto.Text, out decimal precioN))
                     {
                         if (int.TryParse(txtCantidad.Text, out int cantidad))
                         {
-                            Conexion.singleton().editarProducto(selectProd, txtNombreP.Text, txtNombreM.Text, txtCodigoB.Text, precioB, porcentaje, cantidad, selectProv, selectUbic);
+                            Conexion.singleton().editarProducto(selectProd, txtNombreP.Text, txtNombreM.Text, txtCodigoB.Text, precioB, precioN, porcentaje, cantidad, selectProv, selectUbic);
                             actualizarTabla();
                         }
                         else
@@ -210,15 +215,16 @@ namespace Sistema
                 selectProd = idProducto;
                 selectProv = idProveedor;
                 selectUbic = idUbicacion;
-                (int, int, int, string, string, string, decimal, decimal, string, int, string, string)[]datos= Conexion.singleton().showProducto(idProducto);
+                (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[] datos = Conexion.singleton().showProducto(idProducto);
                 foreach (var dato in datos)
                 {
                     txtNombreP.Text = dato.Item4;
                     txtNombreM.Text = dato.Item5;
                     txtCodigoB.Text = dato.Item6;
                     txtPrecioB.Text = dato.Item7.ToString();
-                    txtPorcentaje.Text = dato.Item8.ToString();
-                    txtCantidad.Text = dato.Item10.ToString();
+                    txtPrecioNeto.Text = dato.Item8.ToString();
+                    txtPorcentaje.Text = dato.Item9.ToString();
+                    txtCantidad.Text = dato.Item11.ToString();
                     cbProveedor.SelectedValue = idProveedor;
                     cbUbicacion.SelectedValue = idUbicacion;
                 }
@@ -231,6 +237,24 @@ namespace Sistema
             {
                 selectUbic = (int)cbUbicacion.SelectedValue;
             }
+        }
+
+        private void txtPorcentaje_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '.')
+            {
+                MessageBox.Show("solo se permiten numeros de cimal");
+                e.Handled = true;
+                return;
+            }
+            if (e.KeyChar == '.' && txtPorcentaje.Text.Contains('.'))
+            {
+                MessageBox.Show("solo se permite un punto decimal");
+                e.Handled = true;
+                return;
+            }
+            decimal neto = Convert.ToDecimal(txtPrecioB.Text) * (1 + (Convert.ToDecimal(txtPorcentaje.Text) / 100));
+            txtPrecioNeto.Text = neto + "";
         }
     }
 }

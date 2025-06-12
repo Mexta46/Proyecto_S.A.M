@@ -100,14 +100,14 @@ namespace Sistema
         {
             if (txtPrimerNombre.Text != "" && txtContra.Text != "")
             {
-                if (int.TryParse(txtNumeroT.Text, out int numero))
+                if (txtNumeroT.Text.Length >= 10)
                 {
-                    Conexion.singleton().agregarEmpleado(txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, numero + "");
+                    Conexion.singleton().agregarEmpleado(txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, txtNumeroT.Text);
                     actualizarTabla();
                 }
                 else
                 {
-                    MessageBox.Show("El número de teléfono debe ser un número entero");
+                    MessageBox.Show("El número de teléfono debe tener más o 10 dígitos");
                 }
             }
             else
@@ -122,14 +122,14 @@ namespace Sistema
             {
                 if (txtPrimerNombre.Text != "" && txtContra.Text != "")
                 {
-                    if(int.TryParse(txtNumeroT.Text, out int numero))
+                    if( txtNumeroT.Text.Length >= 10)
                     {
-                        Conexion.singleton().editarEmpleado(seleccionE, txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, numero + "");
+                        Conexion.singleton().editarEmpleado(seleccionE, txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, txtNumeroT.Text);
                         actualizarTabla();
                     }
                     else
                     {
-                        MessageBox.Show("El número de teléfono debe ser un número entero");
+                        MessageBox.Show("El número de teléfono debe tener más o 10 dígitos");
                     }
                 }
                 else
@@ -142,6 +142,7 @@ namespace Sistema
                 MessageBox.Show("Selecciona un empleado");
             }
         }
+
 
         private void btnEliminar_Click(object sender, EventArgs e)
         {
@@ -212,6 +213,14 @@ namespace Sistema
                     TextRenderer.DrawText(e.Graphics, valor.ToString("C2"), e.CellStyle.Font, e.CellBounds,
                         e.CellStyle.ForeColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
                 }
+            }
+        }
+
+        private void txtNumeroT_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
             }
         }
     }

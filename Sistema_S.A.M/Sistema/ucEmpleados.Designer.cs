@@ -255,6 +255,7 @@
             txtNumeroT.Name = "txtNumeroT";
             txtNumeroT.Size = new Size(100, 23);
             txtNumeroT.TabIndex = 17;
+            txtNumeroT.KeyPress += txtNumeroT_KeyPress;
             // 
             // ucEmpleados
             // 

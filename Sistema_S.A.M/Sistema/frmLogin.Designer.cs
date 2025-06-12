@@ -97,6 +97,7 @@
             txtContrasena.PlaceholderText = "Contraseña";
             txtContrasena.Size = new Size(169, 23);
             txtContrasena.TabIndex = 1;
+            txtContrasena.KeyDown += txtContrasena_KeyDown;
             // 
             // txtUsuario
             // 

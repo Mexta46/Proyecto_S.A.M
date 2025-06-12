@@ -59,6 +59,8 @@
             Ubicacion = new DataGridViewTextBoxColumn();
             cbProveedor = new ComboBox();
             cbUbicacion = new ComboBox();
+            lblPrecioNeto = new Label();
+            txtPrecioNeto = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
             // 
@@ -110,7 +112,7 @@
             // lblProveedor
             // 
             lblProveedor.AutoSize = true;
-            lblProveedor.Location = new Point(224, 140);
+            lblProveedor.Location = new Point(372, 140);
             lblProveedor.Name = "lblProveedor";
             lblProveedor.Size = new Size(61, 15);
             lblProveedor.TabIndex = 5;
@@ -119,7 +121,7 @@
             // lblCantidad
             // 
             lblCantidad.AutoSize = true;
-            lblCantidad.Location = new Point(370, 140);
+            lblCantidad.Location = new Point(518, 140);
             lblCantidad.Name = "lblCantidad";
             lblCantidad.Size = new Size(55, 15);
             lblCantidad.TabIndex = 6;
@@ -128,7 +130,7 @@
             // lblUbicacion
             // 
             lblUbicacion.AutoSize = true;
-            lblUbicacion.Location = new Point(513, 140);
+            lblUbicacion.Location = new Point(67, 206);
             lblUbicacion.Name = "lblUbicacion";
             lblUbicacion.Size = new Size(60, 15);
             lblUbicacion.TabIndex = 7;
@@ -168,10 +170,11 @@
             txtPorcentaje.Name = "txtPorcentaje";
             txtPorcentaje.Size = new Size(100, 23);
             txtPorcentaje.TabIndex = 12;
+            txtPorcentaje.KeyPress += txtPorcentaje_KeyPress;
             // 
             // txtCantidad
             // 
-            txtCantidad.Location = new Point(370, 158);
+            txtCantidad.Location = new Point(518, 158);
             txtCantidad.Name = "txtCantidad";
             txtCantidad.Size = new Size(100, 23);
             txtCantidad.TabIndex = 14;
@@ -297,7 +300,7 @@
             // cbProveedor
             // 
             cbProveedor.FormattingEnabled = true;
-            cbProveedor.Location = new Point(224, 158);
+            cbProveedor.Location = new Point(372, 158);
             cbProveedor.Name = "cbProveedor";
             cbProveedor.Size = new Size(121, 23);
             cbProveedor.TabIndex = 20;
@@ -306,16 +309,34 @@
             // cbUbicacion
             // 
             cbUbicacion.FormattingEnabled = true;
-            cbUbicacion.Location = new Point(513, 158);
+            cbUbicacion.Location = new Point(67, 224);
             cbUbicacion.Name = "cbUbicacion";
             cbUbicacion.Size = new Size(121, 23);
             cbUbicacion.TabIndex = 21;
             cbUbicacion.SelectedIndexChanged += cbUbicacion_SelectedIndexChanged;
             // 
+            // lblPrecioNeto
+            // 
+            lblPrecioNeto.AutoSize = true;
+            lblPrecioNeto.Location = new Point(224, 140);
+            lblPrecioNeto.Name = "lblPrecioNeto";
+            lblPrecioNeto.Size = new Size(67, 15);
+            lblPrecioNeto.TabIndex = 22;
+            lblPrecioNeto.Text = "Precio neto";
+            // 
+            // txtPrecioNeto
+            // 
+            txtPrecioNeto.Location = new Point(224, 158);
+            txtPrecioNeto.Name = "txtPrecioNeto";
+            txtPrecioNeto.Size = new Size(100, 23);
+            txtPrecioNeto.TabIndex = 23;
+            // 
             // ucProductos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(txtPrecioNeto);
+            Controls.Add(lblPrecioNeto);
             Controls.Add(cbUbicacion);
             Controls.Add(cbProveedor);
             Controls.Add(btnEliminar);
@@ -377,5 +398,7 @@
         private DataGridViewTextBoxColumn Cantidad;
         private DataGridViewTextBoxColumn Ubicacion;
         private ComboBox cbUbicacion;
+        private Label lblPrecioNeto;
+        private TextBox txtPrecioNeto;
     }
 }

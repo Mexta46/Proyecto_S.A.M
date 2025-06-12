@@ -65,7 +65,7 @@ namespace Sistema
 
         private void btnEntrar_Click(object sender, EventArgs e)
         {
-            var checador=Conexion.singleton().checarUsuario(txtUsuario.Text, txtContrasena.Text);
+            var checador = Conexion.singleton().checarUsuario(txtUsuario.Text, txtContrasena.Text);
             if (checador.Item1)
             {
                 if (checador.Item2 == "Administrador")
@@ -88,6 +88,14 @@ namespace Sistema
             else
             {
                 MessageBox.Show(checador.Item2);
+            }
+        }
+
+        private void txtContrasena_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                btnEntrar.PerformClick();
             }
         }
     }
