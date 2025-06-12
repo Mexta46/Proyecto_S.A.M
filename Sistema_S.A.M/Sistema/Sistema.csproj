@@ -1,12 +1,35 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <PropertyGroup Label="Globals">
+    <WebView2DispatchAdapterNamespace>Sistema S.A.M</WebView2DispatchAdapterNamespace>
+  </PropertyGroup>
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>ImgPrincipal.ico</ApplicationIcon>
+    <PackageId>Sistema S.A.M</PackageId>
+    <Version>3.55</Version>
+    <Company>Microempresas</Company>
+    <Product>Sistema S.A.M</Product>
+    <PackageIcon>goofy.jpeg</PackageIcon>
+    <Authors>Sistema S.A.M</Authors>
+    <AssemblyName>Sistema S.A.M</AssemblyName>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="ImgPrincipal.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\..\Users\edwar\Downloads\goofy.jpeg">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="HIC.System.Windows.Forms.DataVisualization" Version="1.0.1" />
