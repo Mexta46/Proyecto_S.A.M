@@ -363,7 +363,7 @@ namespace Sistema
             }
         }
 
-        public (string, string, decimal, int, string)[] inventario()
+        public (string, string, decimal, int)[] inventario()
         {
             try
             {
@@ -376,8 +376,8 @@ namespace Sistema
                         com1.Connection = conection;
                         totalFilas = Convert.ToInt32(com1.ExecuteScalar());
                     }
-                    (string, string, decimal, int, string)[] inventario = new (string, string, decimal, int, string)[totalFilas];
-                    string consulta = "SELECT Productos.Nombre_producto, Productos.Marca_producto, Productos.Precio_neto, Inventario.Cantidad, Ubicacion.Letra_seccion, Ubicacion.Numero_seccion FROM Inventario INNER JOIN Productos ON Inventario.Clave_producto=Productos.Clave_producto INNER JOIN Ubicacion ON Inventario.Clave_ubicacion = Ubicacion.Clave_ubicacion";
+                    (string, string, decimal, int)[] inventario = new (string, string, decimal, int)[totalFilas];
+                    string consulta = "SELECT Productos.Nombre_producto, Productos.Marca_producto, Productos.Precio_neto, Inventario.Cantidad FROM Inventario INNER JOIN Productos ON Inventario.Clave_producto=Productos.Clave_producto";
                     using (MySqlCommand com = new MySqlCommand(consulta, conection))
                     {
                         using (MySqlDataReader reader = com.ExecuteReader())
@@ -385,7 +385,7 @@ namespace Sistema
                             int i = 0;
                             while (reader.Read())
                             {
-                            inventario[i] = ((reader.GetString(0), reader.GetString(1), reader.GetDecimal(2), reader.GetInt32(3), (reader.GetString(4) + reader.GetInt32(5))));
+                            inventario[i] = (reader.GetString(0), reader.GetString(1), reader.GetDecimal(2), reader.GetInt32(3));
                                 i++;
                             }
                             return inventario;
@@ -395,11 +395,11 @@ namespace Sistema
             }
             catch (MySqlException)
             {
-                return new (string, string, decimal, int, string)[0];
+                return new (string, string, decimal, int)[0];
             }
             catch (Exception ex)
             {
-                return new (string, string, decimal, int, string)[0];
+                return new (string, string, decimal, int)[0];
             }
         }
 
@@ -876,52 +876,6 @@ namespace Sistema
             }
         }
 
-        public void CargarUbicacionesEnComboBox(ComboBox comboBoxUbicaciones)
-        {
-            try
-            {
-                string consulta = "SELECT Clave_ubicacion, Letra_seccion, Numero_seccion FROM Ubicacion ORDER BY Letra_seccion, Numero_seccion";
-                DataTable tablaUbicaciones = new DataTable();
-
-                using (MySqlConnection conexion = new MySqlConnection(cadena)) // Usa tu cadena de conexión a MySQL
-                {
-                    conexion.Open();
-
-                    using (MySqlDataAdapter adaptador = new MySqlDataAdapter(consulta, conexion))
-                    {
-                        adaptador.Fill(tablaUbicaciones);
-                    }
-
-                    // Crear columna combinada: Letra + Número (ej: "A - 1")
-                    tablaUbicaciones.Columns.Add("SeccionCompleta", typeof(string), "Letra_seccion + ' - ' + Numero_seccion");
-
-                    // Configurar ComboBox
-                    comboBoxUbicaciones.DataSource = tablaUbicaciones;
-                    comboBoxUbicaciones.DisplayMember = "SeccionCompleta";       // Mostrar sección combinada
-                    comboBoxUbicaciones.ValueMember = "Clave_ubicacion";         // Usar internamente la clave
-
-                    // Autocompletado con sección completa
-                    AutoCompleteStringCollection autocompletado = new AutoCompleteStringCollection();
-                    foreach (DataRow fila in tablaUbicaciones.Rows)
-                    {
-                        autocompletado.Add(fila["SeccionCompleta"].ToString());
-                    }
-
-                    comboBoxUbicaciones.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-                    comboBoxUbicaciones.AutoCompleteSource = AutoCompleteSource.CustomSource;
-                    comboBoxUbicaciones.AutoCompleteCustomSource = autocompletado;
-                }
-            }
-            catch (MySqlException)
-            {
-                MessageBox.Show("Error en la conexión con la base de datos.");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error: {ex.Message}");
-            }
-        }
-
         public void CargarVentasEnComboBox(ComboBox comboBoxVentas)
         {
             try
@@ -965,7 +919,7 @@ namespace Sistema
             }
         }
 
-        public void agregarProducto(string nombre, string marca, string codigo, decimal precioB, decimal precioN, decimal porcentaje, int cantidad, int proveedor, int ubicacion)
+        public void agregarProducto(string nombre, string marca, string codigo, decimal precioB, decimal precioN, decimal porcentaje, int cantidad, int proveedor)
         {
             try
             {
@@ -984,11 +938,10 @@ namespace Sistema
                         cm1.Parameters.AddWithValue("@claveP", proveedor);
                         cm1.ExecuteNonQuery();
                     }
-                    string consulta2 = "INSERT INTO Inventario (Clave_producto, Cantidad, Clave_ubicacion) VALUES (LAST_INSERT_ID(), @cantidad, @ubicacion)";
+                    string consulta2 = "INSERT INTO Inventario (Clave_producto, Cantidad) VALUES (LAST_INSERT_ID(), @cantidad)";
                     using (MySqlCommand cm2 = new MySqlCommand(consulta2, conexion))
                     {
                         cm2.Parameters.AddWithValue("@cantidad", cantidad);
-                        cm2.Parameters.AddWithValue("@ubicacion", ubicacion);
                         cm2.ExecuteNonQuery();
                     }
                     MessageBox.Show("Producto agregado correctamente.");
@@ -1030,7 +983,7 @@ namespace Sistema
             }
         }
 
-        public void editarProducto(int idProducto, string nombre, string marca, string codigo, decimal precioBruto, decimal precioNeto, decimal porcentaje, int cantidad, int claveProveedor, int claveU)
+        public void editarProducto(int idProducto, string nombre, string marca, string codigo, decimal precioBruto, decimal precioNeto, decimal porcentaje, int cantidad, int claveProveedor)
         {
             try
             {
@@ -1060,11 +1013,10 @@ namespace Sistema
 
                         cm.ExecuteNonQuery();
                     }
-                    string consulta2 = "UPDATE Inventario SET Cantidad = @cantidad, Clave_ubicacion = @claveU WHERE Clave_producto = @idProducto";
+                    string consulta2 = "UPDATE Inventario SET Cantidad = @cantidad WHERE Clave_producto = @idProducto";
                     using (MySqlCommand cm2 = new MySqlCommand(consulta2, conexion))
                     {
                         cm2.Parameters.AddWithValue("@cantidad", cantidad);
-                        cm2.Parameters.AddWithValue("@claveU", claveU);
                         cm2.Parameters.AddWithValue("@idProducto", idProducto);
                         cm2.ExecuteNonQuery();
                     }
@@ -1081,7 +1033,7 @@ namespace Sistema
             }
         }
 
-        public (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[] showProducto(int idproducto)
+        public (int, int, string, string, string, decimal, decimal, decimal, string, int)[] showProducto(int idproducto)
         {
             try
             {
@@ -1090,14 +1042,13 @@ namespace Sistema
                     conexion.Open();
 
 
-                    (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[] productos = new (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[1];
+                    (int, int, string, string, string, decimal, decimal, decimal, string, int)[] productos = new (int, int, string, string, string, decimal, decimal, decimal, string, int)[1];
 
                     // Consulta completa
                     string consulta = @"
                 SELECT 
                     Productos.Clave_producto,
                     Proveedores.Clave_proveedor,
-                    Ubicacion.Clave_ubicacion,
                     Productos.Nombre_producto,
                     Productos.Marca_producto,
                     Productos.Codigo,
@@ -1105,13 +1056,10 @@ namespace Sistema
                     Productos.Precio_neto,
                     Productos.Porcentaje,
                     Proveedores.Nombre,
-                    Inventario.Cantidad,
-                    Ubicacion.Letra_seccion,
-                    Ubicacion.Numero_seccion
+                    Inventario.Cantidad
                 FROM Productos
                 INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor
                 INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto
-                INNER JOIN Ubicacion ON Inventario.Clave_ubicacion = Ubicacion.Clave_ubicacion
                 WHERE Productos.Clave_producto = @producto";
 
                     using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
@@ -1126,17 +1074,14 @@ namespace Sistema
                                 productos[i] = (
                                     reader.GetInt32(0),  // Clave_producto
                                     reader.GetInt32(1),  // Clave_proveedor
-                                    reader.GetInt32(2),  // Clave_ubicacion
-                                    reader.GetString(3), // Nombre_producto
-                                    reader.GetString(4), // Marca_producto
-                                    reader.IsDBNull(5) ? "" : reader.GetString(5), // Codigo
-                                    reader.GetDecimal(6), // Precio_bruto
-                                    reader.GetDecimal(7), // Precio_neto
-                                    reader.GetDecimal(8), // Porcentaje
-                                    reader.IsDBNull(9) ? "" : reader.GetString(9), // Nombre proveedor
-                                    reader.GetInt32(10),  // Cantidad
-                                    reader.IsDBNull(11) ? "" : reader.GetString(11), // Letra_seccion
-                                    reader.IsDBNull(12) ? "" : reader.GetInt32(12) + ""  // Numero_seccion
+                                    reader.GetString(2), // Nombre_producto
+                                    reader.GetString(3), // Marca_producto
+                                    reader.IsDBNull(4) ? "" : reader.GetString(4), // Codigo
+                                    reader.GetDecimal(5), // Precio_bruto
+                                    reader.GetDecimal(6), // Precio_neto
+                                    reader.GetDecimal(7), // Porcentaje
+                                    reader.IsDBNull(8) ? "" : reader.GetString(8), // Nombre proveedor
+                                    reader.GetInt32(9)  // Cantidad
                                 );
                                 i++;
                             }
@@ -1149,16 +1094,16 @@ namespace Sistema
             catch (MySqlException ex)
             {
                 MessageBox.Show("Error de conexión: " + ex.Message);
-                return new (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[0];
+                return new (int, int, string, string, string, decimal, decimal, decimal, string, int)[0];
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error general: " + ex.Message);
-                return new (int, int, int, string, string, string, decimal, decimal, decimal, string, int, string, string)[0];
+                return new (int, int, string, string, string, decimal, decimal, decimal, string, int)[0];
             }
         }
 
-        public (int, int, int, string, string, string, decimal, decimal, string, int, string)[] showProductos()
+        public (int, int, string, string, string, decimal, decimal, string, int)[] showProductos()
         {
             try
             {
@@ -1174,10 +1119,10 @@ namespace Sistema
                     }
 
                     // 2. Crear arreglo con el tamaño exacto
-                    var productos = new (int, int, int, string, string, string, decimal, decimal, string, int, string)[cantidad];
+                    var productos = new (int, int, string, string, string, decimal, decimal, string, int)[cantidad];
 
                     // 3. Consulta completa con JOINs
-                    string consulta = "SELECT Productos.Clave_producto, Proveedores.Clave_proveedor, Ubicacion.Clave_ubicacion, Productos.Nombre_producto, Productos.Marca_producto, Productos.Codigo, Productos.Precio_bruto, Productos.Precio_neto, Proveedores.Nombre, Inventario.Cantidad, Ubicacion.Letra_seccion, Ubicacion.Numero_seccion FROM Productos INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto INNER JOIN Ubicacion ON Inventario.Clave_ubicacion = Ubicacion.Clave_ubicacion";
+                    string consulta = "SELECT Productos.Clave_producto, Proveedores.Clave_proveedor, Productos.Nombre_producto, Productos.Marca_producto, Productos.Codigo, Productos.Precio_bruto, Productos.Precio_neto, Proveedores.Nombre, Inventario.Cantidad FROM Productos INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto";
 
                     // 4. Ejecutar y llenar el arreglo
                     using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
@@ -1189,16 +1134,13 @@ namespace Sistema
                             productos[i] = (
                                 reader.GetInt32(0),  // Clave_producto
                                 reader.GetInt32(1),  // Clave_proveedor
-                                reader.GetInt32(2),  // Clave_ubicacion
-                                reader.GetString(3), // Nombre_producto
-                                !reader.IsDBNull(4) ? reader.GetString(4) : "", // Marca_producto
-                                !reader.IsDBNull(5) ? reader.GetString(5) : "", // Codigo
-                                reader.GetDecimal(6), // Precio_bruto
-                                reader.GetDecimal(7), // Precio_neto
-                                !reader.IsDBNull(8) ? reader.GetString(8) : "", // Nombre proveedor
-                                reader.GetInt32(9),  // Cantidad
-                                (!reader.IsDBNull(10) ? reader.GetString(10) : "") + // Letra_seccion
-                                (!reader.IsDBNull(11) ? reader.GetInt32(11) : "")  // Numero_seccion
+                                reader.GetString(2), // Nombre_producto
+                                !reader.IsDBNull(3) ? reader.GetString(3) : "", // Marca_producto
+                                !reader.IsDBNull(4) ? reader.GetString(4) : "", // Codigo
+                                reader.GetDecimal(5), // Precio_bruto
+                                reader.GetDecimal(6), // Precio_neto
+                                !reader.IsDBNull(7) ? reader.GetString(7) : "", // Nombre proveedor
+                                reader.GetInt32(8)  // Cantidad
                             );
                             i++;
                         }
@@ -1209,11 +1151,11 @@ namespace Sistema
             }
             catch (MySqlException)
             {
-                return new (int, int, int, string, string, string, decimal, decimal, string, int, string)[0];
+                return new (int, int, string, string, string, decimal, decimal, string, int)[0];
             }
             catch (Exception ex)
             {
-                return new (int, int, int, string, string, string, decimal, decimal, string, int, string)[0];
+                return new (int, int, string, string, string, decimal, decimal, string, int)[0];
             }
         }
 

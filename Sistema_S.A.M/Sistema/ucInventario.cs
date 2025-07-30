@@ -26,13 +26,12 @@ namespace Sistema
             tableOriginal.Columns.Add("Marca producto");
             tableOriginal.Columns.Add("Precio");
             tableOriginal.Columns.Add("Cantidad");
-            tableOriginal.Columns.Add("Ubicacion");
-            (string, string, decimal, int, string)[] datos = Conexion.singleton().inventario();
+            (string, string, decimal, int)[] datos = Conexion.singleton().inventario();
             foreach (var item in datos)
             {
                 try
                 {
-                    tableOriginal.Rows.Add(item.Item1, item.Item2, item.Item3, item.Item4, item.Item5);
+                    tableOriginal.Rows.Add(item.Item1, item.Item2, item.Item3, item.Item4);
                 }
                 catch (Exception ex)
                 {
