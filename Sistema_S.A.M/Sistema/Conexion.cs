@@ -837,7 +837,7 @@ namespace Sistema
         {
             try
             {
-                string consulta = "SELECT Clave_proveedor, Nombre FROM Proveedores ORDER BY Nombre";
+                string consulta = "SELECT Clave_proveedor, Nombre FROM Proveedores";
                 DataTable tablaProveedores = new DataTable();
 
                 using (MySqlConnection conexion = new MySqlConnection(cadena)) // Usa tu cadena de conexión a MySQL
@@ -853,6 +853,7 @@ namespace Sistema
                     comboBoxProveedores.DataSource = tablaProveedores;
                     comboBoxProveedores.DisplayMember = "Nombre"; // Mostrar solo el nombre
                     comboBoxProveedores.ValueMember = "Clave_proveedor";     // Internamente usar la clave
+
 
                     // Autocompletado con nombres de proveedores
                     AutoCompleteStringCollection autocompletado = new AutoCompleteStringCollection();
