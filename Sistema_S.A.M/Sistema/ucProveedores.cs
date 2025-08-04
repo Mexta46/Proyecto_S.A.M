@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace Sistema
+﻿namespace Sistema
 {
     public partial class ucProveedores : UserControl
     {
@@ -106,7 +96,7 @@ namespace Sistema
         {
             if (txtNombre.Text != "")
             {
-                if(int.TryParse(txtNumeroT.Text, out int numero))
+                if (int.TryParse(txtNumeroT.Text, out int numero))
                 {
                     Conexion.singleton().agregarProveedor(txtNombre.Text, txtDireccion.Text, numero + "", txtCorreo.Text);
                     actualizarTabla();

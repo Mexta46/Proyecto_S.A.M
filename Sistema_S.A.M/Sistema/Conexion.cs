@@ -1,12 +1,5 @@
-﻿using Microsoft.Data.SqlClient;
-using MySql.Data.MySqlClient;
-using System;
-using System.Collections.Generic;
+﻿using MySql.Data.MySqlClient;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Sistema
 {
@@ -70,11 +63,11 @@ namespace Sistema
             }
             catch (MySqlException)
             {
-                return (false, "Error en la conexion de la base de datos",0);
+                return (false, "Error en la conexion de la base de datos", 0);
             }
             catch (Exception ex)
             {
-                return (false, $"Error: {ex.Message}",0);
+                return (false, $"Error: {ex.Message}", 0);
             }
         }
 
@@ -351,7 +344,17 @@ namespace Sistema
         {
             try
             {
-
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
+                {
+                    conexion.Open();
+                    string consulta = "DELETE FROM Detalle_ventas WHERE Clave_detallev = @venta";
+                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    {
+                        cm.Parameters.AddWithValue("@venta", venta);
+                        cm.ExecuteNonQuery();
+                        MessageBox.Show("Venta eliminada");
+                    }
+                }
             }
             catch (MySqlException)
             {
@@ -385,7 +388,7 @@ namespace Sistema
                             int i = 0;
                             while (reader.Read())
                             {
-                            inventario[i] = (reader.GetString(0), reader.GetString(1), reader.GetDecimal(2), reader.GetInt32(3));
+                                inventario[i] = (reader.GetString(0), reader.GetString(1), reader.GetDecimal(2), reader.GetInt32(3));
                                 i++;
                             }
                             return inventario;
@@ -566,7 +569,7 @@ namespace Sistema
         {
             try
             {
-                using (MySqlConnection conexion = new MySqlConnection(cadena)) 
+                using (MySqlConnection conexion = new MySqlConnection(cadena))
                 {
                     conexion.Open();
                     string consulta = "UPDATE Usuarios SET Primer_nombre = @Pnombre, Segundo_nombre = @Snombre, Tercer_nombre = @Tnombre, Apellido_paterno = @apellidoP, Apellido_materno = @apellidoM, Contrasena = @contra, Telefono = @numero WHERE Clave_usuario = @usuario";
@@ -697,7 +700,7 @@ namespace Sistema
                 MessageBox.Show($"Error: {ex.Message}");
             }
         }
-        
+
         public (int, string, string, string, string)[] showProveedores()
         {
             try
@@ -736,7 +739,7 @@ namespace Sistema
                 return new (int, string, string, string, string)[0];
             }
         }
-        
+
         public void eliminarProveedor(int idproveedor)
         {
             try
@@ -762,7 +765,7 @@ namespace Sistema
                 MessageBox.Show($"Error: {ex.Message}");
             }
         }
-        
+
         public (string, string, string, string)[] showProveedor(int idproveedor)
         {
             try
@@ -802,7 +805,7 @@ namespace Sistema
                 return new (string, string, string, string)[0];
             }
         }
-        
+
         public void editarProveedor(int idproveedor, string nombre, string direccion, string telefono, string correo)
         {
             try
@@ -1104,7 +1107,7 @@ namespace Sistema
             }
         }
 
-        public (int, int, string, string, string, decimal, decimal, string, int)[] showProductos()
+        public List<(int, int, string, string, string, decimal, decimal, string, int)> showProductos()
         {
             try
             {
@@ -1112,15 +1115,10 @@ namespace Sistema
                 {
                     conexion.Open();
 
-                    // 1. Obtener cantidad de registros
-                    int cantidad;
-                    using (MySqlCommand cm = new MySqlCommand("SELECT COUNT(*) FROM Productos", conexion))
-                    {
-                        cantidad = Convert.ToInt32(cm.ExecuteScalar());
-                    }
+                    // 1. Obtener cantidad de registr
 
                     // 2. Crear arreglo con el tamaño exacto
-                    var productos = new (int, int, string, string, string, decimal, decimal, string, int)[cantidad];
+                    var productos = new List<(int, int, string, string, string, decimal, decimal, string, int)>();
 
                     // 3. Consulta completa con JOINs
                     string consulta = "SELECT Productos.Clave_producto, Proveedores.Clave_proveedor, Productos.Nombre_producto, Productos.Marca_producto, Productos.Codigo, Productos.Precio_bruto, Productos.Precio_neto, Proveedores.Nombre, Inventario.Cantidad FROM Productos INNER JOIN Proveedores ON Productos.Clave_proveedor = Proveedores.Clave_proveedor INNER JOIN Inventario ON Productos.Clave_producto = Inventario.Clave_producto";
@@ -1129,10 +1127,9 @@ namespace Sistema
                     using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
                     using (MySqlDataReader reader = cm.ExecuteReader())
                     {
-                        int i = 0;
                         while (reader.Read())
                         {
-                            productos[i] = (
+                            productos.Add((
                                 reader.GetInt32(0),  // Clave_producto
                                 reader.GetInt32(1),  // Clave_proveedor
                                 reader.GetString(2), // Nombre_producto
@@ -1142,8 +1139,7 @@ namespace Sistema
                                 reader.GetDecimal(6), // Precio_neto
                                 !reader.IsDBNull(7) ? reader.GetString(7) : "", // Nombre proveedor
                                 reader.GetInt32(8)  // Cantidad
-                            );
-                            i++;
+                            ));
                         }
                     }
 
@@ -1152,11 +1148,11 @@ namespace Sistema
             }
             catch (MySqlException)
             {
-                return new (int, int, string, string, string, decimal, decimal, string, int)[0];
+                return new List<(int, int, string, string, string, decimal, decimal, string, int)>();
             }
             catch (Exception ex)
             {
-                return new (int, int, string, string, string, decimal, decimal, string, int)[0];
+                return new List<(int, int, string, string, string, decimal, decimal, string, int)>();
             }
         }
 
@@ -1289,7 +1285,7 @@ namespace Sistema
             }
         }
 
-        public void editarDevolucion(int claveDevolucion, int claveProducto, int claveVenta, int cantidad, decimal total) 
+        public void editarDevolucion(int claveDevolucion, int claveProducto, int claveVenta, int cantidad, decimal total)
         {
             try
             {

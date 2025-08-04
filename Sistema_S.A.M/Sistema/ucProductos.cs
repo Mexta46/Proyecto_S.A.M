@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace Sistema
+﻿namespace Sistema
 {
     public partial class ucProductos : UserControl
     {
@@ -34,7 +24,7 @@ namespace Sistema
         private void actualizarTabla()
         {
             dgTabla.Rows.Clear();
-            (int, int, string, string, string, decimal, decimal, string, int)[] productos = Conexion.singleton().showProductos();
+            List<(int, int, string, string, string, decimal, decimal, string, int)> productos = Conexion.singleton().showProductos();
             foreach (var producto in productos)
             {
                 dgTabla.Rows.Add(producto.Item1, producto.Item2, producto.Item3, producto.Item4, producto.Item5, producto.Item6, producto.Item7, producto.Item8, producto.Item9);
@@ -47,6 +37,7 @@ namespace Sistema
             txtPrecioNeto.Text = "";
             txtPorcentaje.Text = "";
             cbProveedor.Text = "";
+            cbProveedor.SelectedIndex = -1;
             selectProd = 0;
             selectProv = 0;
         }
@@ -257,7 +248,7 @@ namespace Sistema
                 e.Handled = true;
                 return;
             }
-            if (e.KeyChar == '.' && txtPorcentaje.Text.Contains('.'))
+            if (e.KeyChar == '.' && txtPrecioB.Text.Contains('.'))
             {
                 MessageBox.Show("solo se permite un punto decimal");
                 e.Handled = true;
@@ -273,7 +264,7 @@ namespace Sistema
                 e.Handled = true;
                 return;
             }
-            if (e.KeyChar == '.' && txtPorcentaje.Text.Contains('.'))
+            if (e.KeyChar == '.' && txtPrecioNeto.Text.Contains('.'))
             {
                 MessageBox.Show("solo se permite un punto decimal");
                 e.Handled = true;
@@ -289,7 +280,7 @@ namespace Sistema
                 e.Handled = true;
                 return;
             }
-            if (e.KeyChar == '.' && txtPorcentaje.Text.Contains('.'))
+            if (e.KeyChar == '.' && txtCantidad.Text.Contains('.'))
             {
                 MessageBox.Show("solo se permite un punto decimal");
                 e.Handled = true;

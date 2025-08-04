@@ -1,10 +1,4 @@
-﻿using Microsoft.VisualBasic.Devices;
-using System;
-using System.Collections.Generic;
-using System.Drawing.Drawing2D;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing.Drawing2D;
 
 namespace Sistema
 {
@@ -19,7 +13,7 @@ namespace Sistema
 
         public void botonCircular(Button boton, int alto, int ancho)
         {
-            boton.Size=new Size(ancho, alto);
+            boton.Size = new Size(ancho, alto);
             boton.FlatStyle = FlatStyle.Flat;
             boton.FlatAppearance.BorderSize = 0;
             boton.TextAlign = ContentAlignment.MiddleCenter;

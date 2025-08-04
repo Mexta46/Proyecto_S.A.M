@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace Sistema
+﻿namespace Sistema
 {
     public partial class ucEmpleados : UserControl
     {
@@ -122,7 +112,7 @@ namespace Sistema
             {
                 if (txtPrimerNombre.Text != "" && txtContra.Text != "")
                 {
-                    if( txtNumeroT.Text.Length >= 10)
+                    if (txtNumeroT.Text.Length >= 10)
                     {
                         Conexion.singleton().editarEmpleado(seleccionE, txtPrimerNombre.Text, txtSegundoNombre.Text, txtTercerNombre.Text, txtApellidoP.Text, txtApellidoM.Text, txtContra.Text, txtNumeroT.Text);
                         actualizarTabla();
