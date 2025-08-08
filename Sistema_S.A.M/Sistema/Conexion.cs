@@ -766,43 +766,35 @@ namespace Sistema
             }
         }
 
-        public (string, string, string, string)[] showProveedor(int idproveedor)
+        public (string, string, string, string)? showProveedor(int idproveedor)
         {
             try
             {
                 using (MySqlConnection conexion = new MySqlConnection(cadena))
                 {
                     conexion.Open();
-                    int cantidad;
-                    using (MySqlCommand cm = new MySqlCommand("SELECT COUNT(*) FROM Proveedores", conexion))
-                    {
-                        cantidad = Convert.ToInt32(cm.ExecuteScalar());
-                    }
-                    (string, string, string, string)[] proveedores = new (string, string, string, string)[cantidad];
                     string consulta = "SELECT Nombre, Direccion, Telefono, Correo_electronico FROM Proveedores WHERE  Clave_proveedor = @proveedor";
                     using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
                     {
                         cm.Parameters.AddWithValue("@proveedor", idproveedor);
                         using (MySqlDataReader reader = cm.ExecuteReader())
                         {
-                            int i = 0;
-                            while (reader.Read())
+                            if (reader.Read())
                             {
-                                proveedores[i] = (reader.GetString(0), (!reader.IsDBNull(1) ? reader.GetString(1) : ""), (!reader.IsDBNull(2) ? reader.GetString(2) : ""), (!reader.IsDBNull(3) ? reader.GetString(3) : ""));
-                                i++;
+                                return (reader.GetString(0), (!reader.IsDBNull(1) ? reader.GetString(1) : ""), (!reader.IsDBNull(2) ? reader.GetString(2) : ""), (!reader.IsDBNull(3) ? reader.GetString(3) : ""));
                             }
-                            return proveedores;
+                            return null;
                         }
                     }
                 }
             }
             catch (MySqlException)
             {
-                return new (string, string, string, string)[0];
+                return null;
             }
             catch (Exception ex)
             {
-                return new (string, string, string, string)[0];
+                return null;
             }
         }
 

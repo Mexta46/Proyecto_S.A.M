@@ -78,17 +78,19 @@
             {
                 DataGridViewRow fila = dgTabla.Rows[e.RowIndex];
 
-                int idEmpleado = Convert.ToInt32(fila.Cells[0].Value);
+                int idProveedor = Convert.ToInt32(fila.Cells[0].Value);
 
-                seleccionP = idEmpleado;
-                var datos = Conexion.singleton().showProveedor(idEmpleado);
-                foreach (var dato in datos)
+                seleccionP = idProveedor;
+                var datos = Conexion.singleton().showProveedor(idProveedor);
+                if (datos != null)
                 {
-                    txtNombre.Text = dato.Item1;
-                    txtDireccion.Text = dato.Item2;
-                    txtNumeroT.Text = dato.Item3;
-                    txtCorreo.Text = dato.Item4;
+                    txtNombre.Text = datos.Value.Item1;
+                    txtDireccion.Text = datos.Value.Item2;
+                    txtNumeroT.Text = datos.Value.Item3;
+                    txtCorreo.Text = datos.Value.Item4;
                 }
+                else
+                    MessageBox.Show("No se encontraron datos para el proveedor seleccionado.");
             }
         }
 
@@ -96,14 +98,14 @@
         {
             if (txtNombre.Text != "")
             {
-                if (int.TryParse(txtNumeroT.Text, out int numero))
+                if (txtNumeroT.TextLength == 10 || txtNumeroT.TextLength == 0)
                 {
-                    Conexion.singleton().agregarProveedor(txtNombre.Text, txtDireccion.Text, numero + "", txtCorreo.Text);
+                    Conexion.singleton().agregarProveedor(txtNombre.Text, txtDireccion.Text, txtNumeroT.Text, txtCorreo.Text);
                     actualizarTabla();
                 }
                 else
                 {
-                    MessageBox.Show("El numero de telefono debe de ser un numero");
+                    MessageBox.Show("El numero de telefono debe tener 10");
                 }
             }
             else
@@ -118,14 +120,14 @@
             {
                 if (txtNombre.Text != "")
                 {
-                    if (int.TryParse(txtNumeroT.Text, out int numero))
+                    if (txtNumeroT.TextLength == 10 || txtNumeroT.TextLength == 0)
                     {
-                        Conexion.singleton().editarProveedor(seleccionP, txtNombre.Text, txtDireccion.Text, numero + "", txtCorreo.Text);
+                        Conexion.singleton().editarProveedor(seleccionP, txtNombre.Text, txtDireccion.Text, txtNumeroT.Text, txtCorreo.Text);
                         actualizarTabla();
                     }
                     else
                     {
-                        MessageBox.Show("El numero de telefono debe de ser un numero");
+                        MessageBox.Show("El numero de telefono debe tener 10");
                     }
                 }
                 else
@@ -156,6 +158,22 @@
             else
             {
                 MessageBox.Show("Selecciona un proveedor");
+            }
+        }
+
+        private void txtNumeroT_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '.')
+            {
+                MessageBox.Show("solo se permiten numeros de cimal");
+                e.Handled = true;
+                return;
+            }
+            if (e.KeyChar == '.')
+            {
+                MessageBox.Show("no se permite un punto decimal");
+                e.Handled = true;
+                return;
             }
         }
     }
