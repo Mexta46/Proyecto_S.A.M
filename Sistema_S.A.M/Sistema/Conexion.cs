@@ -482,6 +482,57 @@ namespace Sistema
             }
         }
 
+        public void CargarProductosEnComboBox(ComboBox comboBox1, int selectV)
+        {
+            try
+            {
+                string consulta = "SELECT Productos.Clave_producto, Productos.Nombre_producto, Productos.Marca_producto, Productos.Codigo, Productos.Precio_neto FROM Productos INNER JOIN Detalle_ventas ON Detalle_ventas.Clave_producto = Productos.Clave_producto WHERE Detalle_ventas.Clave_venta = @seleccionado";
+                DataTable tablaProductos = new DataTable();
+
+                using (MySqlConnection conexion = new MySqlConnection(cadena)) // Usa tu cadena de conexión a MySQL
+                {
+                    conexion.Open();
+
+                    using (MySqlDataAdapter adaptador = new MySqlDataAdapter(consulta, conexion))
+                    {
+                        adaptador.SelectCommand.Parameters.AddWithValue("@seleccionado", selectV);
+                        adaptador.Fill(tablaProductos);
+                    }
+
+                    // Crear columna para mostrar el nombre + marca
+                    tablaProductos.Columns.Add("NombreCompleto", typeof(string), "Nombre_producto + ' ' + Marca_producto");
+
+                    // Configurar ComboBox
+                    comboBox1.DataSource = tablaProductos;
+                    comboBox1.DisplayMember = "NombreCompleto";
+                    comboBox1.ValueMember = "Clave_producto"; // ID del producto (interno)
+
+                    // Autocompletado con nombre+marca y código de barras
+                    AutoCompleteStringCollection autocompletado = new AutoCompleteStringCollection();
+                    foreach (DataRow fila in tablaProductos.Rows)
+                    {
+                        string nombreCompleto = fila["NombreCompleto"].ToString();
+                        string codigoBarras = fila["Codigo"].ToString();
+
+                        autocompletado.Add(nombreCompleto);
+                        autocompletado.Add(codigoBarras);
+                    }
+
+                    comboBox1.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                    comboBox1.AutoCompleteSource = AutoCompleteSource.CustomSource;
+                    comboBox1.AutoCompleteCustomSource = autocompletado;
+                }
+            }
+            catch (MySqlException)
+            {
+                MessageBox.Show("Error en la conexion de la base de datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+        }
+
         public (int, string, decimal, decimal, string, string)[] showEmpleados()
         {
             try
@@ -876,7 +927,7 @@ namespace Sistema
         {
             try
             {
-                string consulta = "SELECT Clave_venta FROM Ventas ORDER BY Clave_venta";
+                string consulta = "SELECT Clave_venta FROM Ventas";
                 DataTable tablaVentas = new DataTable();
 
                 using (MySqlConnection conexion = new MySqlConnection(cadena)) // Usa tu cadena de conexión a MySQL
@@ -1187,38 +1238,35 @@ namespace Sistema
             }
         }
 
-        public (int, decimal)[] showDevolucion(int claveDevolucion)
+        public (int, decimal)? showDevolucion(int claveDevolucion)
         {
             try
             {
                 using (MySqlConnection conexion = new MySqlConnection(cadena))
                 {
                     conexion.Open();
-                    (int, decimal)[] devoluciones = new (int, decimal)[1];
                     string consulta = "SELECT Cantidad, Total FROM Devoluciones WHERE Clave_Devolucion = @clave";
                     using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
                     {
                         cm.Parameters.AddWithValue("@clave", claveDevolucion);
                         using (MySqlDataReader reader = cm.ExecuteReader())
                         {
-                            int i = 0;
-                            while (reader.Read())
+                            if (reader.Read())
                             {
-                                devoluciones[i] = (reader.GetInt32(0), reader.GetDecimal(2));
-                                i++;
+                                return (reader.GetInt32(0), reader.GetDecimal(1));
                             }
-                            return devoluciones;
+                            return null;
                         }
                     }
                 }
             }
             catch (MySqlException)
             {
-                return new (int, decimal)[0];
+                return null;
             }
             catch (Exception ex)
             {
-                return new (int, decimal)[0];
+                return null;
             }
         }
 
@@ -1228,16 +1276,67 @@ namespace Sistema
             {
                 using (MySqlConnection conexion = new MySqlConnection(cadena))
                 {
+                    int maxC;
                     conexion.Open();
-                    string consulta = "INSERT INTO Devoluciones (Clave_producto, Clave_venta, Cantidad, Total) VALUES (@claveProducto, @claveVenta, @cantidad, @total)";
-                    using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                    using (MySqlCommand com=new MySqlCommand("SELECT Cantidad FROM Detalle_ventas WHERE Clave_venta = @clave AND Clave_producto = @prod", conexion))
                     {
-                        cm.Parameters.AddWithValue("@claveProducto", claveProducto);
-                        cm.Parameters.AddWithValue("@claveVenta", claveVenta);
-                        cm.Parameters.AddWithValue("@cantidad", cantidad);
-                        cm.Parameters.AddWithValue("@total", total);
-                        cm.ExecuteNonQuery();
-                        MessageBox.Show("Devolución agregada correctamente.");
+                        com.Parameters.AddWithValue("@clave", claveVenta);
+                        com.Parameters.AddWithValue("@prod", claveProducto);
+                        using (MySqlDataReader reader = com.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                maxC = reader.GetInt32(0);
+                            }
+                            else
+                            {
+                                throw new Exception("No se encontró la venta especificada.");
+                            }
+                        }
+                    }
+                    if (cantidad < maxC)
+                    {
+                        string consulta = "INSERT INTO Devoluciones (Clave_producto, Clave_venta, Cantidad, Total) VALUES (@claveProducto, @claveVenta, @cantidad, @total)";
+                        using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                        {
+                            cm.Parameters.AddWithValue("@claveProducto", claveProducto);
+                            cm.Parameters.AddWithValue("@claveVenta", claveVenta);
+                            cm.Parameters.AddWithValue("@cantidad", cantidad);
+                            cm.Parameters.AddWithValue("@total", total);
+                            cm.ExecuteNonQuery();
+                            MessageBox.Show("Devolución agregada correctamente.");
+                        }
+                        /*consulta = "UPDATE Inventario SET Cantidad = Cantidad + @cantidad WHERE Clave_producto = @claveProducto";
+                        using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                        {
+                            cm.Parameters.AddWithValue("@cantidad", cantidad);
+                            cm.Parameters.AddWithValue("@claveProducto", claveProducto);
+                            cm.ExecuteNonQuery();
+                        }*/
+                    }
+                    else if (cantidad == maxC)
+                    {
+                        string consulta = "INSERT INTO Devoluciones (Clave_producto, Clave_venta, Cantidad, Total) VALUES (@claveProducto, @claveVenta, @cantidad, @total)";
+                        using (MySqlCommand cm = new MySqlCommand(consulta, conexion))
+                        {
+                            cm.Parameters.AddWithValue("@claveProducto", claveProducto);
+                            cm.Parameters.AddWithValue("@claveVenta", claveVenta);
+                            cm.Parameters.AddWithValue("@cantidad", cantidad);
+                            cm.Parameters.AddWithValue("@total", total);
+                            cm.ExecuteNonQuery();
+                            MessageBox.Show("Devolución agregada correctamente.");
+                        }
+                        consulta = "DELETE FROM Detalle_ventas WHERE Clave_venta = @clave AND Clave_producto = @prod";
+                        using (MySqlCommand com = new MySqlCommand(consulta, conexion))
+                        {
+                            com.Parameters.AddWithValue("@clave", claveVenta);
+                            com.Parameters.AddWithValue("@prod", claveProducto);
+                            com.ExecuteNonQuery();
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("La cantidad de devolución no puede ser mayor a la cantidad vendida.");
                     }
                 }
             }
@@ -1399,8 +1498,59 @@ namespace Sistema
 
                     try
                     {
-                        // 1. Insertar en tabla Ventas
-                        string insertVenta = "INSERT INTO Ventas (Fecha_venta, Ganancia_total, Clave_usuario) VALUES (@fecha, @ganancia, @user); SELECT LAST_INSERT_ID();";
+                        int claveDia = ((int)DateTime.Now.DayOfWeek + 6) % 7 + 1; // 1 = Lunes, ..., 7 = Domingo
+                        int semanaActual = System.Globalization.CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(DateTime.Now, System.Globalization.CalendarWeekRule.FirstDay, DayOfWeek.Monday);
+                        DateTime fechaActual = DateTime.Now.Date;
+                        int idSemanaGanancia = 0;
+
+                        // 1. Actualizar Semana_ganancias
+                        // Comprobar si ya existe el registro
+                        string select = "SELECT COUNT(*) FROM Semana_ganancias WHERE Semana = @semana AND Clave_dia = @dia";
+                        using (MySqlCommand cmdCheck = new MySqlCommand(select, conexion, transaccion))
+                        {
+                            cmdCheck.Parameters.AddWithValue("@semana", semanaActual);
+                            cmdCheck.Parameters.AddWithValue("@dia", claveDia);
+                            int existe = Convert.ToInt32(cmdCheck.ExecuteScalar());
+
+                            if (existe > 0)
+                            {
+                                // Actualizar
+                                string update = "UPDATE Semana_ganancias SET Ganancias = Ganancias + @ganancia WHERE Semana = @semana AND Clave_dia = @dia";
+                                using (MySqlCommand cmdUpdate = new MySqlCommand(update, conexion, transaccion))
+                                {
+                                    cmdUpdate.Parameters.AddWithValue("@ganancia", GananciaTotal);
+                                    cmdUpdate.Parameters.AddWithValue("@semana", semanaActual);
+                                    cmdUpdate.Parameters.AddWithValue("@dia", claveDia);
+                                    cmdUpdate.ExecuteNonQuery();
+                                }
+
+                                // Obtener ID después de actualizar
+                                string selectId = "SELECT ID FROM Semana_ganancias WHERE Semana = @semana AND Clave_dia = @dia";
+                                using (MySqlCommand cmdSelect = new MySqlCommand(selectId, conexion, transaccion))
+                                {
+                                    cmdSelect.Parameters.AddWithValue("@semana", semanaActual);
+                                    cmdSelect.Parameters.AddWithValue("@dia", claveDia);
+                                    idSemanaGanancia = Convert.ToInt32(cmdSelect.ExecuteScalar());
+                                }
+                            }
+                            else
+                            {
+                                // Insertar
+                                string insert = "INSERT INTO Semana_ganancias (Semana, Clave_dia, Ganancias, Fecha) VALUES (@semana, @dia, @ganancia, @fecha)";
+                                using (MySqlCommand cmdInsert = new MySqlCommand(insert, conexion, transaccion))
+                                {
+                                    cmdInsert.Parameters.AddWithValue("@semana", semanaActual);
+                                    cmdInsert.Parameters.AddWithValue("@dia", claveDia);
+                                    cmdInsert.Parameters.AddWithValue("@ganancia", GananciaTotal);
+                                    cmdInsert.Parameters.AddWithValue("@fecha", fechaActual);
+                                    cmdInsert.ExecuteNonQuery();
+                                    idSemanaGanancia = (int)cmdInsert.LastInsertedId;
+                                }
+                            }
+                        }
+
+                        // 2. Insertar en tabla Ventas
+                        string insertVenta = "INSERT INTO Ventas (Fecha_venta, Ganancia_total, Clave_usuario, Clave_semana) VALUES (@fecha, @ganancia, @user, @Seman); SELECT LAST_INSERT_ID();";
                         int claveVenta;
 
                         using (MySqlCommand cmdVenta = new MySqlCommand(insertVenta, conexion, transaccion))
@@ -1408,10 +1558,11 @@ namespace Sistema
                             cmdVenta.Parameters.AddWithValue("@fecha", DateTime.Now);
                             cmdVenta.Parameters.AddWithValue("@ganancia", GananciaTotal);
                             cmdVenta.Parameters.AddWithValue("@user", usuario);
+                            cmdVenta.Parameters.AddWithValue("@Seman", idSemanaGanancia);
                             claveVenta = Convert.ToInt32(cmdVenta.ExecuteScalar());
                         }
 
-                        // 2. Insertar productos en Detalle_ventas
+                        // 3. Insertar productos en Detalle_ventas
                         foreach (DataGridViewRow row in dgvProductos.Rows)
                         {
                             if (row.IsNewRow) continue;
@@ -1434,7 +1585,7 @@ namespace Sistema
                             }
                         }
 
-                        // 3. Actualizar inventario
+                        // 4. Actualizar inventario
                         foreach (DataGridViewRow row in dgvProductos.Rows)
                         {
                             if (row.IsNewRow) continue;
@@ -1455,7 +1606,7 @@ namespace Sistema
                             }
                         }
 
-                        // 4. Actualizar ganancias del usuario
+                        // 5. Actualizar ganancias del usuario
                         string consultaUsuario = "UPDATE Ganancias_usuario SET Ganancias = Ganancias + @ganancia WHERE Clave_usuario = @usuario";
                         using (MySqlCommand cm = new MySqlCommand(consultaUsuario, conexion, transaccion))
                         {
@@ -1464,48 +1615,7 @@ namespace Sistema
                             cm.ExecuteNonQuery();
                         }
 
-                        // 5. Actualizar Semana_ganancias
-                        int claveDia = ((int)DateTime.Now.DayOfWeek + 6) % 7 + 1; // 1 = Lunes, ..., 7 = Domingo
-                        int semanaActual = System.Globalization.CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(
-                            DateTime.Now,
-                            System.Globalization.CalendarWeekRule.FirstDay,
-                            DayOfWeek.Monday);
-                        DateTime fechaActual = DateTime.Now.Date;
-
-                        // Comprobar si ya existe el registro
-                        string select = "SELECT COUNT(*) FROM Semana_ganancias WHERE Semana = @semana AND Clave_dia = @dia";
-                        using (MySqlCommand cmdCheck = new MySqlCommand(select, conexion, transaccion))
-                        {
-                            cmdCheck.Parameters.AddWithValue("@semana", semanaActual);
-                            cmdCheck.Parameters.AddWithValue("@dia", claveDia);
-                            int existe = Convert.ToInt32(cmdCheck.ExecuteScalar());
-
-                            if (existe > 0)
-                            {
-                                // Si existe, actualizamos la ganancia
-                                string update = "UPDATE Semana_ganancias SET Ganancias = Ganancias + @ganancia WHERE Semana = @semana AND Clave_dia = @dia";
-                                using (MySqlCommand cmdUpdate = new MySqlCommand(update, conexion, transaccion))
-                                {
-                                    cmdUpdate.Parameters.AddWithValue("@ganancia", GananciaTotal);
-                                    cmdUpdate.Parameters.AddWithValue("@semana", semanaActual);
-                                    cmdUpdate.Parameters.AddWithValue("@dia", claveDia);
-                                    cmdUpdate.ExecuteNonQuery();
-                                }
-                            }
-                            else
-                            {
-                                // Si no existe, insertamos nuevo registro
-                                string insert = "INSERT INTO Semana_ganancias (Semana, Clave_dia, Ganancias, Fecha) VALUES (@semana, @dia, @ganancia, @fecha)";
-                                using (MySqlCommand cmdInsert = new MySqlCommand(insert, conexion, transaccion))
-                                {
-                                    cmdInsert.Parameters.AddWithValue("@semana", semanaActual);
-                                    cmdInsert.Parameters.AddWithValue("@dia", claveDia);
-                                    cmdInsert.Parameters.AddWithValue("@ganancia", GananciaTotal);
-                                    cmdInsert.Parameters.AddWithValue("@fecha", fechaActual);
-                                    cmdInsert.ExecuteNonQuery();
-                                }
-                            }
-                        }
+                        
 
                         transaccion.Commit();
                         MessageBox.Show("Venta registrada con éxito.");

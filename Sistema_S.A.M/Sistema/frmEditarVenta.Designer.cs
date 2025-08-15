@@ -51,13 +51,12 @@
             dgTabla.BorderStyle = BorderStyle.None;
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgTabla.Columns.AddRange(new DataGridViewColumn[] { Clave, ClaveProducto, Producto, Marca, Cantidad, Total });
-            dgTabla.Location = new Point(29, 277);
-            dgTabla.Margin = new Padding(3, 4, 3, 4);
+            dgTabla.Location = new Point(25, 208);
             dgTabla.Name = "dgTabla";
             dgTabla.ReadOnly = true;
             dgTabla.RowHeadersVisible = false;
             dgTabla.RowHeadersWidth = 51;
-            dgTabla.Size = new Size(508, 300);
+            dgTabla.Size = new Size(444, 225);
             dgTabla.TabIndex = 2;
             dgTabla.CellClick += dgTabla_CellClick;
             // 
@@ -114,24 +113,24 @@
             // btnEliminar
             // 
             btnEliminar.BackColor = Color.FromArgb(87, 65, 115);
+            btnEliminar.Enabled = false;
             btnEliminar.ForeColor = Color.White;
-            btnEliminar.Location = new Point(272, 212);
-            btnEliminar.Margin = new Padding(3, 4, 3, 4);
+            btnEliminar.Location = new Point(238, 159);
             btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(86, 31);
+            btnEliminar.Size = new Size(75, 23);
             btnEliminar.TabIndex = 3;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = false;
+            btnEliminar.Visible = false;
             btnEliminar.Click += btnEliminar_Click;
             // 
             // btnEditar
             // 
             btnEditar.BackColor = Color.FromArgb(87, 65, 115);
             btnEditar.ForeColor = Color.White;
-            btnEditar.Location = new Point(158, 212);
-            btnEditar.Margin = new Padding(3, 4, 3, 4);
+            btnEditar.Location = new Point(138, 159);
             btnEditar.Name = "btnEditar";
-            btnEditar.Size = new Size(86, 31);
+            btnEditar.Size = new Size(75, 23);
             btnEditar.TabIndex = 4;
             btnEditar.Text = "Editar";
             btnEditar.UseVisualStyleBackColor = false;
@@ -140,18 +139,18 @@
             // lblProducto
             // 
             lblProducto.AutoSize = true;
-            lblProducto.Location = new Point(109, 36);
+            lblProducto.Location = new Point(95, 27);
             lblProducto.Name = "lblProducto";
-            lblProducto.Size = new Size(69, 20);
+            lblProducto.Size = new Size(56, 15);
             lblProducto.TabIndex = 5;
             lblProducto.Text = "Producto";
             // 
             // lblCantidad
             // 
             lblCantidad.AutoSize = true;
-            lblCantidad.Location = new Point(375, 36);
+            lblCantidad.Location = new Point(328, 27);
             lblCantidad.Name = "lblCantidad";
-            lblCantidad.Size = new Size(69, 20);
+            lblCantidad.Size = new Size(55, 15);
             lblCantidad.TabIndex = 6;
             lblCantidad.Text = "Cantidad";
             // 
@@ -159,10 +158,9 @@
             // 
             cbProducto.Enabled = false;
             cbProducto.FormattingEnabled = true;
-            cbProducto.Location = new Point(109, 80);
-            cbProducto.Margin = new Padding(3, 4, 3, 4);
+            cbProducto.Location = new Point(95, 60);
             cbProducto.Name = "cbProducto";
-            cbProducto.Size = new Size(215, 28);
+            cbProducto.Size = new Size(189, 23);
             cbProducto.TabIndex = 7;
             cbProducto.SelectedIndexChanged += cbProducto_SelectedIndexChanged;
             cbProducto.TextChanged += cbProducto_TextChanged;
@@ -170,20 +168,18 @@
             // txtCantidad
             // 
             txtCantidad.Enabled = false;
-            txtCantidad.Location = new Point(375, 80);
-            txtCantidad.Margin = new Padding(3, 4, 3, 4);
+            txtCantidad.Location = new Point(328, 60);
             txtCantidad.Name = "txtCantidad";
-            txtCantidad.Size = new Size(114, 27);
+            txtCantidad.Size = new Size(100, 23);
             txtCantidad.TabIndex = 8;
             // 
             // btnAceptar
             // 
             btnAceptar.BackColor = Color.FromArgb(87, 65, 115);
             btnAceptar.ForeColor = Color.White;
-            btnAceptar.Location = new Point(375, 653);
-            btnAceptar.Margin = new Padding(3, 4, 3, 4);
+            btnAceptar.Location = new Point(328, 490);
             btnAceptar.Name = "btnAceptar";
-            btnAceptar.Size = new Size(86, 31);
+            btnAceptar.Size = new Size(75, 23);
             btnAceptar.TabIndex = 1;
             btnAceptar.Text = "Aceptar";
             btnAceptar.UseVisualStyleBackColor = false;
@@ -191,9 +187,9 @@
             // 
             // frmEditarVenta
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(582, 744);
+            ClientSize = new Size(509, 558);
             Controls.Add(txtCantidad);
             Controls.Add(cbProducto);
             Controls.Add(lblCantidad);
@@ -202,7 +198,6 @@
             Controls.Add(btnEliminar);
             Controls.Add(dgTabla);
             Controls.Add(btnAceptar);
-            Margin = new Padding(3, 4, 3, 4);
             Name = "frmEditarVenta";
             StartPosition = FormStartPosition.CenterParent;
             Text = "frmEditarVenta";

@@ -1,4 +1,6 @@
-﻿namespace Sistema
+﻿using System.Data;
+
+namespace Sistema
 {
     public partial class ucRegistroDevoluciones : UserControl
     {
@@ -6,6 +8,7 @@
         private int selectDev = 0;
         private int selectProd = 0;
         private int selectVenta = 0;
+        private decimal total = 0;
         public ucRegistroDevoluciones()
         {
             InitializeComponent();
@@ -16,14 +19,15 @@
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
-            if (txtCantidad.Text != "" && txtCantidad.Text != "")
+            if (txtCantidad.Text != "")
             {
                 if (selectProd != 0 && selectVenta != 0)
                 {
-                    if (int.TryParse(txtCantidad.Text, out int cant) && decimal.TryParse(txtTotal.Text, out decimal total))
+                    if (int.TryParse(txtCantidad.Text, out int cant))
                     {
-                        if (cant > 0 && total > 0)
+                        if (cant > 0)
                         {
+                            total = cant * total; // Asumiendo que el total es el precio por unidad
                             Conexion.singleton().agregarDevolucion(selectProd, selectVenta, cant, total);
                             actualizaTabla();
                         }
@@ -39,7 +43,7 @@
                 }
                 else
                 {
-                    MessageBox.Show("Selecciona un proveedor y una ubicacion");
+                    MessageBox.Show("Selecciona una venta y una producto");
                 }
             }
             else
@@ -53,16 +57,17 @@
             {
                 if (selectProd != 0 && selectVenta != 0)
                 {
-                    if (int.TryParse(txtCantidad.Text, out int cantidad) && decimal.TryParse(txtTotal.Text, out decimal total))
+                    if (int.TryParse(txtCantidad.Text, out int cantidad))
                     {
-                        if (cantidad > 0 && total > 0)
+                        if (cantidad > 0)
                         {
+                            total = cantidad * total; // Asumiendo que el total es el precio por unidad
                             Conexion.singleton().editarDevolucion(selectDev, selectProd, selectVenta, cantidad, total);
                             actualizaTabla();
                         }
                         else
                         {
-                            MessageBox.Show("La cantidad y el total deben ser mayores a cero.");
+                            MessageBox.Show("La cantidad debe ser mayor a cero.");
                         }
                     }
                     else
@@ -109,7 +114,7 @@
             cbProducto.Text = "";
             cbVenta.Text = "";
             txtCantidad.Text = "";
-            txtTotal.Text = "";
+            //txtTotal.Text = "";
             selectDev = 0;
             selectProd = 0;
             selectVenta = 0;
@@ -117,7 +122,7 @@
 
         private void ucRegistroDevoluciones_Load(object sender, EventArgs e)
         {
-            Conexion.singleton().CargarProductosEnComboBox(cbProducto);
+            //Conexion.singleton().CargarProductosEnComboBox(cbProducto);
             Conexion.singleton().CargarVentasEnComboBox(cbVenta);
             actualizaTabla();
             this.Resize += new EventHandler(ucRegistroDevoluciones_Resize);
@@ -133,22 +138,22 @@
         {
             this.Width = this.Parent.Width;
             this.Height = this.Parent.Height;
-            cbProducto.Left = (this.Width / 7) - (cbProducto.Width / 2);
-            cbProducto.Top = (this.Height / 6) - (cbProducto.Height / 2);
-            cbVenta.Left = (this.Width / 3) - (cbVenta.Width / 2);
+            cbVenta.Left = (this.Width / 7) - (cbVenta.Width / 2);
             cbVenta.Top = (this.Height / 6) - (cbVenta.Height / 2);
+            cbProducto.Left = (this.Width / 3) - (cbProducto.Width / 2);
+            cbProducto.Top = (this.Height / 6) - (cbProducto.Height / 2);
             txtCantidad.Left = (this.Width / 2) - (txtCantidad.Width / 2);
             txtCantidad.Top = (this.Height / 6) - (txtCantidad.Height / 2);
-            txtTotal.Left = txtCantidad.Left + (this.Width / 6);
-            txtTotal.Top = (this.Height / 6) - (txtTotal.Height / 2);
+            /*txtTotal.Left = txtCantidad.Left + (this.Width / 6);
+            txtTotal.Top = (this.Height / 6) - (txtTotal.Height / 2);*/
             lblProducto.Left = cbProducto.Left + (lblProducto.Width / 2);
             lblProducto.Top = cbProducto.Top - lblProducto.Height;
             lblVenta.Left = cbVenta.Left + (lblVenta.Width / 2);
             lblVenta.Top = cbVenta.Top - lblVenta.Height;
             lblCantidad.Left = txtCantidad.Left + (lblCantidad.Width / 2);
             lblCantidad.Top = txtCantidad.Top - lblCantidad.Height;
-            lblTotal.Left = txtTotal.Left + (lblTotal.Width / 2);
-            lblTotal.Top = txtTotal.Top - lblTotal.Height;
+            /*lblTotal.Left = txtTotal.Left + (lblTotal.Width / 2);
+            lblTotal.Top = txtTotal.Top - lblTotal.Height;*/
             btnEditar.Left = (this.Width / 2) - (btnEditar.Width / 2);
             btnEditar.Top = (this.Height / 4) - (btnEditar.Height / 2);
             btnAgregar.Left = (btnEditar.Left) - (btnAgregar.Width * 2);
@@ -169,16 +174,22 @@
                 int idProducto = Convert.ToInt32(fila.Cells[1].Value);
                 int idVenta = Convert.ToInt32(fila.Cells[2].Value);
 
+                cbProducto.Enabled = true;
+                txtCantidad.Enabled = true;
+
                 selectDev = idDevolucion;
                 selectProd = idProducto;
                 selectVenta = idVenta;
-                (int, decimal)[] datos = Conexion.singleton().showDevolucion(idDevolucion);
-                foreach (var dato in datos)
+
+                var datos = Conexion.singleton().showDevolucion(idDevolucion);
+                if (datos != null)
                 {
-                    cbProducto.SelectedValue = idProducto;
+                    Conexion.singleton().CargarVentasEnComboBox(cbVenta);
                     cbVenta.SelectedValue = idVenta;
-                    txtCantidad.Text = dato.Item1.ToString();
-                    txtTotal.Text = dato.Item2.ToString();
+                    Conexion.singleton().CargarProductosEnComboBox(cbProducto, selectVenta);
+                    cbProducto.SelectedValue = idProducto;
+                    txtCantidad.Text = datos.Value.Item1.ToString();
+                    total = datos.Value.Item2;
                 }
             }
         }
@@ -188,6 +199,10 @@
             if (cbProducto.SelectedValue != null && cbProducto.SelectedValue is int)
             {
                 selectProd = (int)cbProducto.SelectedValue;
+                if (cbProducto.SelectedItem is DataRowView fila)
+                {
+                    total = Convert.ToDecimal(fila["Precio_neto"]);
+                }
             }
         }
 
@@ -196,6 +211,9 @@
             if (cbVenta.SelectedValue != null && cbVenta.SelectedValue is int)
             {
                 selectVenta = (int)cbVenta.SelectedValue;
+                Conexion.singleton().CargarProductosEnComboBox(cbProducto, selectVenta);
+                cbProducto.Enabled = true;
+                txtCantidad.Enabled = true;
             }
         }
     }

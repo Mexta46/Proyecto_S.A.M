@@ -29,23 +29,20 @@
         private void InitializeComponent()
         {
             dgTabla = new DataGridView();
-            ClaveDevoluciones = new DataGridViewTextBoxColumn();
-            ClaveProducto = new DataGridViewTextBoxColumn();
-            ClaveVenta = new DataGridViewTextBoxColumn();
-            Producto = new DataGridViewTextBoxColumn();
-            Cantidad = new DataGridViewTextBoxColumn();
-            Total = new DataGridViewTextBoxColumn();
             btnAgregar = new Button();
             btnEditar = new Button();
             btnEliminar = new Button();
             lblProducto = new Label();
             lblVenta = new Label();
             lblCantidad = new Label();
-            lblTotal = new Label();
             cbProducto = new ComboBox();
             cbVenta = new ComboBox();
             txtCantidad = new TextBox();
-            txtTotal = new TextBox();
+            ClaveDevoluciones = new DataGridViewTextBoxColumn();
+            ClaveProducto = new DataGridViewTextBoxColumn();
+            ClaveVenta = new DataGridViewTextBoxColumn();
+            Producto = new DataGridViewTextBoxColumn();
+            Cantidad = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgTabla).BeginInit();
             SuspendLayout();
             // 
@@ -54,7 +51,7 @@
             dgTabla.AllowUserToAddRows = false;
             dgTabla.BackgroundColor = Color.FromArgb(224, 224, 224);
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgTabla.Columns.AddRange(new DataGridViewColumn[] { ClaveDevoluciones, ClaveProducto, ClaveVenta, Producto, Cantidad, Total });
+            dgTabla.Columns.AddRange(new DataGridViewColumn[] { ClaveDevoluciones, ClaveProducto, ClaveVenta, Producto, Cantidad });
             dgTabla.Location = new Point(170, 208);
             dgTabla.Name = "dgTabla";
             dgTabla.ReadOnly = true;
@@ -62,44 +59,6 @@
             dgTabla.Size = new Size(322, 265);
             dgTabla.TabIndex = 0;
             dgTabla.CellClick += dgTabla_CellClick;
-            // 
-            // ClaveDevoluciones
-            // 
-            ClaveDevoluciones.HeaderText = "ClaveDevoluciones";
-            ClaveDevoluciones.Name = "ClaveDevoluciones";
-            ClaveDevoluciones.ReadOnly = true;
-            ClaveDevoluciones.Visible = false;
-            // 
-            // ClaveProducto
-            // 
-            ClaveProducto.HeaderText = "ClaveProducto";
-            ClaveProducto.Name = "ClaveProducto";
-            ClaveProducto.ReadOnly = true;
-            ClaveProducto.Visible = false;
-            // 
-            // ClaveVenta
-            // 
-            ClaveVenta.HeaderText = "Venta";
-            ClaveVenta.Name = "ClaveVenta";
-            ClaveVenta.ReadOnly = true;
-            // 
-            // Producto
-            // 
-            Producto.HeaderText = "Producto";
-            Producto.Name = "Producto";
-            Producto.ReadOnly = true;
-            // 
-            // Cantidad
-            // 
-            Cantidad.HeaderText = "Cantidad";
-            Cantidad.Name = "Cantidad";
-            Cantidad.ReadOnly = true;
-            // 
-            // Total
-            // 
-            Total.HeaderText = "Total";
-            Total.Name = "Total";
-            Total.ReadOnly = true;
             // 
             // btnAgregar
             // 
@@ -140,7 +99,7 @@
             // lblProducto
             // 
             lblProducto.AutoSize = true;
-            lblProducto.Location = new Point(37, 35);
+            lblProducto.Location = new Point(215, 35);
             lblProducto.Name = "lblProducto";
             lblProducto.Size = new Size(56, 15);
             lblProducto.TabIndex = 4;
@@ -149,7 +108,7 @@
             // lblVenta
             // 
             lblVenta.AutoSize = true;
-            lblVenta.Location = new Point(227, 35);
+            lblVenta.Location = new Point(13, 35);
             lblVenta.Name = "lblVenta";
             lblVenta.Size = new Size(36, 15);
             lblVenta.TabIndex = 5;
@@ -164,19 +123,11 @@
             lblCantidad.TabIndex = 6;
             lblCantidad.Text = "Cantidad";
             // 
-            // lblTotal
-            // 
-            lblTotal.AutoSize = true;
-            lblTotal.Location = new Point(575, 35);
-            lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(33, 15);
-            lblTotal.TabIndex = 0;
-            lblTotal.Text = "Total";
-            // 
             // cbProducto
             // 
+            cbProducto.Enabled = false;
             cbProducto.FormattingEnabled = true;
-            cbProducto.Location = new Point(37, 71);
+            cbProducto.Location = new Point(215, 71);
             cbProducto.Name = "cbProducto";
             cbProducto.Size = new Size(159, 23);
             cbProducto.TabIndex = 7;
@@ -185,7 +136,7 @@
             // cbVenta
             // 
             cbVenta.FormattingEnabled = true;
-            cbVenta.Location = new Point(227, 71);
+            cbVenta.Location = new Point(13, 71);
             cbVenta.Name = "cbVenta";
             cbVenta.Size = new Size(161, 23);
             cbVenta.TabIndex = 8;
@@ -193,27 +144,49 @@
             // 
             // txtCantidad
             // 
+            txtCantidad.Enabled = false;
             txtCantidad.Location = new Point(416, 71);
             txtCantidad.Name = "txtCantidad";
             txtCantidad.Size = new Size(135, 23);
             txtCantidad.TabIndex = 9;
             // 
-            // txtTotal
+            // ClaveDevoluciones
             // 
-            txtTotal.Location = new Point(575, 71);
-            txtTotal.Name = "txtTotal";
-            txtTotal.Size = new Size(122, 23);
-            txtTotal.TabIndex = 10;
+            ClaveDevoluciones.HeaderText = "ClaveDevoluciones";
+            ClaveDevoluciones.Name = "ClaveDevoluciones";
+            ClaveDevoluciones.ReadOnly = true;
+            // 
+            // ClaveProducto
+            // 
+            ClaveProducto.HeaderText = "ClaveProducto";
+            ClaveProducto.Name = "ClaveProducto";
+            ClaveProducto.ReadOnly = true;
+            // 
+            // ClaveVenta
+            // 
+            ClaveVenta.HeaderText = "Venta";
+            ClaveVenta.Name = "ClaveVenta";
+            ClaveVenta.ReadOnly = true;
+            // 
+            // Producto
+            // 
+            Producto.HeaderText = "Producto";
+            Producto.Name = "Producto";
+            Producto.ReadOnly = true;
+            // 
+            // Cantidad
+            // 
+            Cantidad.HeaderText = "Cantidad";
+            Cantidad.Name = "Cantidad";
+            Cantidad.ReadOnly = true;
             // 
             // ucRegistroDevoluciones
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(txtTotal);
             Controls.Add(txtCantidad);
             Controls.Add(cbVenta);
             Controls.Add(cbProducto);
-            Controls.Add(lblTotal);
             Controls.Add(lblCantidad);
             Controls.Add(lblVenta);
             Controls.Add(lblProducto);
@@ -238,16 +211,13 @@
         private Label lblProducto;
         private Label lblVenta;
         private Label lblCantidad;
-        private Label lblTotal;
         private ComboBox cbProducto;
         private ComboBox cbVenta;
         private TextBox txtCantidad;
-        private TextBox txtTotal;
         private DataGridViewTextBoxColumn ClaveDevoluciones;
         private DataGridViewTextBoxColumn ClaveProducto;
         private DataGridViewTextBoxColumn ClaveVenta;
         private DataGridViewTextBoxColumn Producto;
         private DataGridViewTextBoxColumn Cantidad;
-        private DataGridViewTextBoxColumn Total;
     }
 }

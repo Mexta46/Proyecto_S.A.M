@@ -39,6 +39,7 @@
             // btnEliminar
             // 
             btnEliminar.BackColor = Color.FromArgb(87, 65, 115);
+            btnEliminar.Enabled = false;
             btnEliminar.ForeColor = Color.White;
             btnEliminar.Location = new Point(557, 171);
             btnEliminar.Name = "btnEliminar";
@@ -46,6 +47,7 @@
             btnEliminar.TabIndex = 0;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = false;
+            btnEliminar.Visible = false;
             btnEliminar.Click += btnEliminar_Click;
             // 
             // lblBuscador
@@ -71,6 +73,7 @@
             // 
             // dgTabla
             // 
+            dgTabla.AllowUserToAddRows = false;
             dgTabla.BorderStyle = BorderStyle.None;
             dgTabla.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgTabla.Location = new Point(306, 229);
