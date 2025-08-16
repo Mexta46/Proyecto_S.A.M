@@ -165,13 +165,15 @@
             }
 
             decimal totalVenta = 0;
+            int cantidadProductos = 0;
             foreach (DataGridViewRow fila in dgLista.Rows)
             {
                 if (!fila.IsNewRow)
-                    totalVenta += Convert.ToDecimal(fila.Cells[4].Value);
+                cantidadProductos += Convert.ToInt32(fila.Cells[3].Value);
+                totalVenta += Convert.ToDecimal(fila.Cells[4].Value);
             }
 
-            Conexion.singleton().AgregarVenta(dgLista, (decimal)totalVenta, this.empleado);
+            Conexion.singleton().AgregarVenta(dgLista, (decimal)totalVenta, cantidadProductos, this.empleado);
 
             // Limpiar la lista después de registrar
             dgLista.Rows.Clear();

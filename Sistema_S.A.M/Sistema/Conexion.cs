@@ -234,7 +234,7 @@ namespace Sistema
                 using (MySqlConnection conecction = new MySqlConnection(cadena))
                 {
                     conecction.Open();
-                    string consulta = "SELECT * FROM Ventas";
+                    string consulta = "SELECT * FROM Ventas WHERE Objetos_vendidos > 0";
                     using (MySqlCommand com = new MySqlCommand(consulta, conecction))
                     {
                         using (MySqlDataReader reader = com.ExecuteReader())
@@ -927,7 +927,7 @@ namespace Sistema
         {
             try
             {
-                string consulta = "SELECT Clave_venta FROM Ventas";
+                string consulta = "SELECT Clave_venta FROM Ventas WHERE Objetos_vendidos > 0";
                 DataTable tablaVentas = new DataTable();
 
                 using (MySqlConnection conexion = new MySqlConnection(cadena)) // Usa tu cadena de conexión a MySQL
@@ -1487,7 +1487,7 @@ namespace Sistema
             }
         }
 
-        public void AgregarVenta(DataGridView dgvProductos, decimal GananciaTotal, int usuario)
+        public void AgregarVenta(DataGridView dgvProductos, decimal GananciaTotal, int productos, int usuario)
         {
             try
             {
@@ -1550,13 +1550,14 @@ namespace Sistema
                         }
 
                         // 2. Insertar en tabla Ventas
-                        string insertVenta = "INSERT INTO Ventas (Fecha_venta, Ganancia_total, Clave_usuario, Clave_semana) VALUES (@fecha, @ganancia, @user, @Seman); SELECT LAST_INSERT_ID();";
+                        string insertVenta = "INSERT INTO Ventas (Fecha_venta, Ganancia_total, Objetos_vendidos, Clave_usuario, Clave_semana) VALUES (@fecha, @ganancia, @objetos, @user, @Seman); SELECT LAST_INSERT_ID();";
                         int claveVenta;
 
                         using (MySqlCommand cmdVenta = new MySqlCommand(insertVenta, conexion, transaccion))
                         {
                             cmdVenta.Parameters.AddWithValue("@fecha", DateTime.Now);
                             cmdVenta.Parameters.AddWithValue("@ganancia", GananciaTotal);
+                            cmdVenta.Parameters.AddWithValue("@objetos", productos);
                             cmdVenta.Parameters.AddWithValue("@user", usuario);
                             cmdVenta.Parameters.AddWithValue("@Seman", idSemanaGanancia);
                             claveVenta = Convert.ToInt32(cmdVenta.ExecuteScalar());
